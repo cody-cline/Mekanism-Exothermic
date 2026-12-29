@@ -52,13 +52,13 @@ Compared with the original, this version has 388 blocks and items instead of 827
 
 ## Getting the jar
 
-There is no ready-made download for this version. Build it with Java 21:
+Download it from [Releases](https://github.com/cody-cline/Mekanism-Exothermic/releases), or build it with Java 21:
 
 ```bash
 ./gradlew jar
 ```
 
-The jar appears in `build/libs/`.
+The built jar appears in `build/libs/`.
 
 ## Credit and license
 
