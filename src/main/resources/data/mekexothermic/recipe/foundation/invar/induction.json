@@ -1,0 +1,23 @@
+{
+  "type": "mekexothermic:metal_reclaiming",
+  "scrap": {
+    "tag": "c:ingots/iron",
+    "count": 2
+  },
+  "flux": {
+    "tag": "c:ingots/nickel",
+    "count": 1
+  },
+  "result": {
+    "id": "mekexothermic:invar_ingot",
+    "count": 3
+  },
+  "ticks": 240,
+  "energy_per_tick": 50,
+  "mekexothermic:previous_material_fields": [
+    {
+      "ticks": 80,
+      "energy_per_tick": 60
+    }
+  ]
+}

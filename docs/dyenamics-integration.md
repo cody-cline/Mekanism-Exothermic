@@ -7,7 +7,7 @@
 | Thermal Integration 的九色 | aquamarine、bubblegum、cherenkov、fluorescent、lavender、maroon、mint、peach、persimmon |
 | 本轮补充的九色 | amber、conifer、honey、icy_blue、navy、rose、spring_green、ultramarine、wine |
 
-用流体转置机或四档工厂处理，每块粉末消耗 1,000 mB 水、2,000 J 和 40 刻，产出一块同色混凝土及 0.10 点加工经验。机器、液槽与菜单继续沿用现有实现。整合包可覆盖 `data/mekenthalpy/recipe/integration/dyenamics/` 的配方。
+用流体转置机或四档工厂处理，每块粉末消耗 1,000 mB 水、2,000 J 和 40 刻，产出一块同色混凝土及 0.10 点加工经验。机器、液槽与菜单继续沿用现有实现。整合包可覆盖 `data/mekexothermic/recipe/integration/dyenamics/` 的配方。
 
 ## 验收
 

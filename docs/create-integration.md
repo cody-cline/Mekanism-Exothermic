@@ -12,7 +12,7 @@
 | 冷却 | 1 | 250 mB Create 巧克力冷却为一块巧克力，耗 500 J |
 | 植生催化 | 1 | Create 树木肥料接入已有养分、催化和逐批扣量 |
 
-三种药液处理用 NeoForge 组件原料匹配 MKE 药液的夜视、伤害或力量。每个药液组件必须与配方相符。金属粒使用现有材料提供方。配方均位于 `data/mekenthalpy/recipe/integration/create/`，可由整合包逐项覆盖。
+三种药液处理用 NeoForge 组件原料匹配 MKE 药液的夜视、伤害或力量。每个药液组件必须与配方相符。金属粒使用现有材料提供方。配方均位于 `data/mekexothermic/recipe/integration/create/`，可由整合包逐项覆盖。
 
 ### 联动产物归属
 

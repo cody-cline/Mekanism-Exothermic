@@ -1,0 +1,13 @@
+{
+  "type": "mekexothermic:metal_reclaiming",
+  "scrap": {
+    "tag": "mekexothermic:recycling/gold_tools",
+    "count": 1
+  },
+  "result": {
+    "id": "minecraft:gold_ingot",
+    "count": 1
+  },
+  "ticks": 80,
+  "energy_per_tick": 60
+}

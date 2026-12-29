@@ -1,0 +1,18 @@
+{
+  "machine_kinds": ["custom_machine"],
+  "machine_tags": [
+    "mekexothermic:me_single_processors",
+    "mekexothermic:energy_coil_hosts"
+  ],
+  "equipment_types": [
+    "mekexothermic:flux_drill",
+    "mekexothermic:flux_saw",
+    "mekexothermic:flux_magnet"
+  ],
+  "required_component": "mekexothermic:hardened_integral_component",
+  "max_per_machine": 1,
+  "scope": "machine",
+  "specialization": "energy_coil",
+  "energy_capacity_multiplier": 6,
+  "energy_transfer_multiplier": 2
+}

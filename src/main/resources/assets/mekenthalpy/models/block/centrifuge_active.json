@@ -1,6 +1,0 @@
-{
-  "parent": "mekenthalpy:block/centrifuge",
-  "textures": {
-    "front": "mekenthalpy:block/machine/centrifuge_active"
-  }
-}

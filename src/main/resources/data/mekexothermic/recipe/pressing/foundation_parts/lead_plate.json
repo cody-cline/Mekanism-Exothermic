@@ -1,0 +1,24 @@
+{
+  "type": "mekexothermic:pressing",
+  "input": {
+    "tag": "c:ingots/lead",
+    "count": 1
+  },
+  "primary": {
+    "id": "mekexothermic:lead_plate"
+  },
+  "ticks": 120,
+  "energy_per_tick": 50,
+  "mekexothermic:previous_material_fields": [
+    {
+      "mold": {
+        "item": "mekexothermic:forming_mold"
+      },
+      "ticks": 40,
+      "energy_per_tick": 40
+    }
+  ],
+  "resume_only": {
+    "if_item_exists": "immersiveengineering:plate_lead"
+  }
+}

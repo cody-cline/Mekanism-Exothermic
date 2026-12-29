@@ -1,0 +1,6 @@
+{
+  "type": "mekexothermic:bulk_brewing",
+  "batch_volume": 1000,
+  "ticks": 80,
+  "energy_per_tick": 90
+}

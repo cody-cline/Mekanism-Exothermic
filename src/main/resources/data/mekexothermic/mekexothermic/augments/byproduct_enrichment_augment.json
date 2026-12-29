@@ -1,0 +1,21 @@
+{
+  "machine_types": [
+    "mekexothermic:centrifuge",
+    "mekexothermic:basic_centrifuging_factory",
+    "mekexothermic:advanced_centrifuging_factory",
+    "mekexothermic:elite_centrifuging_factory",
+    "mekexothermic:ultimate_centrifuging_factory",
+    "mekexothermic:organic_infuser",
+    "mekexothermic:basic_organic_infusing_factory",
+    "mekexothermic:advanced_organic_infusing_factory",
+    "mekexothermic:elite_organic_infusing_factory",
+    "mekexothermic:ultimate_organic_infusing_factory"
+  ],
+  "required_component": "mekexothermic:reinforced_integral_component",
+  "max_per_machine": 4,
+  "specialization": "byproduct_enrichment",
+  "byproduct_enrichment": {
+    "chance_multiplier": 1.15,
+    "energy_multiplier": 1.25
+  }
+}

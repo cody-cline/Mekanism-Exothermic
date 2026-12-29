@@ -22,7 +22,7 @@
 
 充能工作台和改装工作台提高各槽充电速率，受目标物品接收能力限制。其他适用加工设备使用扩大的能源缓冲以及原生管道输入。发电机使用发电专用线圈。便携工具的线圈提高充电上限。
 
-线圈定义仍在 `mekenthalpy/augments`。`energy_capacity_multiplier` 和 `energy_transfer_multiplier` 分别接受 1 至 16，`equipment_types` 控制便携器具，`machine_tags` 和原有的 `machine_types` 控制方块，默认主机标签为 `mekenthalpy:energy_coil_hosts`。方块线圈按当前数据包规则生效。便携器具随物品保存安装时的线圈倍率和原始部件，数据包调整后重新装配可采用新倍率。服务端开关及容量上限仍作用于当前能力。
+线圈定义仍在 `mekexothermic/augments`。`energy_capacity_multiplier` 和 `energy_transfer_multiplier` 分别接受 1 至 16，`equipment_types` 控制便携器具，`machine_tags` 和原有的 `machine_types` 控制方块，默认主机标签为 `mekexothermic:energy_coil_hosts`。方块线圈按当前数据包规则生效。便携器具随物品保存安装时的线圈倍率和原始部件，数据包调整后重新装配可采用新倍率。服务端开关及容量上限仍作用于当前能力。
 
 便携器具需先把储能降至拆卸后的容量，再取回线圈。原生能量立方和加工设备拆下部件或重载降容后可继续输出已存能量，降到新上限以下才恢复充电。MEK 安装器和原生拆装保留方块的扩展储能与部件。
 

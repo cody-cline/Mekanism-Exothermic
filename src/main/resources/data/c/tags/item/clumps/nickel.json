@@ -1,6 +1,6 @@
 {
   "replace": false,
   "values": [
-    "mekenthalpy:clump_nickel"
+    "mekexothermic:clump_nickel"
   ]
 }

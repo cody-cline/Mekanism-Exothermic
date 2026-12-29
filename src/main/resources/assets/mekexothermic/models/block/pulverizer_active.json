@@ -1,0 +1,9 @@
+{
+  "parent": "mekexothermic:block/pulverizer",
+  "textures": {
+    "front": "mekexothermic:block/machine/pulverizer_active",
+    "sides": "mekanism:block/crusher/side_active",
+    "east": "mekanism:block/crusher/side_active",
+    "west": "mekanism:block/crusher/side_active"
+  }
+}

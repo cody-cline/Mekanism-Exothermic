@@ -1,0 +1,16 @@
+{
+  "type": "mekexothermic:pressing",
+  "input": {
+    "tag": "c:ingots/silver",
+    "count": 9
+  },
+  "primary": {
+    "id": "mekexothermic:silver_block",
+    "count": 1
+  },
+  "mold": {
+    "item": "mekexothermic:packing_3x3_die"
+  },
+  "ticks": 20,
+  "energy_per_tick": 20
+}

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ATA",
+    "GLG",
+    "ACA"
+  ],
+  "key": {
+    "L": {
+      "item": "mekexothermic:vein_resonator_augment"
+    },
+    "G": {
+      "tag": "c:gears/enderium"
+    },
+    "T": {
+      "item": "mekanism:teleportation_core"
+    },
+    "A": {
+      "item": "mekanism:alloy_atomic"
+    },
+    "C": {
+      "item": "mekanism:ultimate_control_circuit"
+    }
+  },
+  "result": {
+    "id": "mekexothermic:remote_vein_resonator_augment"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XXX",
+    "XIX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "tag": "c:nuggets/stellarium"
+    },
+    "I": {
+      "item": "mekexothermic:stellarium_nugget"
+    }
+  },
+  "result": {
+    "id": "mekexothermic:stellarium_ingot"
+  }
+}

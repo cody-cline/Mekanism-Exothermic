@@ -1,0 +1,12 @@
+{
+  "machine_kinds": ["custom_machine", "magic_machine"],
+  "machine_tags": [
+    "mekexothermic:me_single_processors",
+    "mekexothermic:item_filter_hosts"
+  ],
+  "equipment_types": ["mekexothermic:flux_magnet", "mekexothermic:satchel"],
+  "required_component": "mekexothermic:hardened_integral_component",
+  "max_per_machine": 1,
+  "scope": "machine",
+  "specialization": "item_filter"
+}

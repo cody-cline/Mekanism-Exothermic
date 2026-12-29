@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "mekexothermic:prismalium_block"
+    }
+  ],
+  "result": {
+    "id": "mekexothermic:prismalium_ingot",
+    "count": 9
+  }
+}

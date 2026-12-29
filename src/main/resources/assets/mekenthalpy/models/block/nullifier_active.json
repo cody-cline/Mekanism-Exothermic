@@ -1,6 +1,0 @@
-{
-  "parent": "mekenthalpy:block/nullifier",
-  "textures": {
-    "front": "mekenthalpy:block/machine/nullifier_active"
-  }
-}

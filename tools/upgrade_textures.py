@@ -16,7 +16,7 @@ from PIL import Image
 import mekanism_icons
 import texture_preview as art
 
-ASSETS = art.ROOT / "src/main/resources/assets/mekenthalpy"
+ASSETS = art.ROOT / "src/main/resources/assets/mekexothermic"
 TEXTURES = ASSETS / "textures"
 SHEET = art.ROOT / "docs/texture-sheet.png"
 
@@ -146,16 +146,16 @@ def point_models(made):
         folder, item = name.split("/", 1)
         path = ASSETS / f"models/{folder}/{item}.json"
         old = path.read_text()
-        new = re.sub(r'("(?:layer0|all)": ")[^"]*', rf"\1mekenthalpy:{name}", old)
+        new = re.sub(r'("(?:layer0|all)": ")[^"]*', rf"\1mekexothermic:{name}", old)
         if new != old:
             path.write_text(new)
 
 
 def check_models():
-    """Every Enthalpy texture named by an Enthalpy model must exist."""
+    """Every Exothermic texture named by an Exothermic model must exist."""
     for path in ASSETS.glob("models/**/*.json"):
         for value in json.loads(path.read_text()).get("textures", {}).values():
-            if isinstance(value, str) and value.startswith("mekenthalpy:"):
+            if isinstance(value, str) and value.startswith("mekexothermic:"):
                 assert (TEXTURES / f"{value[12:]}.png").is_file(), f"{path.name}: {value}"
 
 

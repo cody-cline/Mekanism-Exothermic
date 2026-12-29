@@ -1,10 +1,10 @@
 {
   "replace": false,
   "values": [
-    "mekenthalpy:silver_ore",
-    "mekenthalpy:nickel_ore",
-    "mekenthalpy:apatite_ore",
-    "mekenthalpy:cinnabar_ore",
-    "mekenthalpy:sulfur_ore"
+    "mekexothermic:silver_ore",
+    "mekexothermic:nickel_ore",
+    "mekexothermic:apatite_ore",
+    "mekexothermic:cinnabar_ore",
+    "mekexothermic:sulfur_ore"
   ]
 }

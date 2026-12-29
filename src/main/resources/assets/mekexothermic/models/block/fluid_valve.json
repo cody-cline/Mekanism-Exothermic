@@ -1,0 +1,6 @@
+{
+  "parent": "mekexothermic:block/fractionator_body",
+  "textures": {
+    "front": "mekexothermic:block/machine/fluid_valve"
+  }
+}

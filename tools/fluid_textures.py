@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-OUT = Path(__file__).resolve().parents[1] / "src/main/resources/assets/mekenthalpy/textures/block/fluid"
+OUT = Path(__file__).resolve().parents[1] / "src/main/resources/assets/mekexothermic/textures/block/fluid"
 FRAMES = 32
 MOLTEN = [(.80, .50, .07), (.90, .65, .10), (.98, .79, .15), (1, .88, .25), (1, .93, .40), (1, .96, .60), (1, .98, .80), (1, 1, 1)]
 THICK = [(v, v, v) for v in (.70, .75, .80, .84, .88, .92, .96, 1)]

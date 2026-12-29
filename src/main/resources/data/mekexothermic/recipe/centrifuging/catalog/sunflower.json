@@ -1,0 +1,13 @@
+{
+  "type": "mekexothermic:centrifuging",
+  "input": {
+    "item": "minecraft:sunflower",
+    "count": 1
+  },
+  "primary": {
+    "id": "minecraft:yellow_dye",
+    "count": 6
+  },
+  "ticks": 80,
+  "energy_per_tick": 40
+}

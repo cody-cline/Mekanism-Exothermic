@@ -1,0 +1,17 @@
+{
+  "type": "mekexothermic:crystallizing",
+  "input": {
+    "item": "mekanism:salt",
+    "count": 1
+  },
+  "fluid_input": {
+    "tag": "c:brine",
+    "amount": 2000
+  },
+  "primary": {
+    "id": "mekanism:salt",
+    "count": 2
+  },
+  "ticks": 60,
+  "energy_per_tick": 60
+}

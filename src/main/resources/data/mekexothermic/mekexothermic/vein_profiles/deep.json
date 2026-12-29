@@ -1,0 +1,16 @@
+{
+  "veins": [
+    "mekexothermic:echo_copper",
+    "mekexothermic:gloom_coal",
+    "mekexothermic:gloom_iron",
+    "mekexothermic:sculk_redstone"
+  ],
+  "grades": [80, 100, 100, 120],
+  "spread": 1,
+  "associates": [
+    {"item": "minecraft:coal", "count": 1, "source": "minecraft:coal_ore", "source_tag": "c:ores/coal"},
+    {"item": "minecraft:raw_iron", "count": 1, "source": "minecraft:iron_ore", "tag": "c:raw_materials/iron", "source_tag": "c:ores/iron"},
+    {"item": "minecraft:redstone", "count": 1, "source": "minecraft:redstone_ore", "source_tag": "c:ores/redstone", "silk": {"count": 1}},
+    {"item": "minecraft:raw_copper", "count": 1, "source": "minecraft:copper_ore", "tag": "c:raw_materials/copper", "source_tag": "c:ores/copper"}
+  ]
+}

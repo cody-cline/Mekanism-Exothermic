@@ -1,0 +1,10 @@
+{
+  "type": "mekanism:crystallizing",
+  "input": {
+    "amount": 200,
+    "chemical": "mekexothermic:clean_nickel"
+  },
+  "output": {
+    "id": "mekexothermic:crystal_nickel"
+  }
+}

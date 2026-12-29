@@ -1,0 +1,29 @@
+{
+  "type": "mekexothermic:dry_milling",
+  "scrap": {
+    "tag": "c:ores/cinnabar",
+    "count": 1
+  },
+  "result": {
+    "id": "mekexothermic:cinnabar",
+    "count": 2
+  },
+  "byproduct": {
+    "stack": {
+      "id": "minecraft:gravel",
+      "count": 1
+    },
+    "chance_per_10000": 2000
+  },
+  "ticks": 200,
+  "energy_per_tick": 50,
+  "mekexothermic:previous_material_fields": [
+    {
+      "ticks": 80,
+      "energy_per_tick": 80
+    }
+  ],
+  "mineral_yield": {
+    "primary_bonus_per_10000": 5000
+  }
+}

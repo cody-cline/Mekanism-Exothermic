@@ -1,0 +1,6 @@
+{
+  "parent": "mekexothermic:block/pulverizer_body",
+  "textures": {
+    "front": "mekexothermic:block/machine/terrain_breaker"
+  }
+}

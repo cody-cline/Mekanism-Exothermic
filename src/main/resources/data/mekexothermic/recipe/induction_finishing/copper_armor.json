@@ -1,0 +1,22 @@
+{
+  "type": "mekexothermic:metal_reclaiming",
+  "scrap": {
+    "tag": "mekexothermic:recycling/copper_armor",
+    "count": 1
+  },
+  "result": {
+    "id": "minecraft:copper_ingot",
+    "count": 3
+  },
+  "ticks": 80,
+  "energy_per_tick": 60,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "mekexothermic:recycling/copper_armor"
+      }
+    }
+  ]
+}

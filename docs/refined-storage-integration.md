@@ -2,7 +2,7 @@
 
 已接入 Thermal Integration `11.0.1.27` 的石英强化铁冶炼，使用实际 Refined Storage `2.0.9` 的产物。Refined Storage 及对应物品存在时，助熔回收炉用三份铁锭或铁粉与一份石英或石英粉，在 80 刻、6,400 J 后交付四枚原生石英强化铁。现有的原生工作台配方继续成品四枚。 [Thermal Integration 发行构件](https://modrinth.com/mod/thermal-integration/version/hFWGuy24) · [Refined Storage 发行构件](https://modrinth.com/mod/refined-storage/version/lHHiI26k)
 
-配方可覆盖 `data/mekenthalpy/recipe/integration/refinedstorage/quartz_enriched_iron.json`。石英输入同时使用实际 Minecraft 石英与 `c:gems/quartz`、`c:dusts/quartz`。
+配方可覆盖 `data/mekexothermic/recipe/integration/refinedstorage/quartz_enriched_iron.json`。石英输入同时使用实际 Minecraft 石英与 `c:gems/quartz`、`c:dusts/quartz`。
 
 ## 验收
 

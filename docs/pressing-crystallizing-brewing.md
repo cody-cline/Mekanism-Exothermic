@@ -23,7 +23,7 @@
 
 瓶装配方读取当前世界的酿造规则，覆盖原版药水、延时、强化、喷溅和滞留转换。可枚举输入和试剂的 NeoForge 酿造配方也能接入。相同原料、试剂的显式焓能学配方优先，已付费的旧批次可按原配方完成。
 
-整合包可使用 `mekenthalpy:pressing`、`mekenthalpy:crystallizing` 和 `mekenthalpy:brewing`。三类配方都包含 `input`、`primary`、`ticks` 和 `energy_per_tick`。压制另定义 `mold`，结晶定义 `fluid_input`，酿造定义 `reagent`。药水输入可使用 `neoforge:components` 匹配实际物品组件。整桶药液与自动分装的配置另有记录。 [整桶酿造](bulk-brewing.md) · [NeoForge 1.21.1 配方原料文档](https://docs.neoforged.net/docs/1.21.1/resources/server/recipes/ingredients/)
+整合包可使用 `mekexothermic:pressing`、`mekexothermic:crystallizing` 和 `mekexothermic:brewing`。三类配方都包含 `input`、`primary`、`ticks` 和 `energy_per_tick`。压制另定义 `mold`，结晶定义 `fluid_input`，酿造定义 `reagent`。药水输入可使用 `neoforge:components` 匹配实际物品组件。整桶药液与自动分装的配置另有记录。 [整桶酿造](bulk-brewing.md) · [NeoForge 1.21.1 配方原料文档](https://docs.neoforged.net/docs/1.21.1/resources/server/recipes/ingredients/)
 
 ## 验收
 

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "mekexothermic:alloy_inputs/iron"
+    },
+    {
+      "tag": "mekexothermic:alloy_inputs/iron"
+    },
+    {
+      "tag": "mekexothermic:alloy_inputs/nickel"
+    },
+    {
+      "item": "minecraft:fire_charge"
+    }
+  ],
+  "result": {
+    "id": "mekexothermic:invar_ingot",
+    "count": 3
+  }
+}

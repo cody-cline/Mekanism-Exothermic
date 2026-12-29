@@ -1,0 +1,17 @@
+{
+  "type": "mekexothermic:crystallizing",
+  "input": {
+    "item": "mekexothermic:ancient_dust",
+    "count": 1
+  },
+  "fluid_input": {
+    "tag": "c:glowstone",
+    "amount": 1000
+  },
+  "primary": {
+    "id": "mekexothermic:ancient_dust",
+    "count": 2
+  },
+  "ticks": 500,
+  "energy_per_tick": 50
+}

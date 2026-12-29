@@ -1,6 +1,0 @@
-{
-  "parent": "mekenthalpy:block/vacuumulator",
-  "textures": {
-    "front": "mekenthalpy:block/machine/vacuumulator_active"
-  }
-}

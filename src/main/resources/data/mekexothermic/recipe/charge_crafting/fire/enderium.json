@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "mekexothermic:alloy_inputs/lead"
+    },
+    {
+      "tag": "mekexothermic:alloy_inputs/lead"
+    },
+    {
+      "tag": "mekexothermic:alloy_inputs/lead"
+    },
+    {
+      "tag": "c:dusts/diamond"
+    },
+    {
+      "tag": "mekexothermic:alloy_inputs/ender_material"
+    },
+    {
+      "tag": "mekexothermic:alloy_inputs/ender_material"
+    },
+    {
+      "item": "minecraft:fire_charge"
+    }
+  ],
+  "result": {
+    "id": "mekexothermic:enderium_ingot",
+    "count": 2
+  }
+}

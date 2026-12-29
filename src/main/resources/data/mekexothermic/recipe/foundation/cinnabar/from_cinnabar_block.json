@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "mekexothermic:cinnabar_block"
+    }
+  ],
+  "result": {
+    "id": "mekexothermic:cinnabar",
+    "count": 9
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "tag": "c:ores/cinnabar"
+  },
+  "result": {
+    "id": "mekexothermic:cinnabar",
+    "count": 1
+  },
+  "experience": 0.5,
+  "cookingtime": 100
+}

@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "mekenthalpy:honey",
-    "mekenthalpy:flowing_honey"
+    "mekexothermic:honey",
+    "mekexothermic:flowing_honey"
   ]
 }

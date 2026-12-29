@@ -1,0 +1,15 @@
+{
+  "type": "mekexothermic:pressing",
+  "input": {
+    "tag": "c:ingots/melodium",
+    "count": 4
+  },
+  "mold": {
+    "item": "mekexothermic:gear_die"
+  },
+  "primary": {
+    "id": "mekexothermic:melodium_gear"
+  },
+  "ticks": 120,
+  "energy_per_tick": 50
+}

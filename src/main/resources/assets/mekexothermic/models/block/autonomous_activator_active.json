@@ -1,0 +1,6 @@
+{
+  "parent": "mekexothermic:block/autonomous_activator",
+  "textures": {
+    "front": "mekexothermic:block/machine/autonomous_activator_active"
+  }
+}

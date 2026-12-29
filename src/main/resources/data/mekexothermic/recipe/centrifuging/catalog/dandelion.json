@@ -1,0 +1,13 @@
+{
+  "type": "mekexothermic:centrifuging",
+  "input": {
+    "item": "minecraft:dandelion",
+    "count": 1
+  },
+  "primary": {
+    "id": "minecraft:yellow_dye",
+    "count": 3
+  },
+  "ticks": 40,
+  "energy_per_tick": 40
+}

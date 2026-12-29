@@ -1,0 +1,27 @@
+{
+  "machine_types": [
+    "mekexothermic:centrifuge",
+    "mekexothermic:basic_centrifuging_factory",
+    "mekexothermic:advanced_centrifuging_factory",
+    "mekexothermic:elite_centrifuging_factory",
+    "mekexothermic:ultimate_centrifuging_factory",
+    "mekexothermic:induction_reclaimer",
+    "mekexothermic:basic_metal_reclaiming_factory",
+    "mekexothermic:advanced_metal_reclaiming_factory",
+    "mekexothermic:elite_metal_reclaiming_factory",
+    "mekexothermic:ultimate_metal_reclaiming_factory",
+    "mekexothermic:pulverizer",
+    "mekexothermic:basic_pulverizing_factory",
+    "mekexothermic:advanced_pulverizing_factory",
+    "mekexothermic:elite_pulverizing_factory",
+    "mekexothermic:ultimate_pulverizing_factory",
+    "mekexothermic:organic_infuser",
+    "mekexothermic:basic_organic_infusing_factory",
+    "mekexothermic:advanced_organic_infusing_factory",
+    "mekexothermic:elite_organic_infusing_factory",
+    "mekexothermic:ultimate_organic_infusing_factory"
+  ],
+  "required_component": "mekexothermic:hardened_integral_component",
+  "max_per_machine": 1,
+  "specialization": "byproduct_overflow"
+}

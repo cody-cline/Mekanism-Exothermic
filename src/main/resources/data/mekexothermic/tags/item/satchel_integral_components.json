@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "mekexothermic:hardened_integral_component",
+    "mekexothermic:reinforced_integral_component",
+    "mekexothermic:resonant_integral_component",
+    "mekexothermic:dragonsteel_integral_component",
+    "mekexothermic:abyssal_integral_component",
+    "mekexothermic:melodic_integral_component",
+    "mekexothermic:stellar_integral_component"
+  ]
+}

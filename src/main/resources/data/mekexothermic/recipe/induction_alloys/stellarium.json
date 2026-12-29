@@ -1,0 +1,21 @@
+{
+  "type": "mekexothermic:metal_reclaiming",
+  "scrap": {
+    "tag": "mekexothermic:alloy_inputs/netherite",
+    "count": 4
+  },
+  "flux": {
+    "tag": "c:nether_stars",
+    "count": 1
+  },
+  "additive": {
+    "item": "minecraft:clay_ball",
+    "count": 4
+  },
+  "result": {
+    "id": "mekexothermic:stellarium_ingot",
+    "count": 4
+  },
+  "ticks": 3200,
+  "energy_per_tick": 50
+}

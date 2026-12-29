@@ -9,7 +9,7 @@
 
 ## 生存流程
 
-资源菌菇的基底由 `mekenthalpy:resource_mushroom_substrates` 方块标签控制。
+资源菌菇的基底由 `mekexothermic:resource_mushroom_substrates` 方块标签控制。
 
 普通作物的默认灌注配方消耗原料种子、骨粉、250 mB 水和 2,400 J。保种增幅可作用于这些种子配方。资源菌菇的繁殖每批消耗一粒孢子、骨粉、250 mB 水和 9,600 J，得到两粒孢子，专用配方关闭保种。离心提取一粒孢子消耗 4,000 J 并产出一份原料。
 

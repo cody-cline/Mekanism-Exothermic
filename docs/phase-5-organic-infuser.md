@@ -4,8 +4,8 @@
 
 | ID | 用途 |
 | --- | --- |
-| `mekenthalpy:organic_infuser` | 有机灌注器 |
-| `mekenthalpy:seed_recovery_augment` | 种源回收增幅 |
+| `mekexothermic:organic_infuser` | 有机灌注器 |
+| `mekexothermic:seed_recovery_augment` | 种源回收增幅 |
 
 默认一批消耗一份种源、一份骨粉、250 mB 水与 2,400 J，耗时 80 tick，产出一份对应作物。MEK 默认能源换算下每批为 960 FE。安装硬化整体组件后可装备种源回收。对于允许回收的配方，收获时输入槽保留一份原有种源，骨粉、水和能量仍按整批扣除。一个默认增幅槽可选择保留种源或能源效率。
 
@@ -33,7 +33,7 @@
 
 ## 数据包
 
-加工类型为 `mekenthalpy:organic_infusing`，默认文件在 `data/mekenthalpy/recipe/organic_infusing/`。
+加工类型为 `mekexothermic:organic_infusing`，默认文件在 `data/mekexothermic/recipe/organic_infusing/`。
 
 | 字段 | 含义 |
 | --- | --- |
@@ -43,7 +43,7 @@
 | `ticks` / `energy_per_tick` | 基础加工时间和每刻能耗，能源字段以 MEK 原生 J 计 |
 | `allow_seed_recovery` | 是否允许专精，省略时关闭 |
 
-种源回收的机器适用范围和安装上限由 `data/mekenthalpy/mekenthalpy/augments/seed_recovery_augment.json` 声明。配方可重载。更换在途配方会清除旧进度并保留未扣原料。
+种源回收的机器适用范围和安装上限由 `data/mekexothermic/mekexothermic/augments/seed_recovery_augment.json` 声明。配方可重载。更换在途配方会清除旧进度并保留未扣原料。
 
 ## 验收
 

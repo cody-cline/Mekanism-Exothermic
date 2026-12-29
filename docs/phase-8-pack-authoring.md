@@ -8,7 +8,7 @@
 
 ## 服务端配置
 
-目标版 NeoForge 默认在实例的 `config/mekenthalpy-server.toml` 中生成配置。要单独为一个存档配置，可在启动前把同名文件放到该存档的 `serverconfig/`，该文件会优先生效。整合包可在实例的 `defaultconfigs/` 提供起始文件，供加载器初始化缺少的配置。开启 NeoForge 文件监听时，保存当前生效路径上的有效 TOML 会在运行中更新限制。
+目标版 NeoForge 默认在实例的 `config/mekexothermic-server.toml` 中生成配置。要单独为一个存档配置，可在启动前把同名文件放到该存档的 `serverconfig/`，该文件会优先生效。整合包可在实例的 `defaultconfigs/` 提供起始文件，供加载器初始化缺少的配置。开启 NeoForge 文件监听时，保存当前生效路径上的有效 TOML 会在运行中更新限制。
 
 | `[upgrades]` 配置 | 默认值 | 效果 |
 | --- | ---: | --- |
@@ -23,29 +23,29 @@
 
 整体组件和增幅可用 `machine_types` 指定方块实体类型、用 `machine_tags` 指定方块标签，或用 `machine_kinds` 选择按实际机器类型识别的附属组。三项同时配置时匹配任一项即可。高档组件若省略这三项，就继承父组件的目标。标签或附属组匹配后，还会检查机器实际具备的容量、出料或工厂能力。
 
-`custom_machine` 包含通过 Mekanism: Custom Machines 注册的八种单机。`timed_custom_machine` 只包含有加工进度的七种，用于加工放大器。`magic_machine` 和 `magic_factory` 分别面向 Mekanism Magic 适配的机器及工厂。附属单机、物品工厂和化学类高级工厂仍可用方块标签 `mekenthalpy:addon_processing_machines`、`mekenthalpy:addon_processing_factories` 和 `mekenthalpy:addon_advanced_factories` 定制。
+`custom_machine` 包含通过 Mekanism: Custom Machines 注册的八种单机。`timed_custom_machine` 只包含有加工进度的七种，用于加工放大器。`magic_machine` 和 `magic_factory` 分别面向 Mekanism Magic 适配的机器及工厂。附属单机、物品工厂和化学类高级工厂仍可用方块标签 `mekexothermic:addon_processing_machines`、`mekexothermic:addon_processing_factories` 和 `mekexothermic:addon_advanced_factories` 定制。
 
-独立流体罐和化学品罐分别使用 `mekenthalpy:fluid_storage_tanks`、`mekenthalpy:chemical_storage_tanks`。整合组件的 `device_tank_multiplier` 乘以已生效增幅的 `fluid_capacity_multiplier` 或 `chemical_capacity_multiplier`，然后计算扩容附魔和服务端容量上限。服务器重载规则后，管道和物品能力按新容量接受输入，已有存量可继续排出。
+独立流体罐和化学品罐分别使用 `mekexothermic:fluid_storage_tanks`、`mekexothermic:chemical_storage_tanks`。整合组件的 `device_tank_multiplier` 乘以已生效增幅的 `fluid_capacity_multiplier` 或 `chemical_capacity_multiplier`，然后计算扩容附魔和服务端容量上限。服务器重载规则后，管道和物品能力按新容量接受输入，已有存量可继续排出。
 
-箱柜使用方块标签 `mekenthalpy:storage_bins`。整合组件 JSON 的 `item_storage_multiplier` 决定箱柜容量倍率，省略时为 1。五档默认值依次为 1.5、2、3、4、6，扩容附魔在组件之后计算。批量弹出组件的 `requests_per_cycle` 包含箱柜的第一笔原生弹出，默认每轮最多 8 笔。`blocked_ticks` 指出口堵塞后的重试间隔，默认 12 刻。
+箱柜使用方块标签 `mekexothermic:storage_bins`。整合组件 JSON 的 `item_storage_multiplier` 决定箱柜容量倍率，省略时为 1。五档默认值依次为 1.5、2、3、4、6，扩容附魔在组件之后计算。批量弹出组件的 `requests_per_cycle` 包含箱柜的第一笔原生弹出，默认每轮最多 8 笔。`blocked_ticks` 指出口堵塞后的重试间隔，默认 12 刻。
 
-发电机的 `mekenthalpy:mekanism_generators` 方块标签涵盖 MEK Generators、Evolved、MoreMachine 和 Advanced Generators 的供电设备。`mekenthalpy:mekanism_renewable_generators` 包含其中的风力、太阳能与月能机组，并引用 `mekenthalpy:advanced_solar_generators`。燃气增压、发电效率和月光增幅在匹配标签后还会校验机组是否具有对应的发电结算能力。默认输出线圈的 `energy_export_multiplier` 为 2。 [附属机组清单](buffers-generator-augments.md#附属发电机)
+发电机的 `mekexothermic:mekanism_generators` 方块标签涵盖 MEK Generators、Evolved、MoreMachine 和 Advanced Generators 的供电设备。`mekexothermic:mekanism_renewable_generators` 包含其中的风力、太阳能与月能机组，并引用 `mekexothermic:advanced_solar_generators`。燃气增压、发电效率和月光增幅在匹配标签后还会校验机组是否具有对应的发电结算能力。默认输出线圈的 `energy_export_multiplier` 为 2。 [附属机组清单](buffers-generator-augments.md#附属发电机)
 
-燃气增压增幅的 `gas_burn_rate_multiplier` 默认是 2，接受 1 至 4。可在 `data/mekenthalpy/mekenthalpy/augments/gas_burn_rate_augment.json` 覆盖。MEK 按原有燃料数据和储能空位结算。热力发电机、生物能发电机的燃料罐使用通用流体扩容规则。 [装配与实测](buffers-generator-augments.md#mek-原版燃气与液体发电机)
+燃气增压增幅的 `gas_burn_rate_multiplier` 默认是 2，接受 1 至 4。可在 `data/mekexothermic/mekexothermic/augments/gas_burn_rate_augment.json` 覆盖。MEK 按原有燃料数据和储能空位结算。热力发电机、生物能发电机的燃料罐使用通用流体扩容规则。 [装配与实测](buffers-generator-augments.md#mek-原版燃气与液体发电机)
 
 风光发电增幅的 `renewable_generation_multiplier` 默认 1.25，范围 1 至 2。月光发电增幅的 `moonlight_generation_multiplier` 默认 0.25，范围 0 至 1。它们分别在同目录的 `renewable_generation_augment.json` 与 `moonlight_generation_augment.json` 中配置。多环泵注器已有的 `fuel_duration_multiplier` 也作为生物能发电机每毫桶产电倍率。 [装配与实测](buffers-generator-augments.md#风光月光与生物能发电)
 
-发电效率增幅的 `generator_efficiency_multiplier` 位于 `data/mekenthalpy/mekenthalpy/augments/generator_efficiency_augment.json`，默认 1.25，范围 1 至 1.5。热力发电仍受实际释放热量限制。燃气发电的增益只作用于 `mekanism:ethene`。 [装配与实测](buffers-generator-augments.md#热转电与乙烯增效)
+发电效率增幅的 `generator_efficiency_multiplier` 位于 `data/mekexothermic/mekexothermic/augments/generator_efficiency_augment.json`，默认 1.25，范围 1 至 1.5。热力发电仍受实际释放热量限制。燃气发电的增益只作用于 `mekanism:ethene`。 [装配与实测](buffers-generator-augments.md#热转电与乙烯增效)
 
 ## 样例
 
-运行 `gradlew.bat packAuthoringExample` 可在 `build/examples/` 生成 `mke-pack-balance.zip`。这是可直接放入存档 `datapacks` 的数据包，ZIP 根目录包含 `pack.mcmeta` 和 `data/`。在运行中的服务端放入文件后执行 `/reload`，用 `/datapack list enabled` 查看是否已启用。样例的服务端文件位于 [mekenthalpy-server.toml](../examples/pack-authoring/mekenthalpy-server.toml)。
+运行 `gradlew.bat packAuthoringExample` 可在 `build/examples/` 生成 `mke-pack-balance.zip`。这是可直接放入存档 `datapacks` 的数据包，ZIP 根目录包含 `pack.mcmeta` 和 `data/`。在运行中的服务端放入文件后执行 `/reload`，用 `/datapack list enabled` 查看是否已启用。样例的服务端文件位于 [mekexothermic-server.toml](../examples/pack-authoring/mekexothermic-server.toml)。
 
 - 示例数据包将能效增幅设为 `0.75`，适用范围为 MEK 电力熔炼炉、基础熔炼工厂和 MKE 助熔回收炉。覆盖该规则时，`machine_types` 是该增幅的完整适用列表。
 - 示例 TOML 把通用能效倍率的下限设为 `0.9`。同时启用样例数据包和配置后，该增幅的实际耗电倍率为 `0.9`。储能上限为 `1.25` 倍，最多开放 1 个增幅槽，专精增幅停用。
 - 示例数据包给助熔回收炉新增金铲回收。消耗金铲和一份沙子，支付 3,200 J 后得到 4 颗金粒。
 
-金铲样例登记为 `mekenthalpy:induction_finishing/gold_shovel_example`。助熔回收炉按配方 ID 顺序查找可用配方。该 ID 让带沙的样例在通用金工具规则前匹配。没有沙时金铲仍可走通用回收。
+金铲样例登记为 `mekexothermic:induction_finishing/gold_shovel_example`。助熔回收炉按配方 ID 顺序查找可用配方。该 ID 让带沙的样例在通用金工具规则前匹配。没有沙时金铲仍可走通用回收。
 
 ## 可选 KubeJS 样例
 
@@ -53,7 +53,7 @@
 
 实际验证使用 KubeJS `2101.7.2-build.381` 和 Rhino `2101.2.8-build.91`。从 `kubejs/data/` 读入的能效规则实际生效，脚本配方在独立服务端完成加工。将测试实例中的脚本产量从 5 改为 6 后执行 `/reload`，新批次产出 6 颗金粒。发行 JAR 继续保留现有的 Mekanism 硬依赖。
 
-`alpha.133` 把脚本配方登记为 `mekenthalpy:induction_finishing/gold_hoe_example`，确保金锄加沙先匹配样例。当前打包独立服复验第一次产出 5 颗金粒，修改脚本并执行 `/reload` 后产出 6 颗，两次均扣除 3,000 J。日志位于 `run/chemical-capacity-qa/server-alpha133-final-kubejs.log`。
+`alpha.133` 把脚本配方登记为 `mekexothermic:induction_finishing/gold_hoe_example`，确保金锄加沙先匹配样例。当前打包独立服复验第一次产出 5 颗金粒，修改脚本并执行 `/reload` 后产出 6 颗，两次均扣除 3,000 J。日志位于 `run/chemical-capacity-qa/server-alpha133-final-kubejs.log`。
 
 ## 本地发布检查
 
@@ -88,7 +88,7 @@
 | NeoForge、Mekanism 与 MKE | 34 项 GameTest 通过。独立服务端从样例数据包加工金铲，产出 4 颗金粒 |
 | 上述配置加 Mekanism Extras `1.4.1` 和同版 Generators | 34 项 GameTest 通过 |
 | 独立服务端热重载 | 同一原铁熔炼配方，样例 `0.75` 按每 tick 向上取整总耗电 7,600 J。写入 `0.9` 下限后，下一批耗电 9,000 J |
-| 独立服务端重启并启用单存档覆盖 | 确认加载 `world/serverconfig/mekenthalpy-server.toml`。停用 MEK 原生机器的 MKE 效果后，熔炼耗电为 10,000 J，已安装部件仍在 |
+| 独立服务端重启并启用单存档覆盖 | 确认加载 `world/serverconfig/mekexothermic-server.toml`。停用 MEK 原生机器的 MKE 效果后，熔炼耗电为 10,000 J，已安装部件仍在 |
 | 装有 KubeJS 和 Rhino 的独立服务端 | `kubejs/data/` 与自定义配方脚本均通过实际加工，脚本重载后产量同步变化 |
 
 | 构件 | SHA-256 |

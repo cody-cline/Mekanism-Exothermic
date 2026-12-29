@@ -1,6 +1,6 @@
 {
   "replace": false,
   "values": [
-    "mekenthalpy:crystal_nickel"
+    "mekexothermic:crystal_nickel"
   ]
 }

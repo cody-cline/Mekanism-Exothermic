@@ -23,17 +23,17 @@ def output = layout.buildDirectory.dir('generated/higher-factories')
 def generate = tasks.register('generateHigherFactories') {
     inputs.property('factoryBranches', factoryBranches)
     inputs.files(fileTree(resourcesRoot) {
-        include 'assets/mekenthalpy/blockstates/ultimate_*factory.json'
-        include 'assets/mekenthalpy/models/*/ultimate_*factory*.json'
-        include 'data/mekenthalpy/recipe/factory/ultimate/*.json'
-        include 'data/mekenthalpy/advancement/recipes/factory/ultimate/*.json'
-        include 'data/mekenthalpy/loot_table/blocks/ultimate_*factory.json'
-        include 'data/mekenthalpy/tags/block/*_hosts.json'
+        include 'assets/mekexothermic/blockstates/ultimate_*factory.json'
+        include 'assets/mekexothermic/models/*/ultimate_*factory*.json'
+        include 'data/mekexothermic/recipe/factory/ultimate/*.json'
+        include 'data/mekexothermic/advancement/recipes/factory/ultimate/*.json'
+        include 'data/mekexothermic/loot_table/blocks/ultimate_*factory.json'
+        include 'data/mekexothermic/tags/block/*_hosts.json'
     })
     outputs.dir(output)
     doLast {
         def folder = output.get().asFile
-        def root = 'data/mekenthalpy'
+        def root = 'data/mekexothermic'
         def data = { String name -> new File(resourcesRoot, name + '.json').getText('UTF-8') }
         def write = { String name, Object content ->
             def dest = new File(folder, name + '.json')
@@ -53,15 +53,15 @@ def generate = tasks.register('generateHigherFactories') {
                 families.each { family ->
                     String base = "ultimate_${family}_factory"
                     String block = "${tier}_${family}_factory"
-                    String input = "mekenthalpy:${previous}_${family}_factory"
-                    String id = "mekenthalpy:${block}"
+                    String input = "mekexothermic:${previous}_${family}_factory"
+                    String id = "mekexothermic:${block}"
                     def entry = [id: id, required: false]
                     tags.higher_factories.add(entry)
                     filter.each { type, members ->
-                        if (members.contains('mekenthalpy:' + base)) tags["higher_${type}_factories"].add(entry)
+                        if (members.contains('mekexothermic:' + base)) tags["higher_${type}_factories"].add(entry)
                     }
                     ['blockstates', 'models/item', 'models/block'].each { path ->
-                        def part = "assets/mekenthalpy/${path}/"
+                        def part = "assets/mekexothermic/${path}/"
                         for (String suffix : (path == 'models/block' ? ['', '_active'] : [''])) {
                             def json = data(part + base + suffix).replace(base, block)
                             def active = suffix.isEmpty() ? '' : 'active/'
@@ -83,7 +83,7 @@ def generate = tasks.register('generateHigherFactories') {
                     write("${root}/recipe/factory/${tier}/${family}", guard + recipe)
                     def unlock = new JsonSlurper().parseText(data("${root}/advancement/recipes/factory/ultimate/${family}")
                             .replace('factory/ultimate/', "factory/${tier}/".toString())
-                            .replace("mekenthalpy:elite_${family}_factory".toString(), input))
+                            .replace("mekexothermic:elite_${family}_factory".toString(), input))
                     write("${root}/advancement/recipes/factory/${tier}/${family}", guard + unlock)
                     def loot = new JsonSlurper().parseText(data("${root}/loot_table/blocks/${base}").replace(base, block))
                     write("${root}/loot_table/blocks/${block}", guard + loot)

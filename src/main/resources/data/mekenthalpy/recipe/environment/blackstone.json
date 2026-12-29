@@ -1,8 +1,0 @@
-{
-  "type": "mekenthalpy:rock_generating",
-  "adjacent": "minecraft:blue_ice",
-  "result": {
-    "id": "minecraft:blackstone"
-  },
-  "ticks": 20
-}

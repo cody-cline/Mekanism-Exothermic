@@ -1,6 +1,6 @@
 {
   "replace": false,
   "values": [
-    "mekenthalpy:invar_dust"
+    "mekexothermic:invar_dust"
   ]
 }

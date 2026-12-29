@@ -1,0 +1,27 @@
+{
+  "type": "mekexothermic:metal_reclaiming",
+  "scrap": {
+    "tag": "mekexothermic:alloy_inputs/copper",
+    "count": 3
+  },
+  "flux": {
+    "tag": "mekexothermic:alloy_inputs/silver",
+    "count": 1
+  },
+  "result": {
+    "id": "mekexothermic:signalum_ingot",
+    "count": 4
+  },
+  "ticks": 600,
+  "energy_per_tick": 50,
+  "mekexothermic:previous_material_fields": [
+    {
+      "ticks": 120,
+      "energy_per_tick": 250
+    }
+  ],
+  "additive": {
+    "tag": "c:dusts/redstone",
+    "count": 4
+  }
+}

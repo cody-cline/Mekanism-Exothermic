@@ -1,0 +1,30 @@
+{
+  "replace": false,
+  "values": [
+    "#mekexothermic:higher_fluid_factories",
+    "mekexothermic:advanced_brewing_factory",
+    "mekexothermic:advanced_crystallizing_factory",
+    "mekexothermic:advanced_fluid_transposing_factory",
+    "mekexothermic:advanced_organic_infusing_factory",
+    "mekexothermic:basic_brewing_factory",
+    "mekexothermic:basic_crystallizing_factory",
+    "mekexothermic:basic_fluid_transposing_factory",
+    "mekexothermic:basic_organic_infusing_factory",
+    "mekexothermic:brine_crystallizer",
+    "mekexothermic:decoctive_diffuser",
+    "mekexothermic:elite_brewing_factory",
+    "mekexothermic:elite_crystallizing_factory",
+    "mekexothermic:elite_fluid_transposing_factory",
+    "mekexothermic:elite_organic_infusing_factory",
+    "mekexothermic:fluid_transposer",
+    "mekexothermic:organic_infuser",
+    "mekexothermic:potion_brewer",
+    "mekexothermic:tinker_bench",
+    "mekexothermic:ultimate_brewing_factory",
+    "mekexothermic:ultimate_crystallizing_factory",
+    "mekexothermic:ultimate_fluid_transposing_factory",
+    "mekexothermic:ultimate_organic_infusing_factory",
+    "mekexothermic:arcane_ensorcellator",
+    "mekexothermic:fluid_fabricator"
+  ]
+}

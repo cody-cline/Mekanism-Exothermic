@@ -1,0 +1,21 @@
+{
+  "type": "mekexothermic:centrifuging",
+  "input": {
+    "item": "mekexothermic:captured_blaze",
+    "count": 1
+  },
+  "primary": {
+    "id": "minecraft:blaze_rod",
+    "count": 1
+  },
+  "secondary": {
+    "id": "mekexothermic:capture_capsule",
+    "count": 1
+  },
+  "liquid": {
+    "id": "mekexothermic:experience",
+    "amount": 120
+  },
+  "ticks": 120,
+  "energy_per_tick": 120
+}

@@ -1,0 +1,10 @@
+{
+  "parent": "mekexothermic:block/reinforced_glass_base",
+  "textures": {
+    "framed": "mekexothermic:block/glass/signalum/framed",
+    "horizontal_edge": "mekexothermic:block/glass/signalum/horizontal_edge",
+    "vertical_edge": "mekexothermic:block/glass/signalum/vertical_edge",
+    "inside_corner": "mekexothermic:block/glass/signalum/inside_corner",
+    "clear": "mekexothermic:block/glass/signalum/clear"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "mekexothermic:block/rock_melter",
+  "textures": {
+    "front": "mekexothermic:block/machine/rock_melter_active"
+  }
+}

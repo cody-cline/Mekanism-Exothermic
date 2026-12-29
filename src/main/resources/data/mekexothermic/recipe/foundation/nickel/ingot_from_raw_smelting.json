@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "tag": "c:raw_materials/nickel"
+  },
+  "result": {
+    "id": "mekexothermic:nickel_ingot"
+  },
+  "experience": 0.35,
+  "cookingtime": 200
+}

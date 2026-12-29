@@ -38,9 +38,9 @@
 
 ## 数据包
 
-`data/mekenthalpy/mekenthalpy/augments/multi_source_augment.json` 的 `source_rate_bonus` 接受 0.01 至 1。每个额外源按相同基数加算。默认 0.5 时，两处额外源合计将整合组件提供的速率再乘 2。
+`data/mekexothermic/mekexothermic/augments/multi_source_augment.json` 的 `source_rate_bonus` 接受 0.01 至 1。每个额外源按相同基数加算。默认 0.5 时，两处额外源合计将整合组件提供的速率再乘 2。
 
-挤出配方位于 `data/mekenthalpy/recipe/environment/`。配方字段包括相邻冷却方块 `adjacent`、可选底座 `below`、产物 `result`、加工刻数 `ticks` 和可选优先级 `priority`。优先级相同的配方优先采用带底座条件的条目。整合组件可用 `device_rate_multiplier` 和 `device_tank_multiplier` 调整这两台设备，缺省值为 1。
+挤出配方位于 `data/mekexothermic/recipe/environment/`。配方字段包括相邻冷却方块 `adjacent`、可选底座 `below`、产物 `result`、加工刻数 `ticks` 和可选优先级 `priority`。优先级相同的配方优先采用带底座条件的条目。整合组件可用 `device_rate_multiplier` 和 `device_tank_multiplier` 调整这两台设备，缺省值为 1。
 
 ## 验收
 

@@ -1,6 +1,0 @@
-{
-  "parent": "mekenthalpy:block/rock_melter",
-  "textures": {
-    "front": "mekenthalpy:block/machine/rock_melter_active"
-  }
-}

@@ -1,0 +1,6 @@
+{
+  "parent": "mekexothermic:block/induction_reclaimer_body",
+  "textures": {
+    "front": "mekexothermic:block/machine/igneous_extruder"
+  }
+}

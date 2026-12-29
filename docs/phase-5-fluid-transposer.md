@@ -4,8 +4,8 @@
 
 | 物品 | 注册 ID |
 | --- | --- |
-| 流体转置机 | `mekenthalpy:fluid_transposer` |
-| 定量灌注增幅 | `mekenthalpy:metered_infusion_augment` |
+| 流体转置机 | `mekexothermic:fluid_transposer` |
+| 定量灌注增幅 | `mekexothermic:metered_infusion_augment` |
 
 两者可用工作台合成。普通右键打开机器，投入材料后，界面显示选中的灌注或提取方向和本批流体量。通过机器右侧的组件页签管理增幅。定量灌注需要硬化整体组件。
 
@@ -39,9 +39,9 @@
 
 ## 数据包
 
-加工类型为 `mekenthalpy:fluid_transposing`，定义位于 `data/mekenthalpy/recipe/fluid_transposing/`。配方使用有量 `input` 和物品栈 `result`，并声明 `fluid_input` 或 `fluid_output` 之一。可选 `metering_floor` 用于指定最低灌注液量，省略时该条配方没有定量减耗。默认泥巴配方的下限为 600 mB。
+加工类型为 `mekexothermic:fluid_transposing`，定义位于 `data/mekexothermic/recipe/fluid_transposing/`。配方使用有量 `input` 和物品栈 `result`，并声明 `fluid_input` 或 `fluid_output` 之一。可选 `metering_floor` 用于指定最低灌注液量，省略时该条配方没有定量减耗。默认泥巴配方的下限为 600 mB。
 
-定量灌注规则位于 `data/mekenthalpy/mekenthalpy/augments/metered_infusion_augment.json`，可修改 `fluid_usage_multiplier`。配方的 `ticks` 和 `energy_per_tick` 控制加工时长和 MEK 原生 J 能耗。
+定量灌注规则位于 `data/mekexothermic/mekexothermic/augments/metered_infusion_augment.json`，可修改 `fluid_usage_multiplier`。配方的 `ticks` 和 `energy_per_tick` 控制加工时长和 MEK 原生 J 能耗。
 
 ## 验收
 

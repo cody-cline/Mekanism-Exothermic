@@ -1,0 +1,14 @@
+package dev.mekexothermic.mixin;
+
+import net.minecraft.world.entity.ExperienceOrb;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.gen.Accessor;
+
+@Mixin(ExperienceOrb.class)
+public interface ExperienceOrbAccessor {
+    @Accessor("count")
+    int mekexothermic$getCount();
+
+    @Accessor("count")
+    void mekexothermic$setCount(int count);
+}

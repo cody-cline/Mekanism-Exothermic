@@ -1,6 +1,0 @@
-{
-  "parent": "mekenthalpy:block/tinker_bench",
-  "textures": {
-    "front": "mekenthalpy:block/machine/tinker_bench_active"
-  }
-}

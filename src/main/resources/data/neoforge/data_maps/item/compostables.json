@@ -1,18 +1,18 @@
 {
   "values": {
-    "mekenthalpy:glowstone_mushroom_spores": {
+    "mekexothermic:glowstone_mushroom_spores": {
       "chance": 0.3,
       "can_villager_compost": true
     },
-    "mekenthalpy:gunpowder_mushroom_spores": {
+    "mekexothermic:gunpowder_mushroom_spores": {
       "chance": 0.3,
       "can_villager_compost": true
     },
-    "mekenthalpy:redstone_mushroom_spores": {
+    "mekexothermic:redstone_mushroom_spores": {
       "chance": 0.3,
       "can_villager_compost": true
     },
-    "mekenthalpy:slime_mushroom_spores": {
+    "mekexothermic:slime_mushroom_spores": {
       "chance": 0.3,
       "can_villager_compost": true
     }

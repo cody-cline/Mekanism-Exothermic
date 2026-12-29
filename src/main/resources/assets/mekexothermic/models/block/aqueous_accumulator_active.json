@@ -1,0 +1,6 @@
+{
+  "parent": "mekexothermic:block/aqueous_accumulator",
+  "textures": {
+    "front": "mekexothermic:block/machine/aqueous_accumulator_active"
+  }
+}

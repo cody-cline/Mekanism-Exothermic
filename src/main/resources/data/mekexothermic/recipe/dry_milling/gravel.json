@@ -1,0 +1,21 @@
+{
+  "type": "mekexothermic:dry_milling",
+  "scrap": {
+    "tag": "mekexothermic:milling_inputs/gravel",
+    "count": 1
+  },
+  "result": {
+    "id": "minecraft:sand",
+    "count": 1
+  },
+  "byproduct": {
+    "stack": {
+      "id": "minecraft:flint",
+      "count": 1
+    },
+    "chance_per_10000": 2000
+  },
+  "ticks": 80,
+  "energy_per_tick": 80,
+  "mineral_yield": {}
+}

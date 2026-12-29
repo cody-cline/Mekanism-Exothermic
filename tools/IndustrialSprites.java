@@ -6,7 +6,7 @@ import javax.imageio.ImageIO;
 
 /** Standalone 16px sprite source for the 0.2 industrial set. Run from the repository root with Java 21. */
 class IndustrialSprites {
-    static final Path ROOT = Path.of("src/main/resources/assets/mekenthalpy/textures");
+    static final Path ROOT = Path.of("src/main/resources/assets/mekexothermic/textures");
 
     static void paint(BufferedImage image, String[] rows, String palette, int x, int y) {
         String[] colors = palette.split(" ");

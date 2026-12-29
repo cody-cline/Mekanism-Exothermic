@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:experience_bottle"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ingredient"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "mekexothermic:cultivation/glowstone_mushroom_spores",
+      "mekexothermic:cultivation/gunpowder_mushroom_spores",
+      "mekexothermic:cultivation/redstone_mushroom_spores",
+      "mekexothermic:cultivation/slime_mushroom_spores"
+    ]
+  }
+}

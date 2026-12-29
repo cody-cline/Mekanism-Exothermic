@@ -1,0 +1,27 @@
+{
+  "type": "mekexothermic:metal_reclaiming",
+  "scrap": {
+    "tag": "mekexothermic:alloy_inputs/lead",
+    "count": 3
+  },
+  "flux": {
+    "tag": "c:dusts/diamond",
+    "count": 1
+  },
+  "result": {
+    "id": "mekexothermic:enderium_ingot",
+    "count": 2
+  },
+  "ticks": 800,
+  "energy_per_tick": 50,
+  "mekexothermic:previous_material_fields": [
+    {
+      "ticks": 160,
+      "energy_per_tick": 250
+    }
+  ],
+  "additive": {
+    "tag": "mekexothermic:alloy_inputs/ender_material",
+    "count": 2
+  }
+}

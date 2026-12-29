@@ -1,0 +1,11 @@
+{
+  "machine_types": [
+    "mekexothermic:aqueous_accumulator",
+    "mekexothermic:igneous_extruder"
+  ],
+  "required_component": "mekexothermic:hardened_integral_component",
+  "max_per_machine": 1,
+  "scope": "specialization",
+  "specialization": "multi_source",
+  "source_rate_bonus": 0.5
+}

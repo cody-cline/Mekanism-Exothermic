@@ -10,7 +10,7 @@
 
 ## ADR-002｜模块与可选联动
 
-**状态：设计已记录。** 所有自有注册 ID 使用 `mekenthalpy`。按实际功能增加 `api`、`component`、`augment`、`upgrade`、`machine`、`factory`、`recipe`、`material`、`config`、`client`、`datagen`，版本特定接线集中在 `integration/mekanism`、`integration/thermal` 和 `mixin`。
+**状态：设计已记录。** 所有自有注册 ID 使用 `mekexothermic`。按实际功能增加 `api`、`component`、`augment`、`upgrade`、`machine`、`factory`、`recipe`、`material`、`config`、`client`、`datagen`，版本特定接线集中在 `integration/mekanism`、`integration/thermal` 和 `mixin`。
 
 核心的公共签名、入口和静态初始化仅依赖主线必需模块。可选联动先按加载器及配置检查模块，再进入包含第三方类型的实现。客户端窗口和屏幕注册有单独的客户端入口。Forge 1.20.1 将单独建立分支，以官方双向联动为主。未来 1.21.1 有官方 Thermal 时，在现有注册 ID 与存档格式上增加可选适配。材料通过通用标签、条件配方和必要的存档迁移去重。
 
@@ -223,7 +223,7 @@ GUI 使用原版菜单的槽位和数据同步。服务端每次操作重验当�
 
 ## ADR-031｜物品燃料分机匹配与容器回收
 
-**状态。** 物品燃料配方继续使用 `mekenthalpy:combustion_fuel`，可按 `generator` 分给普通燃烧、食物和宝石发电机。省略该项的配方仍进入普通燃烧发电机。食物回收容器和燃料扣除在同次点火结算，容器槽必须有足够空间。
+**状态。** 物品燃料配方继续使用 `mekexothermic:combustion_fuel`，可按 `generator` 分给普通燃烧、食物和宝石发电机。省略该项的配方仍进入普通燃烧发电机。食物回收容器和燃料扣除在同次点火结算，容器槽必须有足够空间。
 
 **理由。** 复用已有计费、满仓和续烧机制可以保持能源结算一致。独立匹配避免不同机种争用燃料规则。空容器脱离已付燃烧进度单独保存，读回已点火的批次时可以直接续烧。
 
@@ -931,7 +931,7 @@ Evolved 的高阶发电机方块提供电池槽，其物品注册缺少对应槽
 
 原地安装器沿用 MEK 的升级数据，接收机器按已装部件的有效储能上限检查能否接收全部电量。工作台升档时，MEK 会尝试向目标物品重新插入供体库存，普通单机进度则只写入方块存档。三种物品工厂因此先按线号安置原有主料与产物，再把共用副料和充能物品放到目标对应槽位。旧库存只移交一次，其他合成材料仍交给 MEK 处理。 [MEK 升档配方](https://github.com/mekanism/Mekanism/blob/a00109e4856fd38b9c5b3dd7f22ce4a59cd65a80/src/main/java/mekanism/common/recipe/upgrade/MekanismShapedRecipe.java) · [融合工厂库存](https://github.com/mekanism/Mekanism/blob/a00109e4856fd38b9c5b3dd7f22ce4a59cd65a80/src/main/java/mekanism/common/tile/factory/TileEntityCombiningFactory.java)
 
-拆机时，有已付进度的线把线号、刻数、主料样本及加工提速参数写入可选物品组件 `mekenthalpy:native_factory_work`，融合另记共用副料。放置时核对加工家族和原料的物品数据，匹配的线继续原批次。旧设备物品可直接读回。若目标容量装不下携带的电量，安装器和工作台都会保留原料供玩家取回。
+拆机时，有已付进度的线把线号、刻数、主料样本及加工提速参数写入可选物品组件 `mekexothermic:native_factory_work`，融合另记共用副料。放置时核对加工家族和原料的物品数据，匹配的线继续原批次。旧设备物品可直接读回。若目标容量装不下携带的电量，安装器和工作台都会保留原料供玩家取回。
 
 ## ADR-148｜原版机器的升级输入格和背包快捷装入共用焓能学规则
 
@@ -1001,7 +1001,7 @@ Productive Metalworks 同装时才绑定其普通熔融与浇铸配方的公开�
 
 空手右击成型的聚变、硅岩和 Better Fusion 端口时，打开同一结构的原生控制器菜单。部件操作按被点击端口校验玩家距离，并复核端口与控制器仍在同一成型结构内。控制器和端口的权限都参与判定。潜行切换端口模式和持工具操作沿用上游入口。
 
-Better Fusion 1.5.9rc1 与 MEK 聚变的原生管理器都使用 `fusionreactor` 存档键。同装时两个管理器可能拿到同一个 `SavedData` 对象，文件由先初始化的管理器负责写入。将 Better Fusion 的管理器名称改成 `mekenthalpy_bfr_fusionreactor`，沿用 MEK 的结构缓存和数据文件机制。新文件首次生成时，仅导入旧共用文件中带 Better Fusion 反应性字段的记录并保留原缓存标识。迁移范围取决于旧文件中实际写入的记录。 [Better Fusion 1.5.9rc1](https://modrinth.com/mod/better-fusion-reactor-for-mekanism/version/C7Xjk3uY) · [MEK 多方块管理器](https://github.com/mekanism/Mekanism/blob/v1.21.1-10.7.19.85/src/main/java/mekanism/common/lib/multiblock/MultiblockManager.java)
+Better Fusion 1.5.9rc1 与 MEK 聚变的原生管理器都使用 `fusionreactor` 存档键。同装时两个管理器可能拿到同一个 `SavedData` 对象，文件由先初始化的管理器负责写入。将 Better Fusion 的管理器名称改成 `mekexothermic_bfr_fusionreactor`，沿用 MEK 的结构缓存和数据文件机制。新文件首次生成时，仅导入旧共用文件中带 Better Fusion 反应性字段的记录并保留原缓存标识。迁移范围取决于旧文件中实际写入的记录。 [Better Fusion 1.5.9rc1](https://modrinth.com/mod/better-fusion-reactor-for-mekanism/version/C7Xjk3uY) · [MEK 多方块管理器](https://github.com/mekanism/Mekanism/blob/v1.21.1-10.7.19.85/src/main/java/mekanism/common/lib/multiblock/MultiblockManager.java)
 
 ## ADR-160｜熔岩和流体精炼工厂共用右侧液槽
 
@@ -1275,7 +1275,7 @@ ME 变体继承对应加工类型和四类加工能力标签。额外工厂等�
 
 ## ADR-207｜ME 单机按实际加工方式接入增幅
 
-为本轮 25 个方块增加可选标签 `mekenthalpy:me_single_processors`。整体组件和通用增幅先匹配数据包，再核对实际容器、输入方向和能量计费方式。ME 配方路由、网络供电和回库开关仍由 Mek Energistics 管理。
+为本轮 25 个方块增加可选标签 `mekexothermic:me_single_processors`。整体组件和通用增幅先匹配数据包，再核对实际容器、输入方向和能量计费方式。ME 配方路由、网络供电和回库开关仍由 Mek Energistics 管理。
 
 有进度的机器沿用 MEK 的工时与已付批次。公式装配器直接读取工时字段，服务端判断与菜单读数同时调整。连续处理机的 CachedRecipe 已按实际操作数扣费，因此只计单批成本修正，避免把吞吐倍率计费两次。电解保留原生单批电费下限，日照为零和热量不足时不得借增幅开工。扩容复用现有可变容量储罐并保留原生插入、提取、属性校验和菜单同步。
 
@@ -1431,3 +1431,7 @@ Mek Energistics 3.0.7 的 Evolved 普通升级匹配也会选中自带 ME 供应
 ## ADR-232｜机器不再储存经验
 
 加工机器、原生熔炼与锯切设备不再累积经验，领取按钮、对应网络包、配方中的经验数值和只用于抽取这些经验的知识聚集器一并移除。知识浓缩器增幅保留给真空箱子，用来把经验球转为液态经验；离心生物和经验瓶仍可取得液态经验，附魔配方不受影响。旧物品上残留的经验数据会被忽略，物品本身照常读取。上文涉及机器经验的条目仅作历史记录。
+
+## ADR-233｜更名为 Mekanism: Exothermic
+
+本分支更名为 Mekanism: Exothermic（通用机械：放热学），模组 ID 由 `mekenthalpy` 改为 `mekexothermic`，包名、资源路径和配置文件名随之更改。原项目 Mekanism: Enthalpy 的 MIT 许可与署名保持不变。不提供旧 ID 的存档迁移，旧世界中的本模组方块和物品会丢失。两个模组修改同一批 Mekanism 机器，同时安装会崩溃，因此在元数据中声明不兼容并给出提示。上文仍以焓能学或 Enthalpy 称呼本项目的条目仅作历史记录。

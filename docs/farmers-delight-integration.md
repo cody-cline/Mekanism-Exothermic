@@ -12,7 +12,7 @@
 
 作物每批用 250 mB 水及一种已有有机养分。表中作物权重是催化前的数值。每个完整单位保证一件，余量为再多一件的概率。骨粉批次耗 1,920 J，采收给予 0.15 点经验。种源回收增幅及催化剂扣量使用现有机制，抽样按生产线保存。
 
-奶瓶路线使用 Mekanism 启用的 NeoForge 原生牛奶流体及 `c:milk` 标签。可从奶桶装入储液设备并经机械管道送给流体转置机。配方可以在 `data/mekenthalpy/recipe/integration/farmersdelight/` 逐项覆盖。
+奶瓶路线使用 Mekanism 启用的 NeoForge 原生牛奶流体及 `c:milk` 标签。可从奶桶装入储液设备并经机械管道送给流体转置机。配方可以在 `data/mekexothermic/recipe/integration/farmersdelight/` 逐项覆盖。
 
 ## 验收
 

@@ -1,0 +1,16 @@
+{
+  "veins": [
+    "mekexothermic:coal_measures",
+    "mekexothermic:evaporite",
+    "mekexothermic:gold_placer",
+    "mekexothermic:uranium_sandstone"
+  ],
+  "grades": [80, 100, 100, 120],
+  "spread": 1,
+  "associates": [
+    {"item": "minecraft:flint", "count": 1, "source": "minecraft:gravel", "silk": true},
+    {"item": "minecraft:calcite", "count": 1, "source": "minecraft:calcite"},
+    {"item": "minecraft:clay_ball", "count": 1, "source": "minecraft:clay", "silk": {"count": 1}},
+    {"item": "mekexothermic:apatite", "count": 1, "source": "mekexothermic:apatite_ore", "tag": "c:gems/apatite", "source_tag": "c:ores/apatite"}
+  ]
+}

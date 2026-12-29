@@ -1,0 +1,13 @@
+{
+  "machine_types": [
+    "mekexothermic:rock_melter",
+    "mekexothermic:basic_rock_melting_factory",
+    "mekexothermic:advanced_rock_melting_factory",
+    "mekexothermic:elite_rock_melting_factory",
+    "mekexothermic:ultimate_rock_melting_factory"
+  ],
+  "required_component": "mekexothermic:hardened_integral_component",
+  "max_per_machine": 1,
+  "specialization": "heat_recovery",
+  "warm_energy_multiplier": 0.75
+}

@@ -7,10 +7,10 @@
 | 增幅 | 默认效果 | 适用机组 |
 | --- | --- | --- |
 | 燃料回收增幅 | 单位燃料产电 ×1.25 | 生物能发电机 |
-| 输出线圈增幅 | 自动送电速率 ×2 | `#mekenthalpy:mekanism_generators` |
-| 发电节流增幅 | 按缓冲空余比例降低产生的功率 | `#mekenthalpy:mekanism_renewable_generators` |
+| 输出线圈增幅 | 自动送电速率 ×2 | `#mekexothermic:mekanism_generators` |
+| 发电节流增幅 | 按缓冲空余比例降低产生的功率 | `#mekexothermic:mekanism_renewable_generators` |
 
-数据包位于 `data/mekenthalpy/mekenthalpy/augments/`。燃料回收使用 `fuel_duration_multiplier`，范围 1 至 1.5。输出线圈使用 `energy_export_multiplier`，范围 1 至 4。节流使用 `throttle_minimum_rate`，范围 0 至 1，设定额定生成速率的下限占比，默认值为 0。倍率均向下取整，服务器的专精增幅开关适用于这些部件。
+数据包位于 `data/mekexothermic/mekexothermic/augments/`。燃料回收使用 `fuel_duration_multiplier`，范围 1 至 1.5。输出线圈使用 `energy_export_multiplier`，范围 1 至 4。节流使用 `throttle_minimum_rate`，范围 0 至 1，设定额定生成速率的下限占比，默认值为 0。倍率均向下取整，服务器的专精增幅开关适用于这些部件。
 
 ## MEK 原版燃气与液体发电机
 
@@ -88,7 +88,7 @@ MoreMachine 在安装 Mekanism: Generators 时注册这台机组，发电效率�
 
 原生发电模块与附属同装两组各通过 33 项，MEK 本体基础回归通过 424 项。专项使用五种原生结构构建器，核对端口共用、扩容、卸件、共享缓存序列化、物理拆壳重组以及外壳无部件副本。原版聚变和 Better Fusion 的同温测试从 58 提升到 72 FE，硅岩反应堆从 116 提升到 145 FE。涡轮机保持实际蒸汽消耗与冷凝水产量一致，满储能时暂停耗汽。记录见 `run/multiblock-generator-qa/base-complete.log`、`run/multiblock-generator-qa/extended-accepted.log` 和 `run/multiblock-generator-qa/regression.log`。
 
-原生聚变、硅岩及 Better Fusion 的流体和化学品端口可用空手操作打开它们所属结构的原生控制器。控制器的热量页读取同一套冷却剂与蒸汽数据。Better Fusion 的缓存保存在独立的 `mekanism_mekenthalpy_bfr_fusionreactor.dat` 中，首次加载时可从旧共用文件导入带反应性字段的 Better Fusion 记录。 [端口与存档决策](architecture-decisions.md#adr-159聚变端口打开原生控制器better-fusion-使用独立存档键)
+原生聚变、硅岩及 Better Fusion 的流体和化学品端口可用空手操作打开它们所属结构的原生控制器。控制器的热量页读取同一套冷却剂与蒸汽数据。Better Fusion 的缓存保存在独立的 `mekanism_mekexothermic_bfr_fusionreactor.dat` 中，首次加载时可从旧共用文件导入带反应性字段的 Better Fusion 记录。 [端口与存档决策](architecture-decisions.md#adr-159聚变端口打开原生控制器better-fusion-使用独立存档键)
 
 打包客户端与独立服共同验证了六台机组，其中裂变使用水冷与钠冷两台。重启前后共打开 24 次主面板和端口。已装部件、兼容清单、组件窗口内的像素以及储能和冷却剂读数逐项相同。Better Fusion 测试样本保存了 3,000,000,000 FE、4,000,076 mB 水和 400,000,048 mB 蒸汽。用混合旧档模拟原生存档键冲突时，两种聚变机组也都按原值读回。验收记录见 `run/multiblock-live-qa/attempt-05.log` 和 `run/multiblock-live-qa/legacy-03.log`。
 

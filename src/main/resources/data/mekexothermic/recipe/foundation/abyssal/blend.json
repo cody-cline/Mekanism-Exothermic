@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "mekexothermic:ancient_dust"
+    },
+    {
+      "item": "mekexothermic:ancient_dust"
+    },
+    {
+      "tag": "c:dusts/netherite"
+    },
+    {
+      "item": "minecraft:echo_shard"
+    }
+  ],
+  "result": {
+    "id": "mekexothermic:abyssal_dust",
+    "count": 2
+  }
+}

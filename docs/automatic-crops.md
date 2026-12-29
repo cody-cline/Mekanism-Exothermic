@@ -49,7 +49,7 @@
 
 ## 整合包设置
 
-将下面的内容保存为数据包中的 `data/mekenthalpy/mekenthalpy/automatic_crops.json` 即可更改自动配方默认参数。修改后执行 `/reload`。设为 `"enabled": false` 只关闭自动生成。
+将下面的内容保存为数据包中的 `data/mekexothermic/mekexothermic/automatic_crops.json` 即可更改自动配方默认参数。修改后执行 `/reload`。设为 `"enabled": false` 只关闭自动生成。
 
 ```json
 {
@@ -61,11 +61,11 @@
 }
 ```
 
-将需要排除的种子加入 `data/mekenthalpy/tags/item/automatic_crop_exclusions.json`。如需自定义产出，在整合包命名空间下提供一条 `mekenthalpy:organic_infusing` 配方即可。自动配方的 ID 为 `mekenthalpy:organic_infusing/automatic/<种子命名空间>/<种子路径>`。
+将需要排除的种子加入 `data/mekexothermic/tags/item/automatic_crop_exclusions.json`。如需自定义产出，在整合包命名空间下提供一条 `mekexothermic:organic_infusing` 配方即可。自动配方的 ID 为 `mekexothermic:organic_infusing/automatic/<种子命名空间>/<种子路径>`。
 
 ### 扩展果树和灌木
 
-`data/mekenthalpy/mekenthalpy/crop_families.json` 是一份有顺序的规则列表。要修改它，优先复制默认文件后再编辑。每个条目填写模组命名空间、输入物品路径后缀和一种产物来源。同一条目提供 `fruit_block` 或 `harvest` 其中之一。`{name}` 为去掉后缀后的输入路径，绑定目标在同一模组内查找。配置不影响显式配方和排除标签。
+`data/mekexothermic/mekexothermic/crop_families.json` 是一份有顺序的规则列表。要修改它，优先复制默认文件后再编辑。每个条目填写模组命名空间、输入物品路径后缀和一种产物来源。同一条目提供 `fruit_block` 或 `harvest` 其中之一。`{name}` 为去掉后缀后的输入路径，绑定目标在同一模组内查找。配置不影响显式配方和排除标签。
 
 ```json
 [

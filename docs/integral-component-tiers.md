@@ -16,13 +16,13 @@
 
 ## 整合包数据
 
-倍率和槽位定义在 `data/mekenthalpy/mekenthalpy/integral_components/`。子组件使用 `inherits` 指定父组件，可满足父级及各级祖先的 `required_component`。子组件省略 `machine_types` 时继承父级机器清单，也可提供自己的适用机器列表。每档独立声明倍率和槽数，继续受服务端容量及槽位上限约束。
+倍率和槽位定义在 `data/mekexothermic/mekexothermic/integral_components/`。子组件使用 `inherits` 指定父组件，可满足父级及各级祖先的 `required_component`。子组件省略 `machine_types` 时继承父级机器清单，也可提供自己的适用机器列表。每档独立声明倍率和槽数，继续受服务端容量及槽位上限约束。
 
 实时重载会验证父级存在及继承关系。循环或缺失父级会使这次重载失败，服务器继续使用上一次有效规则。调整数据包参数时，已有组件、增幅和合法储能保持可取回。
 
-储物袋允许用 `satchel_rows` 给组件指定 2 至 6 个九格排。组件还须列在 `mekenthalpy:satchel_integral_components` 物品标签中。装入时记录排数，实时重载影响后续安装。已安装的过滤增幅继续占用储物袋的一枚独立增幅槽。 [储物袋](thermal-satchel.md)
+储物袋允许用 `satchel_rows` 给组件指定 2 至 6 个九格排。组件还须列在 `mekexothermic:satchel_integral_components` 物品标签中。装入时记录排数，实时重载影响后续安装。已安装的过滤增幅继续占用储物袋的一枚独立增幅槽。 [储物袋](thermal-satchel.md)
 
-充能工具和便携器具读取 `equipment_integral` 的 `capacity_multiplier` 与 `transfer_multiplier`。组件需列在 `mekenthalpy:equipment_integral_components` 标签中。安装时保存当前数值，换装需保持或提高两项数值，至少提高一项。 [器具倍率](thermal-innovation.md#整体组件档位)
+充能工具和便携器具读取 `equipment_integral` 的 `capacity_multiplier` 与 `transfer_multiplier`。组件需列在 `mekexothermic:equipment_integral_components` 标签中。安装时保存当前数值，换装需保持或提高两项数值，至少提高一项。 [器具倍率](thermal-innovation.md#整体组件档位)
 
 ## 验收
 

@@ -1,0 +1,9 @@
+{
+  "machine_types": [
+    "mekexothermic:decoctive_diffuser"
+  ],
+  "required_component": "mekexothermic:hardened_integral_component",
+  "max_per_machine": 4,
+  "specialization": "alchemical_extender",
+  "potion_duration_multiplier": 2
+}

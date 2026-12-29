@@ -19,9 +19,9 @@ Thermal Expansion 的发行手册将整桶酿造定义为用一份试剂加工�
 
 ## 数据包
 
-`data/mekenthalpy/recipe/bulk_brewing/vanilla.json` 控制默认批量、耗时与每刻费用。整合包可加入 `mekenthalpy:bulk_brewing` 的显式 `transformation`，定义精确的原液、试剂和同体积产物。显式路线优先于同一试剂和原液能触发的注册表规则。
+`data/mekexothermic/recipe/bulk_brewing/vanilla.json` 控制默认批量、耗时与每刻费用。整合包可加入 `mekexothermic:bulk_brewing` 的显式 `transformation`，定义精确的原液、试剂和同体积产物。显式路线优先于同一试剂和原液能触发的注册表规则。
 
-`data/mekenthalpy/recipe/fluid_transposing/potion_bottle.json` 控制装瓶耗时和电费。`copy_potion_contents` 以完整的 250 mB 剂量结算，药水身份随在途签名保存。
+`data/mekexothermic/recipe/fluid_transposing/potion_bottle.json` 控制装瓶耗时和电费。`copy_potion_contents` 以完整的 250 mB 剂量结算，药水身份随在途签名保存。
 
 ## 验收
 

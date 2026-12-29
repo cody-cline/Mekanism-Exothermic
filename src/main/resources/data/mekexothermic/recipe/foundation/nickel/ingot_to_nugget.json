@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "mekexothermic:nickel_ingot"
+    }
+  ],
+  "result": {
+    "id": "mekexothermic:nickel_nugget",
+    "count": 9
+  }
+}

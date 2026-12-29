@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "mekexothermic:raw_silver_block"
+    }
+  ],
+  "result": {
+    "id": "mekexothermic:raw_silver",
+    "count": 9
+  }
+}

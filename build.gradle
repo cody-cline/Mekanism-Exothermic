@@ -9,11 +9,11 @@ if (qaCacheDir?.parentFile == file('run/qa-gradle-state').canonicalFile) {
     layout.buildDirectory.set(layout.projectDirectory.dir("run/qa-build/${qaCacheDir.name}"))
 }
 
-group = 'dev.mekenthalpy'
+group = 'dev.mekexothermic'
 version = mod_version
 
 base {
-    archivesName = 'mekenthalpy'
+    archivesName = 'mekexothermic'
 }
 
 java {
@@ -36,15 +36,15 @@ if (!processingBoostChecks && holdingChecks == null && machineChecks == null && 
         // Historical cost and progress fixtures use the pre-amplifier and pre-alignment balance.
         from('src/gameTest/fixtures/legacy_integrals')
         from('src/main/resources') {
-            include 'data/mekenthalpy/recipe/organic_infusing/**/*.json'
-            exclude 'data/mekenthalpy/recipe/organic_infusing/cultivation/**'
-            exclude 'data/mekenthalpy/recipe/organic_infusing/additional/**'
+            include 'data/mekexothermic/recipe/organic_infusing/**/*.json'
+            exclude 'data/mekexothermic/recipe/organic_infusing/cultivation/**'
+            exclude 'data/mekexothermic/recipe/organic_infusing/additional/**'
             filter { String line -> line.replace('"resume_only": true', '"resume_only": false') }
         }
         from('src/main/resources') {
-            include 'data/mekenthalpy/recipe/organic_infusing/cultivation/*.json'
-            include 'data/mekenthalpy/recipe/organic_infusing/additional/*.json'
-            filter { String line -> line == '{' ? '{"type":"mekenthalpy:organic_infusing","neoforge:conditions":[{"type":"neoforge:false"}]}' : null }
+            include 'data/mekexothermic/recipe/organic_infusing/cultivation/*.json'
+            include 'data/mekexothermic/recipe/organic_infusing/additional/*.json'
+            filter { String line -> line == '{' ? '{"type":"mekexothermic:organic_infusing","neoforge:conditions":[{"type":"neoforge:false"}]}' : null }
         }
     }
 }
@@ -117,10 +117,10 @@ neoForge {
     addModdingDependenciesTo sourceSets.gameTest
 
     mods {
-        mekenthalpy {
+        mekexothermic {
             sourceSet sourceSets.main
         }
-        mekenthalpytest {
+        mekexothermictest {
             sourceSet sourceSets.gameTest
         }
     }
@@ -128,13 +128,13 @@ neoForge {
     runs {
         client {
             client()
-            loadedMods = [mods.mekenthalpy]
+            loadedMods = [mods.mekexothermic]
             gameDirectory = file('run/client')
             taskBefore(tasks.named('classes'))
         }
         server {
             server()
-            loadedMods = [mods.mekenthalpy]
+            loadedMods = [mods.mekexothermic]
             gameDirectory = file('run/server')
             taskBefore(tasks.named('classes'))
             programArgument '--nogui'
@@ -143,11 +143,11 @@ neoForge {
             type = 'gameTestServer'
             ideName = 'Phase 2 Game Tests'
             sourceSet = sourceSets.gameTest
-            loadedMods = [mods.mekenthalpy, mods.mekenthalpytest]
+            loadedMods = [mods.mekexothermic, mods.mekexothermictest]
             gameDirectory = file('run/phase2-tests')
             taskBefore(tasks.named('gameTestClasses'))
-            systemProperty 'neoforge.enabledGameTestNamespaces', processingBoostChecks ? 'mekenthalpyboostqa,mekenthalpycoverageqa,mekenthalpyspeedqa'
-                    : 'mekenthalpytest,mekenthalpycreateqa,mekenthalpyforgeboundqa'
+            systemProperty 'neoforge.enabledGameTestNamespaces', processingBoostChecks ? 'mekexothermicboostqa,mekexothermiccoverageqa,mekexothermicspeedqa'
+                    : 'mekexothermictest,mekexothermiccreateqa,mekexothermicforgeboundqa'
         }
     }
 }
@@ -189,9 +189,9 @@ tasks.named('jar', Jar) {
 
 tasks.register('checkItemTagNames') {
     group = 'verification'
-    description = 'Checks Enthalpy item tag names used by recipe viewers.'
-    def tags = file('src/main/resources/data/mekenthalpy/tags/item')
-    def languages = ['zh_cn', 'en_us'].collect { file("src/main/resources/assets/mekenthalpy/lang/${it}.json") }
+    description = 'Checks Exothermic item tag names used by recipe viewers.'
+    def tags = file('src/main/resources/data/mekexothermic/tags/item')
+    def languages = ['zh_cn', 'en_us'].collect { file("src/main/resources/assets/mekexothermic/lang/${it}.json") }
     inputs.dir(tags)
     inputs.files(languages)
     doLast {
@@ -199,7 +199,7 @@ tasks.register('checkItemTagNames') {
         tags.eachFileRecurse(groovy.io.FileType.FILES) { tag ->
             if (tag.name.endsWith('.json')) {
                 def path = tags.toPath().relativize(tag.toPath()).toString().replace(File.separator, '.')
-                keys.add("tag.item.mekenthalpy." + path.dropRight(5))
+                keys.add("tag.item.mekexothermic." + path.dropRight(5))
             }
         }
         for (def language : languages) {
@@ -209,11 +209,11 @@ tasks.register('checkItemTagNames') {
                 throw new GradleException("Missing item tag names in ${language.name}: ${missing.sort()}")
             }
         }
-        logger.lifecycle("Verified ${keys.size()} Enthalpy item tag names in ${languages*.name.join(', ')}.")
+        logger.lifecycle("Verified ${keys.size()} Exothermic item tag names in ${languages*.name.join(', ')}.")
     }
 }
 
-tasks.register('checkEnthalpyDistribution') {
+tasks.register('checkExothermicDistribution') {
     group = 'verification'
     description = 'Checks the assembled mod for foreign assets, development classes and missing resources.'
     def archive = tasks.named('jar', Jar).flatMap { it.archiveFile }
@@ -222,14 +222,14 @@ tasks.register('checkEnthalpyDistribution') {
         new java.util.zip.ZipFile(archive.get().asFile).withCloseable { zip ->
             def names = zip.entries().collect { it.name } as Set
             def unexpected = names.findAll { it.startsWith('assets/thermal/') || it.startsWith('assets/cofh_core/') ||
-                    it.startsWith('dev/mekenthalpy/tests/') || it.startsWith('dev/qa/') ||
-                    (it.endsWith('.class') && !it.startsWith('dev/mekenthalpy/')) || it.endsWith('.jar') }
+                    it.startsWith('dev/mekexothermic/tests/') || it.startsWith('dev/qa/') ||
+                    (it.endsWith('.class') && !it.startsWith('dev/mekexothermic/')) || it.endsWith('.jar') }
             if (unexpected) throw new GradleException("Review bundled code and assets: $unexpected")
             def required = ['LICENSE', 'META-INF/neoforge.mods.toml']
             def items = []
             items.each { id ->
-                required.add("assets/mekenthalpy/models/item/${id}.json".toString())
-                required.add("data/mekenthalpy/recipe/${id}.json".toString())
+                required.add("assets/mekexothermic/models/item/${id}.json".toString())
+                required.add("data/mekexothermic/recipe/${id}.json".toString())
             }
             def missing = required.findAll { !names.contains(it) }
             if (missing) throw new GradleException("Missing distribution entries: $missing")
@@ -240,7 +240,7 @@ tasks.register('checkEnthalpyDistribution') {
 }
 
 tasks.named('check') {
-    dependsOn('checkItemTagNames', 'checkEnthalpyDistribution')
+    dependsOn('checkItemTagNames', 'checkExothermicDistribution')
 }
 
 tasks.register('packAuthoringExample', Zip) {

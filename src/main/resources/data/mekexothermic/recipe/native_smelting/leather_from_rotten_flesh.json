@@ -1,0 +1,11 @@
+{
+  "type": "mekexothermic:native_smelting",
+  "input": {
+    "item": "minecraft:rotten_flesh",
+    "count": 4
+  },
+  "output": {
+    "id": "minecraft:leather"
+  },
+  "energy_multiplier": 2
+}

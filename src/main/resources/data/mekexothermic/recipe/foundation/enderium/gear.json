@@ -1,0 +1,21 @@
+{
+  "type": "mekexothermic:pressing",
+  "input": {
+    "tag": "c:ingots/enderium",
+    "count": 4
+  },
+  "mold": {
+    "item": "mekexothermic:gear_die"
+  },
+  "primary": {
+    "id": "mekexothermic:enderium_gear"
+  },
+  "ticks": 120,
+  "energy_per_tick": 50,
+  "mekexothermic:previous_material_fields": [
+    {
+      "ticks": 60,
+      "energy_per_tick": 40
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-ASSETS = Path("src/main/resources/assets/mekenthalpy")
+ASSETS = Path("src/main/resources/assets/mekexothermic")
 MODELS = ASSETS / "models"
 FACES = ("down", "up", "north", "south", "west", "east")
 
@@ -25,13 +25,13 @@ def model(name, textures, elements, render_type="minecraft:solid"):
 
 def machine(name, parent, extra_textures=None):
     # Same project bodies and north-facing front as the established machines.
-    front = f"mekenthalpy:block/machine/{name}"
+    front = f"mekexothermic:block/machine/{name}"
     write(MODELS / f"block/{name}.json", {
-        "parent": f"mekenthalpy:block/{parent}",
+        "parent": f"mekexothermic:block/{parent}",
         "textures": {"front": front, **(extra_textures or {})}
     })
     write(MODELS / f"block/{name}_active.json", {
-        "parent": f"mekenthalpy:block/{name}",
+        "parent": f"mekexothermic:block/{name}",
         "textures": {"front": front + "_active"}
     })
 
@@ -49,7 +49,7 @@ machine("creature_encapsulator", "pulverizer_body", {
 
 for entity in "blaze chicken cow creeper magma_cube pig sheep slime spider zombie".split():
     write(MODELS / f"item/captured_{entity}.json", {"parent":"minecraft:item/generated",
-          "textures":{"layer0":"mekenthalpy:item/capture_capsule","layer1":f"mekenthalpy:item/capsule_mark/{entity}"}})
+          "textures":{"layer0":"mekexothermic:item/capture_capsule","layer1":f"mekexothermic:item/capsule_mark/{entity}"}})
 
 # The default liquid input of the automation machines is BACK (south on the
 # north-facing model). Layer the same rear port into both block states and items.
@@ -62,6 +62,6 @@ model("machine/rear_fluid_port", {"metal":"mekanism:block/enrichment_chamber/bot
 for name in ("arcane_ensorcellator","fluid_fabricator"):
     for active in (False, True):
         front = name + ("_active" if active else "")
-        body = {"parent":"mekenthalpy:block/fractionator_body","textures":{"front":"mekenthalpy:block/machine/"+front}}
-        write(MODELS / f"block/{front}.json", {"parent":"mekenthalpy:block/fractionator_body","loader":"neoforge:composite",
-              "textures":body["textures"], "children":{"chamber":body, "fluid_input":{"parent":"mekenthalpy:block/machine/rear_fluid_port"}}})
+        body = {"parent":"mekexothermic:block/fractionator_body","textures":{"front":"mekexothermic:block/machine/"+front}}
+        write(MODELS / f"block/{front}.json", {"parent":"mekexothermic:block/fractionator_body","loader":"neoforge:composite",
+              "textures":body["textures"], "children":{"chamber":body, "fluid_input":{"parent":"mekexothermic:block/machine/rear_fluid_port"}}})

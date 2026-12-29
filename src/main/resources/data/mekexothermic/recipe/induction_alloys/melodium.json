@@ -1,0 +1,21 @@
+{
+  "type": "mekexothermic:metal_reclaiming",
+  "scrap": {
+    "tag": "c:gems/amethyst",
+    "count": 4
+  },
+  "flux": {
+    "item": "minecraft:chorus_fruit",
+    "count": 4
+  },
+  "additive": {
+    "tag": "mekexothermic:alloy_inputs/gold",
+    "count": 2
+  },
+  "result": {
+    "id": "mekexothermic:melodium_ingot",
+    "count": 2
+  },
+  "ticks": 1600,
+  "energy_per_tick": 50
+}

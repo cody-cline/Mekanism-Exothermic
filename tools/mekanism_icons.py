@@ -12,7 +12,7 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-TEXTURES = ROOT / "src/main/resources/assets/mekenthalpy/textures"
+TEXTURES = ROOT / "src/main/resources/assets/mekexothermic/textures"
 JAR = zipfile.ZipFile(next((Path.home() / ".gradle/caches/modules-2").rglob("Mekanism-1.21.1-10.7.20.86.jar")))
 CARDS = "anchor chemical energy filter muffling speed stone_generator".split()
 

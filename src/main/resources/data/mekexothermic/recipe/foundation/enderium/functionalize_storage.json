@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "mekexothermic:alternate_storage_blocks/enderium"
+      }
+    }
+  ],
+  "type": "mekexothermic:functional_storage",
+  "category": "misc",
+  "pattern": [
+    "BD"
+  ],
+  "key": {
+    "B": {
+      "type": "neoforge:difference",
+      "base": {
+        "tag": "c:storage_blocks/enderium"
+      },
+      "subtracted": {
+        "item": "mekexothermic:enderium_block"
+      }
+    },
+    "D": {
+      "item": "mekexothermic:packing_3x3_die"
+    }
+  },
+  "result": {
+    "id": "mekexothermic:enderium_block"
+  }
+}

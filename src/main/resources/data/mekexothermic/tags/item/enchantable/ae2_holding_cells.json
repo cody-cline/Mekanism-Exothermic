@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "#mekexothermic:enchantable/ae2_holding/appflux",
+    "#mekexothermic:enchantable/ae2_holding/megacells",
+    "#mekexothermic:enchantable/ae2_holding/appmek",
+    "#mekexothermic:enchantable/ae2_holding/ae2things",
+    "#mekexothermic:enchantable/ae2_holding/ae2_mega_things",
+    "#mekexothermic:enchantable/ae2_holding/neoecoae",
+    "#mekexothermic:enchantable/ae2_holding/ae2additions",
+    "#mekexothermic:enchantable/ae2_holding/bigger_ae2",
+    {"id": "ae2:item_storage_cell_1k", "required": false},
+    {"id": "ae2:item_storage_cell_4k", "required": false},
+    {"id": "ae2:item_storage_cell_16k", "required": false},
+    {"id": "ae2:item_storage_cell_64k", "required": false},
+    {"id": "ae2:item_storage_cell_256k", "required": false},
+    {"id": "ae2:fluid_storage_cell_1k", "required": false},
+    {"id": "ae2:fluid_storage_cell_4k", "required": false},
+    {"id": "ae2:fluid_storage_cell_16k", "required": false},
+    {"id": "ae2:fluid_storage_cell_64k", "required": false},
+    {"id": "ae2:fluid_storage_cell_256k", "required": false}
+  ]
+}

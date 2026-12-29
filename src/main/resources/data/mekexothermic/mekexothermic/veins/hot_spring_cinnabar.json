@@ -1,0 +1,30 @@
+{
+  "dimension": "minecraft:overworld",
+  "cost": "mekexothermic:b",
+  "priority": -100,
+  "weight": 4,
+  "favored_biomes": [
+    "#minecraft:is_mountain"
+  ],
+  "outputs": [
+    {
+      "item": "mekexothermic:cinnabar",
+      "count": 3,
+      "source": "mekexothermic:cinnabar_ore",
+      "tag": "c:gems/cinnabar",
+      "source_tag": "c:ores/cinnabar"
+    },
+    {
+      "item": "mekanism:dust_sulfur",
+      "count": 2,
+      "source": "mekexothermic:sulfur_ore",
+      "tag": "c:dusts/sulfur",
+      "source_tag": "c:ores/sulfur"
+    },
+    {
+      "item": "minecraft:tuff",
+      "count": 5,
+      "source": "minecraft:tuff"
+    }
+  ]
+}

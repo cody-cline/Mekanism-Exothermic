@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ESE",
+    "QHQ",
+    "ESE"
+  ],
+  "key": {
+    "E": {
+      "tag": "c:ingots/electrum"
+    },
+    "S": {
+      "tag": "c:gears/signalum"
+    },
+    "Q": {
+      "tag": "c:gems/quartz"
+    },
+    "H": {
+      "item": "mekexothermic:hardened_integral_component"
+    }
+  },
+  "result": {
+    "id": "mekexothermic:reinforced_integral_component"
+  }
+}

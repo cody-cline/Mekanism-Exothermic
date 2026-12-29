@@ -1,0 +1,27 @@
+{
+  "machine_types": [
+    "mekexothermic:centrifuge",
+    "mekexothermic:basic_centrifuging_factory",
+    "mekexothermic:advanced_centrifuging_factory",
+    "mekexothermic:elite_centrifuging_factory",
+    "mekexothermic:ultimate_centrifuging_factory",
+    "mekexothermic:mechanical_press",
+    "mekexothermic:basic_pressing_factory",
+    "mekexothermic:advanced_pressing_factory",
+    "mekexothermic:elite_pressing_factory",
+    "mekexothermic:ultimate_pressing_factory",
+    "mekexothermic:brine_crystallizer",
+    "mekexothermic:basic_crystallizing_factory",
+    "mekexothermic:advanced_crystallizing_factory",
+    "mekexothermic:elite_crystallizing_factory",
+    "mekexothermic:ultimate_crystallizing_factory",
+    "mekexothermic:fluid_transposer",
+    "mekexothermic:basic_fluid_transposing_factory",
+    "mekexothermic:advanced_fluid_transposing_factory",
+    "mekexothermic:elite_fluid_transposing_factory",
+    "mekexothermic:ultimate_fluid_transposing_factory"
+  ],
+  "required_component": "mekexothermic:hardened_integral_component",
+  "max_per_machine": 1,
+  "specialization": "cyclical_processing"
+}

@@ -14,7 +14,7 @@
 
 每台工厂选择一种正在推进的配方，物品和进度按列保存。各列共用一个液体出料槽和储能。若某个产物放不下，保留该列原料与已付进度。液罐先为已付批次预留出料空间，其他可工作的列可使用剩余空间。首次推进确定每批的时长和每 tick 电耗，升级和增幅的变化适用于新批次。
 
-整合包可用 `mekenthalpy:centrifuging` 增加加工配方。字段 `input` 定义有量原料，`primary` 定义主产物，`secondary` 定义可选副产物，`liquid` 定义可选液体，`ticks` 和 `energy_per_tick` 定义时长和耗电。
+整合包可用 `mekexothermic:centrifuging` 增加加工配方。字段 `input` 定义有量原料，`primary` 定义主产物，`secondary` 定义可选副产物，`liquid` 定义可选液体，`ticks` 和 `energy_per_tick` 定义时长和耗电。
 
 ## 验收
 

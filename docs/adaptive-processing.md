@@ -29,7 +29,7 @@
 
 ## 整合包设置
 
-在自己的数据包里覆盖 `data/mekenthalpy/recipe/adaptive_processing/` 下的相应文件。
+在自己的数据包里覆盖 `data/mekexothermic/recipe/adaptive_processing/` 下的相应文件。
 
 | 文件 | 控制范围 |
 | --- | --- |
@@ -43,14 +43,14 @@
 
 ```json
 {
-  "type": "mekenthalpy:adaptive_processing",
+  "type": "mekexothermic:adaptive_processing",
   "enabled": true,
   "ticks": 30,
   "energy_per_tick": 60
 }
 ```
 
-把 `enabled` 改为 `false` 即可单独关闭这条来源。精密锯木机使用 `data/mekenthalpy/tags/item/adaptive_sawing_logs.json` 选择可推导的原木，默认引用 `#minecraft:logs`。将该标签设为 `{"replace": true, "values": []}` 可关闭自动制板。需要自定义产率、催化剂或加工成本时，可以添加本机专属配方。
+把 `enabled` 改为 `false` 即可单独关闭这条来源。精密锯木机使用 `data/mekexothermic/tags/item/adaptive_sawing_logs.json` 选择可推导的原木，默认引用 `#minecraft:logs`。将该标签设为 `{"replace": true, "values": []}` 可关闭自动制板。需要自定义产率、催化剂或加工成本时，可以添加本机专属配方。
 
 执行 `/reload` 后，服务器重新读取标签、来源配方和规则。焓能学机器保存已付加工的配方 ID 与签名。签名相同的批次接着运行，来源删除或加工定义改变时会重新匹配，保留尚未消耗的原料。
 

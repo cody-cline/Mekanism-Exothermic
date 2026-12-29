@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XXX",
+    "XIX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "tag": "c:nuggets/invar"
+    },
+    "I": {
+      "item": "mekexothermic:invar_nugget"
+    }
+  },
+  "result": {
+    "id": "mekexothermic:invar_ingot"
+  }
+}

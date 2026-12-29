@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["ICI", "RTR", "ICI"],
+  "key": {
+    "I": {"item": "mekanism:alloy_infused"},
+    "C": {"tag": "c:ingots/copper"},
+    "R": {"tag": "c:dusts/redstone"},
+    "T": {"item": "mekanism:basic_logistical_transporter"}
+  },
+  "result": {"id": "mekexothermic:bulk_ejection_augment"}
+}

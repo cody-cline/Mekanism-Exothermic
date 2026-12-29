@@ -1,0 +1,16 @@
+{
+  "type": "mekexothermic:dry_milling",
+  "scrap": {
+    "tag": "mekexothermic:milling_inputs/red_sandstone_slab",
+    "count": 1
+  },
+  "result": {
+    "id": "minecraft:red_sand",
+    "count": 1
+  },
+  "ticks": 80,
+  "energy_per_tick": 80,
+  "mineral_yield": {
+    "allow_catalyst": false
+  }
+}

@@ -10,7 +10,7 @@
 | 板与齿轮 | 成型模具用一锭压一板，齿轮模具用四锭玫瑰金压一齿轮。工作台也可用四锭玫瑰金与一粒铁合成齿轮 |
 | 装备回收 | 每件工具回收一锭及 0.40 点基础经验，每件护甲回收三锭及 1.20 点基础经验。耗电 4,800 J，附魔经验按现有规则计算 |
 
-配方均可从 `data/mekenthalpy/recipe/integration/alloys/` 逐项覆盖。装备通过通用钢工具和护甲标签启用。已核对 Mekanism Tools `10.7.19.85` 的钢装备注册项，包含钢盾与钢镐斧。 [Mekanism Tools 发行构件](https://modrinth.com/mod/mekanism-tools/version/v5zlSE9s)
+配方均可从 `data/mekexothermic/recipe/integration/alloys/` 逐项覆盖。装备通过通用钢工具和护甲标签启用。已核对 Mekanism Tools `10.7.19.85` 的钢装备注册项，包含钢盾与钢镐斧。 [Mekanism Tools 发行构件](https://modrinth.com/mod/mekanism-tools/version/v5zlSE9s)
 
 ## 验收
 

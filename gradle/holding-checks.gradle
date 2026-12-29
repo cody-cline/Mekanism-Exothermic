@@ -35,11 +35,11 @@ for (String groupName : groups[profile]) {
 }
 
 tasks.named('processGameTestResources', ProcessResources) {
-    from('src/gameTest/resources/data/mekenthalpytest/structure/phase2.nbt') {
-        into 'data/mekenthalpyholdingqa/structure'
+    from('src/gameTest/resources/data/mekexothermictest/structure/phase2.nbt') {
+        into 'data/mekexothermicholdingqa/structure'
     }
 }
 neoForge.runs.named('phase2GameTestServer') {
     gameDirectory = file("run/holding-checks/${profile}")
-    systemProperty 'neoforge.enabledGameTestNamespaces', 'mekenthalpyholdingqa'
+    systemProperty 'neoforge.enabledGameTestNamespaces', 'mekexothermicholdingqa'
 }

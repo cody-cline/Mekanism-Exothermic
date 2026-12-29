@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "mekenthalpy:ender",
-    "mekenthalpy:flowing_ender"
+    "mekexothermic:ender",
+    "mekexothermic:flowing_ender"
   ]
 }

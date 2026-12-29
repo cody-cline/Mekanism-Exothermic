@@ -1,0 +1,24 @@
+{
+  "type": "mekexothermic:metal_reclaiming",
+  "scrap": {
+    "tag": "c:ores/netherite_scrap",
+    "count": 1
+  },
+  "result": {
+    "id": "minecraft:netherite_scrap",
+    "count": 2
+  },
+  "ticks": 120,
+  "energy_per_tick": 120,
+  "mineral_yield": {
+    "primary_locked": true,
+    "tailings": {
+      "stack": {
+        "id": "mekexothermic:rich_slag",
+        "count": 1
+      },
+      "chance_per_10000": 2000,
+      "catalyst_locked": true
+    }
+  }
+}

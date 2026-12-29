@@ -1,6 +1,0 @@
-{
-  "parent": "mekenthalpy:block/induction_reclaimer",
-  "textures": {
-    "front": "mekenthalpy:block/machine/induction_reclaimer_active"
-  }
-}

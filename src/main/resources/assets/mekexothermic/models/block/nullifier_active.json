@@ -1,0 +1,6 @@
+{
+  "parent": "mekexothermic:block/nullifier",
+  "textures": {
+    "front": "mekexothermic:block/machine/nullifier_active"
+  }
+}

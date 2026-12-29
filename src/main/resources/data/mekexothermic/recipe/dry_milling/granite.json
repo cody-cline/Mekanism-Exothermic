@@ -1,0 +1,23 @@
+{
+  "type": "mekexothermic:dry_milling",
+  "scrap": {
+    "tag": "mekexothermic:milling_inputs/granite",
+    "count": 1
+  },
+  "result": {
+    "id": "minecraft:cobblestone",
+    "count": 1
+  },
+  "byproduct": {
+    "stack": {
+      "id": "mekanism:dust_quartz",
+      "count": 2
+    },
+    "chance_per_10000": 10000
+  },
+  "ticks": 80,
+  "energy_per_tick": 80,
+  "mineral_yield": {
+    "allow_catalyst": false
+  }
+}

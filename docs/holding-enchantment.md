@@ -20,11 +20,11 @@
 | AE2 五档普通 ME 物品和流体存储元件 | 存储字节容量。种类上限和每种素材的字节开销由 AE2 计算 |
 | AE2 附属的普通大容量盘、DISK、FE 盘、量子盘和 ECO 盘 | 各附属实际使用的存储字节容量 |
 
-容量降低时，已有物品、电量、流体和经验仍可取出，先降到新容量内再补给。附魔倍率、附魔等级及适用装备由 `data/mekenthalpy/enchantment/holding.json` 和 `mekenthalpy:enchantable/holding` 标签指定。
+容量降低时，已有物品、电量、流体和经验仍可取出，先降到新容量内再补给。附魔倍率、附魔等级及适用装备由 `data/mekexothermic/enchantment/holding.json` 和 `mekexothermic:enchantable/holding` 标签指定。
 
 默认扩容 IV 把基础背包从 9 格增加到 27 格。深渊整合组件配合扩容 IV 时，54 格扩大到 162 格。背包的物品组件最多保存 256 格。超出当前容量的库存可以在原分页取回，自动拾取和手动存入按当前容量结算。
 
-使用 Mekanism 原生物品储能、流体或化学品组件容器的装备由 `mekenthalpy:enchantable/native_holding_equipment` 管理。装甲、喷气背包等保留原有介质验证和充放速率。
+使用 Mekanism 原生物品储能、流体或化学品组件容器的装备由 `mekexothermic:enchantable/native_holding_equipment` 管理。装甲、喷气背包等保留原有介质验证和充放速率。
 
 精妙存储先按原生堆叠升级算出每格上限，再应用扩容倍率。以基础堆叠为 64 的物品为例，扩容 IV 使普通槽达到 192 件，搭配四级堆叠升级时达到 3,072 件。箱子扩容等级相同才能合并为双箱。打包、重放与原地升档沿用精妙存储的库存迁移，附魔随原版附魔组件保存。 [精妙核心的槽位容量接口](https://github.com/P3pp3rF1y/SophisticatedCore/blob/1.21.x/src/main/java/net/p3pp3rf1y/sophisticatedcore/inventory/InventoryHandler.java)
 
@@ -52,7 +52,7 @@ AE2 普通磁盘可经附魔台或铁砧获得扩容。默认扩容 IV 将 1k �
 
 ### ECO 存储矩阵
 
-用铁砧将单个矩阵放在左边，焓能学的扩容书放在右边。附魔 ID 为 `mekenthalpy:holding`。LE9 是系列等级，普通 256M 与 MEGA 4G 的注册 ID 和基础容量不同。不同模组即便都翻译成「扩容」，也不能据此认定为同一个附魔。
+用铁砧将单个矩阵放在左边，焓能学的扩容书放在右边。附魔 ID 为 `mekexothermic:holding`。LE9 是系列等级，普通 256M 与 MEGA 4G 的注册 ID 和基础容量不同。不同模组即便都翻译成「扩容」，也不能据此认定为同一个附魔。
 
 | 产品系列 | 数量 | 需要的存储后端 |
 | --- | ---: | --- |

@@ -1,0 +1,30 @@
+{
+  "dimension": "minecraft:the_nether",
+  "cost": "mekexothermic:c",
+  "priority": -100,
+  "weight": 12,
+  "favored_biomes": [
+    "minecraft:basalt_deltas"
+  ],
+  "outputs": [
+    {
+      "item": "mekexothermic:raw_nickel",
+      "count": 4,
+      "source": "mekexothermic:nickel_ore",
+      "tag": "c:raw_materials/nickel",
+      "source_tag": "c:ores/nickel"
+    },
+    {
+      "item": "minecraft:raw_iron",
+      "count": 2,
+      "source": "minecraft:iron_ore",
+      "tag": "c:raw_materials/iron",
+      "source_tag": "c:ores/iron"
+    },
+    {
+      "item": "minecraft:basalt",
+      "count": 4,
+      "source": "minecraft:basalt"
+    }
+  ]
+}

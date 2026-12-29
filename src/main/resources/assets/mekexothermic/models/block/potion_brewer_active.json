@@ -1,0 +1,6 @@
+{
+  "parent": "mekexothermic:block/potion_brewer",
+  "textures": {
+    "front": "mekexothermic:block/machine/potion_brewer_active"
+  }
+}

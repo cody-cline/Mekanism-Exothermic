@@ -1,0 +1,9 @@
+{
+  "type": "mekexothermic:fishing_bait",
+  "ingredient": {
+    "item": "mekexothermic:junk_net"
+  },
+  "rolls": 1,
+  "consume_chance": 0,
+  "loot_table": "minecraft:gameplay/fishing/junk"
+}

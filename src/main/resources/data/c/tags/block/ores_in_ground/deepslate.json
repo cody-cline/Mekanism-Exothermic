@@ -1,10 +1,10 @@
 {
   "replace": false,
   "values": [
-    "mekenthalpy:deepslate_silver_ore",
-    "mekenthalpy:deepslate_nickel_ore",
-    "mekenthalpy:deepslate_apatite_ore",
-    "mekenthalpy:deepslate_cinnabar_ore",
-    "mekenthalpy:deepslate_sulfur_ore"
+    "mekexothermic:deepslate_silver_ore",
+    "mekexothermic:deepslate_nickel_ore",
+    "mekexothermic:deepslate_apatite_ore",
+    "mekexothermic:deepslate_cinnabar_ore",
+    "mekexothermic:deepslate_sulfur_ore"
   ]
 }

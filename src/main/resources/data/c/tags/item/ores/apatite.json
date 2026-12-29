@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "mekenthalpy:apatite_ore",
-    "mekenthalpy:deepslate_apatite_ore"
+    "mekexothermic:apatite_ore",
+    "mekexothermic:deepslate_apatite_ore"
   ]
 }

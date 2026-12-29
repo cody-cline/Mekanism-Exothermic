@@ -24,7 +24,7 @@
 
 两种岩层的矿石均可使用其通用矿石标签。矿物加工的基础经验依次为 0.50、0.20、0.20，所有概率均逐批保存。原生富集仓的萤石六颗与锇粉两份、原生熔炉的一枚锇锭继续使用原配方。原生合成一块萤石矿需要 14 份萤石粉，常规分选的最高基础产量为七颗。
 
-MKE 配方可以在 `data/mekenthalpy/recipe/integration/mekanism/` 由数据包逐项覆盖。
+MKE 配方可以在 `data/mekexothermic/recipe/integration/mekanism/` 由数据包逐项覆盖。
 
 ## 验收
 

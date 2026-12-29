@@ -1,0 +1,11 @@
+{
+  "machine_kinds": ["custom_machine", "magic_machine"],
+  "machine_tags": [
+    "mekexothermic:me_single_processors",
+    "mekexothermic:fluid_filter_hosts"
+  ],
+  "required_component": "mekexothermic:hardened_integral_component",
+  "max_per_machine": 1,
+  "scope": "machine",
+  "specialization": "fluid_filter"
+}

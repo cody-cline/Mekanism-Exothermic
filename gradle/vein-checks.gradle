@@ -12,11 +12,11 @@ if (profile == 'immersive') {
     dependencies.add('gameTestRuntimeOnly', files(ie))
 }
 tasks.named('processGameTestResources', ProcessResources) {
-    from('src/gameTest/resources/data/mekenthalpytest/structure/phase2.nbt') {
-        into 'data/mekenthalpyveinqa/structure'
+    from('src/gameTest/resources/data/mekexothermictest/structure/phase2.nbt') {
+        into 'data/mekexothermicveinqa/structure'
     }
 }
 neoForge.runs.named('phase2GameTestServer') {
     gameDirectory = file("run/vein-checks/${profile}")
-    systemProperty 'neoforge.enabledGameTestNamespaces', 'mekenthalpyveinqa'
+    systemProperty 'neoforge.enabledGameTestNamespaces', 'mekexothermicveinqa'
 }

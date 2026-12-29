@@ -508,7 +508,7 @@ def main():
         text(sheet, 32, y, words, COPPER["e"], rgb("11151a"), scale=3)
         draw.rectangle((32, y + 30, 1647, y + 31), fill=COPPER["b"])
 
-    text(sheet, 32, 26, "Enthalpy texture preview", INK, rgb("11151a"), scale=4)
+    text(sheet, 32, 26, "Exothermic texture preview", INK, rgb("11151a"), scale=4)
     text(sheet, 660, 36, "Original 16x16 pixel art, drawn from scratch. Nothing here is in the mod yet.", DIM, scale=2)
 
     def machine(y, words, idle, running, casing_faces):

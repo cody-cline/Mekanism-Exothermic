@@ -1,0 +1,6 @@
+{
+  "parent": "mekexothermic:block/igneous_extruder",
+  "textures": {
+    "front": "mekexothermic:block/machine/igneous_extruder_active"
+  }
+}

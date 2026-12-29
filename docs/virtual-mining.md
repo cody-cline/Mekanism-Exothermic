@@ -126,23 +126,23 @@
 
 ```text
 pack.mcmeta
-data/<命名空间>/mekenthalpy/vein_regions/<区域规则>.json
-data/<命名空间>/mekenthalpy/vein_costs/<价格>.json
-data/<命名空间>/mekenthalpy/vein_profiles/<品位规则>.json
-data/<命名空间>/mekenthalpy/veins/<矿脉>.json
+data/<命名空间>/mekexothermic/vein_regions/<区域规则>.json
+data/<命名空间>/mekexothermic/vein_costs/<价格>.json
+data/<命名空间>/mekexothermic/vein_profiles/<品位规则>.json
+data/<命名空间>/mekexothermic/veins/<矿脉>.json
 ```
 
 三类文件都按标准资源包优先级读取。同路径文件由高优先级包覆盖，用 `{"enabled":false}` 可禁用指定文件。可选 `requires_mod` 只在指定模组存在时生效。自定义命名空间可直接新增规则。新增物品也可使用其他模组的物品 ID 或通用标签。
 
 ### 只增加一种矿脉
 
-要在焓能学管理的主世界增加铁铜矿，放一个文件到 `data/mypack/mekenthalpy/veins/iron_copper.json` 即可。文件名对应稳定 ID `mypack:iron_copper`。
+要在焓能学管理的主世界增加铁铜矿，放一个文件到 `data/mypack/mekexothermic/veins/iron_copper.json` 即可。文件名对应稳定 ID `mypack:iron_copper`。
 
 ```json
 {
   "name": "铁铜共生矿",
   "dimension": "minecraft:overworld",
-  "cost": "mekenthalpy:a",
+  "cost": "mekexothermic:a",
   "weight": 8,
   "favored_biomes": ["#minecraft:is_mountain"],
   "outputs": [
@@ -156,13 +156,13 @@ data/<命名空间>/mekenthalpy/veins/<矿脉>.json
 - 显式设置的 `name` 优先显示，未填时读取语言键 `vein.mypack.iron_copper`。名称可改，稳定 ID 不宜改。
 - `weight` 是地区抽选权重，正整数，权重总和无需为 100。偏好群系可填 ID 或以井号开头的群系标签，多项命中只放大一次。每批产量由 `outputs` 决定，不受权重影响。基础层用 `"base":true`。
 - 每种产物至少写 `item` 或 `tag`，标签字段不带井号。两者同填时，指定物品是首选成员和标签为空时的后备。纯标签从可用成员中按 ID 稳定选一个。一个标签不会同时发多个同料物品。缺少必需候选的矿脉退出可选列表。
-- `source` 与 `source_tag` 为 MEK 原生方块筛选提供对应矿石。输出是粉末等非方块物品时也可以填代表方块。禁止来源遵循 MEK 采矿黑名单，禁止产物可追加到 `data/mekenthalpy/tags/item/virtual_miner_blacklist.json`。
+- `source` 与 `source_tag` 为 MEK 原生方块筛选提供对应矿石。输出是粉末等非方块物品时也可以填代表方块。禁止来源遵循 MEK 采矿黑名单，禁止产物可追加到 `data/mekexothermic/tags/item/virtual_miner_blacklist.json`。
 - `sample:true` 要求先校准，对应产物没有富集翻倍。单采这种产物不扣富集。常规数量为每组 1 至 1,728 件，最多 27 组。实际批次按堆叠上限拆分，放不下全部产物就暂停。
 - 不写 `silk` 时，属于 `c:ores` 的来源方块默认可精准采集。用 `"silk":false` 禁用该组转换，用 `"silk":true` 直接使用来源方块，或用 `"silk":{"item":"minecraft:deepslate_iron_ore","count":1}` 指定替代方块与数量。省略 `item` 使用来源方块，省略 `count` 使用常规数量。无法取得有效方块物品或被禁用时，保留该组普通产物。不会叠加两份产物。
 
 ### 新增维度或整包接管
 
-维度规则示例见 [end.json](../examples/pack-authoring/mke-virtual-mining/data/mke_example/mekenthalpy/vein_regions/end.json)。未知维度默认不开放，增加一个对应的区域文件再添加矿脉就可支持新维度。一个维度只有一个有效来源。
+维度规则示例见 [end.json](../examples/pack-authoring/mke-virtual-mining/data/mke_example/mekexothermic/vein_regions/end.json)。未知维度默认不开放，增加一个对应的区域文件再添加矿脉就可支持新维度。一个维度只有一个有效来源。
 
 | 字段 | 行为 |
 | --- | --- |
@@ -177,10 +177,10 @@ data/<命名空间>/mekenthalpy/veins/<矿脉>.json
 | `legacy_rich_capacity` | 兼容没有记录上限的旧存档。仅在已知旧值且确实要补足差额时填写。省略时自定义规则不会获得内置迁移补偿 |
 | `allow_remote`、`allow_cross_dimension` | 分别控制远程和跨维开采，均按目标维度配置 |
 | `allow_variants` | 启用 `replaces` 替换条目。替换需指定同层、同维度低优先级的原矿脉 ID。只影响新矿区，默认关闭 |
-| `ie_cost` | 沉浸矿脉计价规则，默认使用 `mekenthalpy:ie` |
+| `ie_cost` | 沉浸矿脉计价规则，默认使用 `mekexothermic:ie` |
 | `require_core`、`ie_region` | 主世界和下界内置值分别为 `false` 和 `true`。自定义区域省略这两个字段时沿用原有的严格岩芯和精确坐标要求。开启岩芯要求时只允许原采样柱 |
 
-同一区域已有矿脉的 ID 保存在主世界 `data/mekenthalpy_veins.dat`。临时禁用、卸载依赖或过滤已有 ID 会暂停该矿点，恢复相同 ID 后可以重新使用。重命名请保留原文件作兼容定义。首次单纯勘探不写入余额。可以用新的区域规则和新命名空间接管未勘探的维度，无须修改 Java。
+同一区域已有矿脉的 ID 保存在主世界 `data/mekexothermic_veins.dat`。临时禁用、卸载依赖或过滤已有 ID 会暂停该矿点，恢复相同 ID 后可以重新使用。重命名请保留原文件作兼容定义。首次单纯勘探不写入余额。可以用新的区域规则和新命名空间接管未勘探的维度，无须修改 Java。
 
 ### 可选的 AllTheOres 矿脉替换
 
@@ -221,15 +221,15 @@ data/<命名空间>/mekenthalpy/veins/<矿脉>.json
 
 龙钢整合组件、8 速 8 能、供电充足时，A 到 D 档分别为 16、24、32、48 刻。沉浸工程连续 8 斗用 13 刻，每斗单独扣费、抽样和结算。
 
-在 `vein_costs` 按 [medium.json](../examples/pack-authoring/mke-virtual-mining/data/mke_example/mekenthalpy/vein_costs/medium.json) 定义任意新档位。矿脉的 `cost` 写完整 ID。价格由每批 `ticks`、`joules`、保底 `minimum_joules`、同维 `same_dimension`、跨维 `cross_dimension` 和基准速率 `reference_rate` 决定。最低价先于远程倍率计算。基准速率 4 对应默认谐振整合组件。修改整合组件或增幅门槛仍用项目原有的 `integral_components` 和 `augments` 文件。
+在 `vein_costs` 按 [medium.json](../examples/pack-authoring/mke-virtual-mining/data/mke_example/mekexothermic/vein_costs/medium.json) 定义任意新档位。矿脉的 `cost` 写完整 ID。价格由每批 `ticks`、`joules`、保底 `minimum_joules`、同维 `same_dimension`、跨维 `cross_dimension` 和基准速率 `reference_rate` 决定。最低价先于远程倍率计算。基准速率 4 对应默认谐振整合组件。修改整合组件或增幅门槛仍用项目原有的 `integral_components` 和 `augments` 文件。
 
-只有本批实际交付精准产物时才乘一次精准采集费用倍率。倍率沿用 MEK 的 `digital_miner.silkMultiplier`，默认 12。整合包可以在任意 `vein_costs` 价格文件中填写正整数 `silk_multiplier` 单独覆盖。示例见 [紫晶矿脉](../examples/pack-authoring/mke-virtual-mining/data/mke_example/mekenthalpy/veins/violet_geode.json)。
+只有本批实际交付精准产物时才乘一次精准采集费用倍率。倍率沿用 MEK 的 `digital_miner.silkMultiplier`，默认 12。整合包可以在任意 `vein_costs` 价格文件中填写正整数 `silk_multiplier` 单独覆盖。示例见 [紫晶矿脉](../examples/pack-authoring/mke-virtual-mining/data/mke_example/mekexothermic/veins/violet_geode.json)。
 
-远程绑定时不检查整合组件，安装时按数据包规则校验。需要改装机门槛时，复制 `data/mekenthalpy/mekenthalpy/augments/remote_vein_resonator_augment.json` 到高优先级数据包的同路径，保留其余字段并修改 `required_component`。
+远程绑定时不检查整合组件，安装时按数据包规则校验。需要改装机门槛时，复制 `data/mekexothermic/mekexothermic/augments/remote_vein_resonator_augment.json` 到高优先级数据包的同路径，保留其余字段并修改 `required_component`。
 
 ### 自定义专用增幅
 
-复制 [内置增幅定义](../src/main/resources/data/mekenthalpy/mekenthalpy/augments) 中对应的 JSON 到数据包的同路径，保留物品、作用域与前置字段。在服务端执行 `/reload`。五种采矿专精的 `max_per_machine` 均可设为 1 至 8。精准节能默认配置 4，其余配置 8。实际安装上限取决于可用普通槽位和服务端 `maxSlots`。远程节能、富集保全和并行采矿还要给谐振器留一格，并采另受 `maxProcessingOperationsPerTick` 限制。旧数据包显式设置的单枚上限依然有效。不同物品 ID 不能混装同一采矿专精。
+复制 [内置增幅定义](../src/main/resources/data/mekexothermic/mekexothermic/augments) 中对应的 JSON 到数据包的同路径，保留物品、作用域与前置字段。在服务端执行 `/reload`。五种采矿专精的 `max_per_machine` 均可设为 1 至 8。精准节能默认配置 4，其余配置 8。实际安装上限取决于可用普通槽位和服务端 `maxSlots`。远程节能、富集保全和并行采矿还要给谐振器留一格，并采另受 `maxProcessingOperationsPerTick` 限制。旧数据包显式设置的单枚上限依然有效。不同物品 ID 不能混装同一采矿专精。
 
 | 文件名（省略 `_augment.json`） | 字段 | 可用范围 |
 | --- | --- | --- |
@@ -241,7 +241,7 @@ data/<命名空间>/mekenthalpy/veins/<矿脉>.json
 
 沿用 RC.4 的单枚三批示例包时，`max_per_machine: 1` 仍会限制安装数量。要保留首枚三批并允许叠加，可把该字段调到 3 或更高。此时装 1、2、3 枚分别是 3、4、5 批。若希望按默认的 2、3、4 批开采，直接移除此覆盖包即可。已付费的订单要保留足够的并行能力才能续采。
 
-`requires_augments` 要求所列前置全部生效，`requires_any_augments` 要求其中任意一件生效。两项同时填写时，两组条件都要满足。示例见 [并行采矿增幅](../src/main/resources/data/mekenthalpy/mekenthalpy/augments/parallel_mining_augment.json)。
+`requires_augments` 要求所列前置全部生效，`requires_any_augments` 要求其中任意一件生效。两项同时填写时，两组条件都要满足。示例见 [并行采矿增幅](../src/main/resources/data/mekexothermic/mekexothermic/augments/parallel_mining_augment.json)。
 
 ### 沉浸工程
 
@@ -253,7 +253,7 @@ data/<命名空间>/mekenthalpy/veins/<矿脉>.json
 
 沉浸矿脉按斗结算，筛选只决定是否允许开工，不能强制选一种矿。精准、富集、并行与富集保全均不影响沉浸的抽取。使用数字型采矿机供电，费用由 `ie_cost` 及机器实际配置决定。开启严格模式时，主手拿谐振器、副手拿对应岩芯，在采样柱绑定。旧式未绑定就地卡仍可在采样柱装机并点「读取岩芯」。
 
-以下为主世界的双矿源示例。文件可放入数据包的 `data/your_pack/mekenthalpy/vein_regions/overworld.json`。将两个条目调换顺序即可更改新卡的默认矿源。
+以下为主世界的双矿源示例。文件可放入数据包的 `data/your_pack/mekexothermic/vein_regions/overworld.json`。将两个条目调换顺序即可更改新卡的默认矿源。
 
 ```json
 {
@@ -268,13 +268,13 @@ data/<命名空间>/mekenthalpy/veins/<矿脉>.json
 
 ### 其他模组的接入方式
 
-第三方可在公共初始化时调用 `VeinSources.register` 注册自己命名空间的 [VeinSource](../src/main/java/dev/mekenthalpy/api/mining/VeinSource.java)，再把注册 ID 加入维度的 `providers`。轮盘显示名使用 `vein_source.<命名空间>.<路径>`。通过 `costId()` 选择对应数据包价格，通过 `available` 判断维度，通过 `locate` 和 `lookup` 查询实际矿体。只读查询不能生成新区块或修改储量。
+第三方可在公共初始化时调用 `VeinSources.register` 注册自己命名空间的 [VeinSource](../src/main/java/dev/mekexothermic/api/mining/VeinSource.java)，再把注册 ID 加入维度的 `providers`。轮盘显示名使用 `vein_source.<命名空间>.<路径>`。通过 `costId()` 选择对应数据包价格，通过 `available` 判断维度，通过 `locate` 和 `lookup` 查询实际矿体。只读查询不能生成新区块或修改储量。
 
-适配器应列出每次可能交付的完整物品组合，由矿机先核对空间和能源，再交给适配器抽取并扣减。返回空尝试代表付费但不扣矿，返回空产物的有效抽取可以扣矿。焓能学不会给其他来源套用自身的矿表、固定产量或富集机制。接入测试见 [ExternalVeinSourceTest](../src/gameTest/veins/custom/dev/mekenthalpy/tests/ExternalVeinSourceTest.java)。目前只内置焓能学与沉浸工程两种实际来源。
+适配器应列出每次可能交付的完整物品组合，由矿机先核对空间和能源，再交给适配器抽取并扣减。返回空尝试代表付费但不扣矿，返回空产物的有效抽取可以扣矿。焓能学不会给其他来源套用自身的矿表、固定产量或富集机制。接入测试见 [ExternalVeinSourceTest](../src/gameTest/veins/custom/dev/mekexothermic/tests/ExternalVeinSourceTest.java)。目前只内置焓能学与沉浸工程两种实际来源。
 
 ### 服务端与显示
 
-组件只保存绑定凭证和提示信息，真实授权、坐标和储量由服务端管理。每次交付检查矿机所有者、目标维度、边界与交互权限。保护模组可监听 `dev.mekenthalpy.miner.VeinAccessEvent` 取消勘探或开采。未能确认第三方领地插件的兼容时，可先关闭该维度远程开采。绑定到其他存档、其他所有者或其他来源的凭证不会授权开采。
+组件只保存绑定凭证和提示信息，真实授权、坐标和储量由服务端管理。每次交付检查矿机所有者、目标维度、边界与交互权限。保护模组可监听 `dev.mekexothermic.miner.VeinAccessEvent` 取消勘探或开采。未能确认第三方领地插件的兼容时，可先关闭该维度远程开采。绑定到其他存档、其他所有者或其他来源的凭证不会授权开采。
 
 JEI 矿脉页只展示当前可用配方。普通与精准采集分别列出，可查看常规产量、富集数量、样本门槛和基础价格，沉浸矿物池和废石池分别显示权重。位置衰减、交叠矿体、矿区余量以机器所在服务器为准。客户端不接收未勘探坐标、随机盐或全部矿区记录。
 

@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "mekenthalpy:silver_ore",
-    "mekenthalpy:deepslate_silver_ore"
+    "mekexothermic:silver_ore",
+    "mekexothermic:deepslate_silver_ore"
   ]
 }

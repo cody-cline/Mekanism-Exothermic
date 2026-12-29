@@ -1,0 +1,6 @@
+{
+  "parent": "mekexothermic:block/tinker_bench",
+  "textures": {
+    "front": "mekexothermic:block/machine/tinker_bench_active"
+  }
+}

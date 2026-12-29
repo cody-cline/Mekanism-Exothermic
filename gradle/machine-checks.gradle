@@ -22,29 +22,29 @@ def groups = [
         reload: ['alltheores', 'almostunified', 'mekanism_extras', 'forgebound', 'forgebound_metallurgy', 'productivemetalworks']
 ]
 def suites = [
-        automation: [namespace: 'mekenthalpyautomationqa', groups: []],
-        industry: [namespace: 'mekenthalpyindustryqa', groups: []],
-        legacyExpansion: [namespace: 'mekenthalpyautomationqa,mekenthalpyindustryqa', groups: []],
-        materials: [namespace: 'mekenthalpymaterialqa', groups: []],
-        unified: [namespace: 'mekenthalpyunifyqa', groups: []],
-        generators: [namespace: 'mekenthalpypowerqa', groups: ['generators'], excluded: groups.extended],
-        organic: [namespace: 'mekenthalpycropqa', groups: ['organic']],
-        organicPlus: [namespace: 'mekenthalpycropqa', groups: ['organic', 'organicPlus']],
-        factoryOnly: [namespace: 'mekenthalpyfactoryqa', groups: ['extras', 'evolved'], excluded: groups.generators],
-        extras: [namespace: 'mekenthalpypowerqa', groups: ['generators', 'extras'], excluded: groups.evolved],
-        evolved: [namespace: 'mekenthalpypowerqa', groups: ['generators', 'evolved'], excluded: groups.extras],
-        cards: [namespace: 'mekenthalpypowerqa', groups: ['generators', 'extras', 'evolved', 'cards']],
-        extended: [namespace: 'mekenthalpypowerqa', groups: ['generators', 'extended']],
-        ejection: [namespace: 'mekenthalpyejectqa', groups: ['ejection'], excluded: groups.storage],
-        storage: [namespace: 'mekenthalpyejectqa', groups: ['ejection', 'storage']],
-        magic: [namespace: 'mekenthalpyaddonqa', groups: ['magic', 'storage', 'customMachines']],
-        empowered: [namespace: 'mekenthalpyboostqa,mekenthalpycoverageqa,mekenthalpyspeedqa', groups: ['empowered']],
-        tweaks: [namespace: 'mekenthalpyspeedqa', groups: ['tweaks']],
-        unleashed: [namespace: 'mekenthalpyspeedqa', groups: ['unleashed']],
-        overclock: [namespace: 'mekenthalpyspeedqa', groups: ['overclock']],
-        stackProcessor: [namespace: 'mekenthalpyspeedqa', groups: ['stackProcessor']],
-        stress: [namespace: 'mekenthalpyejectqa,mekenthalpystressqa', groups: ['ejection', 'storage']],
-        reload: [namespace: 'mekenthalpyreloadqa', groups: ['generators', 'reload']]
+        automation: [namespace: 'mekexothermicautomationqa', groups: []],
+        industry: [namespace: 'mekexothermicindustryqa', groups: []],
+        legacyExpansion: [namespace: 'mekexothermicautomationqa,mekexothermicindustryqa', groups: []],
+        materials: [namespace: 'mekexothermicmaterialqa', groups: []],
+        unified: [namespace: 'mekexothermicunifyqa', groups: []],
+        generators: [namespace: 'mekexothermicpowerqa', groups: ['generators'], excluded: groups.extended],
+        organic: [namespace: 'mekexothermiccropqa', groups: ['organic']],
+        organicPlus: [namespace: 'mekexothermiccropqa', groups: ['organic', 'organicPlus']],
+        factoryOnly: [namespace: 'mekexothermicfactoryqa', groups: ['extras', 'evolved'], excluded: groups.generators],
+        extras: [namespace: 'mekexothermicpowerqa', groups: ['generators', 'extras'], excluded: groups.evolved],
+        evolved: [namespace: 'mekexothermicpowerqa', groups: ['generators', 'evolved'], excluded: groups.extras],
+        cards: [namespace: 'mekexothermicpowerqa', groups: ['generators', 'extras', 'evolved', 'cards']],
+        extended: [namespace: 'mekexothermicpowerqa', groups: ['generators', 'extended']],
+        ejection: [namespace: 'mekexothermicejectqa', groups: ['ejection'], excluded: groups.storage],
+        storage: [namespace: 'mekexothermicejectqa', groups: ['ejection', 'storage']],
+        magic: [namespace: 'mekexothermicaddonqa', groups: ['magic', 'storage', 'customMachines']],
+        empowered: [namespace: 'mekexothermicboostqa,mekexothermiccoverageqa,mekexothermicspeedqa', groups: ['empowered']],
+        tweaks: [namespace: 'mekexothermicspeedqa', groups: ['tweaks']],
+        unleashed: [namespace: 'mekexothermicspeedqa', groups: ['unleashed']],
+        overclock: [namespace: 'mekexothermicspeedqa', groups: ['overclock']],
+        stackProcessor: [namespace: 'mekexothermicspeedqa', groups: ['stackProcessor']],
+        stress: [namespace: 'mekexothermicejectqa,mekexothermicstressqa', groups: ['ejection', 'storage']],
+        reload: [namespace: 'mekexothermicreloadqa', groups: ['generators', 'reload']]
 ]
 def suite = suites[profile]
 if (suite == null) {
@@ -61,13 +61,13 @@ for (String groupName : suite.groups) {
     }
     dependencies.add('gameTestRuntimeOnly', jars)
 }
-def required = ['neoforge', 'mekanism', 'mekenthalpy'] + suite.groups.collectMany { groups[it] }.unique()
+def required = ['neoforge', 'mekanism', 'mekexothermic'] + suite.groups.collectMany { groups[it] }.unique()
 neoForge.runs.named('phase2GameTestServer') {
     gameDirectory = directory
     systemProperty 'neoforge.enabledGameTestNamespaces', suite.namespace
-    systemProperty 'mekenthalpy.testProfile', profile
-    systemProperty 'mekenthalpy.requiredTestMods', required.join(',')
-    systemProperty 'mekenthalpy.excludedTestMods', (suite.excluded ?: []).join(',')
+    systemProperty 'mekexothermic.testProfile', profile
+    systemProperty 'mekexothermic.requiredTestMods', required.join(',')
+    systemProperty 'mekexothermic.excludedTestMods', (suite.excluded ?: []).join(',')
 }
 // A mod-loading failure can stop NeoForge before GameTestServer runs and still return exit code 0.
 tasks.named('runPhase2GameTestServer') { task ->
@@ -92,7 +92,7 @@ if (profile in ['automation', 'industry', 'legacyExpansion', 'stress', 'material
     tasks.named('processGameTestResources', ProcessResources) {
         for (String namespace : suite.namespace.split(',')) {
             if (!file("src/gameTest/resources/data/${namespace}/structure/phase2.nbt").exists()) {
-                from('src/gameTest/resources/data/mekenthalpytest/structure/phase2.nbt') {
+                from('src/gameTest/resources/data/mekexothermictest/structure/phase2.nbt') {
                     into "data/${namespace}/structure"
                 }
             }
@@ -100,15 +100,15 @@ if (profile in ['automation', 'industry', 'legacyExpansion', 'stress', 'material
     }
 } else if (profile in ['organic', 'organicPlus']) {
     tasks.named('processGameTestResources', ProcessResources) {
-        from('src/gameTest/resources/data/mekenthalpytest/structure/phase2.nbt') {
-            into 'data/mekenthalpycropqa/structure'
+        from('src/gameTest/resources/data/mekexothermictest/structure/phase2.nbt') {
+            into 'data/mekexothermiccropqa/structure'
         }
     }
 }
 if (profile == 'factoryOnly') {
     tasks.named('processGameTestResources', ProcessResources) {
-        from('src/gameTest/resources/data/mekenthalpypowerqa/structure/power.nbt') {
-            into 'data/mekenthalpyfactoryqa/structure'
+        from('src/gameTest/resources/data/mekexothermicpowerqa/structure/power.nbt') {
+            into 'data/mekexothermicfactoryqa/structure'
         }
     }
 }
@@ -117,7 +117,7 @@ if (profile in ['materials', 'unified']) {
     sourceSets.gameTest.resources.srcDir('src/gameTest/machine/materialsResources')
 }
 if (profile == 'unified') {
-    // -PalmostUnifiedJar=<path> -PpreferredMod=othermod|mekenthalpy. The jar is All Rights Reserved: read it where it is, never copy it.
+    // -PalmostUnifiedJar=<path> -PpreferredMod=othermod|mekexothermic. The jar is All Rights Reserved: read it where it is, never copy it.
     def unifier = file(providers.gradleProperty('almostUnifiedJar').getOrElse('run/machine-deps/unified/almostunified.jar'))
     def preferred = providers.gradleProperty('preferredMod').getOrElse('othermod')
     // The stand-in mod gets its own copy of every material that we or Mekanism share.
@@ -135,8 +135,8 @@ if (profile == 'unified') {
     if (unifier.isFile()) dependencies.add('gameTestRuntimeOnly', files(unifier))
     sourceSets.gameTest.java.srcDir('src/gameTest/machine/unified')
     neoForge.runs.named('phase2GameTestServer') {
-        systemProperty 'mekenthalpy.requiredTestMods', (required + 'almostunified').join(',')
-        systemProperty 'mekenthalpy.preferredMod', preferred
+        systemProperty 'mekexothermic.requiredTestMods', (required + 'almostunified').join(',')
+        systemProperty 'mekexothermic.preferredMod', preferred
     }
     tasks.named('processGameTestResources', ProcessResources) { task ->
         inputs.property('standInMaterials', materials)
@@ -153,7 +153,7 @@ if (profile == 'unified') {
     tasks.named('runPhase2GameTestServer') { task ->
         onlyIf("${unifier} is the Almost Unified jar") { unifier.isFile() }
         doFirst {
-            def order = preferred == 'othermod' ? ['minecraft', 'othermod', 'mekenthalpy', 'mekanism'] : ['minecraft', 'mekenthalpy', 'mekanism', 'othermod']
+            def order = preferred == 'othermod' ? ['minecraft', 'othermod', 'mekexothermic', 'mekanism'] : ['minecraft', 'mekexothermic', 'mekanism', 'othermod']
             def config = new File(task.gameDirectory.get().asFile, 'config/almostunified/unification/materials.json')
             config.parentFile.mkdirs()
             config.text = groovy.json.JsonOutput.toJson([mod_priorities: order, tags: materials.collect { "c:${it}".toString() }])
@@ -163,7 +163,7 @@ if (profile == 'unified') {
             def log = new File(task.gameDirectory.get().asFile, 'logs/almostunified/almostunified.log')
             def lines = log.readLines()
             def errors = lines.findAll { it.contains('[ERROR]') }
-            if (!errors.isEmpty() || !lines.any { it.contains('Loaded plugins:') && it.contains('mekenthalpy:materials') }) {
+            if (!errors.isEmpty() || !lines.any { it.contains('Loaded plugins:') && it.contains('mekexothermic:materials') }) {
                 throw new GradleException("Almost Unified did not run cleanly with our plugin: ${errors}. See ${log}.")
             }
         }
@@ -172,8 +172,8 @@ if (profile == 'unified') {
 if (profile == 'reload') {
     sourceSets.gameTest.java.srcDir('src/gameTest/machine/reload')
     tasks.named('processGameTestResources', ProcessResources) {
-        from('src/gameTest/resources/data/mekenthalpytest/structure/phase2.nbt') {
-            into 'data/mekenthalpyreloadqa/structure'
+        from('src/gameTest/resources/data/mekexothermictest/structure/phase2.nbt') {
+            into 'data/mekexothermicreloadqa/structure'
         }
     }
     tasks.named('runPhase2GameTestServer') { task ->
@@ -182,7 +182,7 @@ if (profile == 'reload') {
             if (!config.exists()) {
                 config.parentFile.mkdirs()
                 config.setText('''{
-  "mod_priorities": ["minecraft", "alltheores", "mekenthalpy"],
+  "mod_priorities": ["minecraft", "alltheores", "mekexothermic"],
   "tags": ["c:ingots/nickel", "c:plates/nickel"]
 }
 ''', 'UTF-8')

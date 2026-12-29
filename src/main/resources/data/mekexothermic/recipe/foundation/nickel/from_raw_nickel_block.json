@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "mekexothermic:raw_nickel_block"
+    }
+  ],
+  "result": {
+    "id": "mekexothermic:raw_nickel",
+    "count": 9
+  }
+}

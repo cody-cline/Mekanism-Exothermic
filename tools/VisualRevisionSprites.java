@@ -5,7 +5,7 @@ import javax.imageio.ImageIO;
 
 /** Original 16px sprites for the revised industrial models. Run from the project root. */
 class VisualRevisionSprites {
-    static final Path ROOT = Path.of("src/main/resources/assets/mekenthalpy/textures");
+    static final Path ROOT = Path.of("src/main/resources/assets/mekexothermic/textures");
     static BufferedImage blank() { return new BufferedImage(16,16,BufferedImage.TYPE_INT_ARGB); }
     static void box(BufferedImage img,int x,int y,int w,int h,int c) {
         for(int j=y;j<y+h;j++)for(int i=x;i<x+w;i++) if(i>=0&&i<16&&j>=0&&j<16)img.setRGB(i,j,0xff000000|c);

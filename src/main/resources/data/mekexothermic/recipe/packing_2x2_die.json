@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PP",
+    "PM"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "M": {
+      "item": "mekexothermic:forming_mold"
+    }
+  },
+  "result": {
+    "id": "mekexothermic:packing_2x2_die"
+  }
+}

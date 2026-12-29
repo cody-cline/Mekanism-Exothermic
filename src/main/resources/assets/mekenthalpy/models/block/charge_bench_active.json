@@ -1,6 +1,0 @@
-{
-  "parent": "mekenthalpy:block/charge_bench",
-  "textures": {
-    "front": "mekenthalpy:block/machine/charge_bench_active"
-  }
-}

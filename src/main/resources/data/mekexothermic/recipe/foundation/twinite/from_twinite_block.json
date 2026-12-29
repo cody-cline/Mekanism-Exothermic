@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "mekexothermic:twinite_block"
+    }
+  ],
+  "result": {
+    "id": "mekexothermic:twinite_ingot",
+    "count": 9
+  }
+}

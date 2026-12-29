@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "mekenthalpy:sulfur_ore",
-    "mekenthalpy:deepslate_sulfur_ore"
+    "mekexothermic:sulfur_ore",
+    "mekexothermic:deepslate_sulfur_ore"
   ]
 }

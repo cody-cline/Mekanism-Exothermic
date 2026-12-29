@@ -1,6 +1,6 @@
 {
   "replace": false,
   "values": [
-    "mekenthalpy:electrum_plate"
+    "mekexothermic:electrum_plate"
   ]
 }

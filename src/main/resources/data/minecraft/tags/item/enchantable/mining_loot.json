@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "mekenthalpy:flux_drill",
-    "mekenthalpy:flux_saw"
+    "mekexothermic:flux_drill",
+    "mekexothermic:flux_saw"
   ]
 }

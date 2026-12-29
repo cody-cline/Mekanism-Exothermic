@@ -1,0 +1,22 @@
+{
+  "type": "mekexothermic:pressing",
+  "input": {
+    "tag": "c:ingots/copper",
+    "count": 4
+  },
+  "primary": {
+    "id": "mekexothermic:copper_gear",
+    "count": 1
+  },
+  "mold": {
+    "item": "mekexothermic:gear_die"
+  },
+  "ticks": 120,
+  "energy_per_tick": 50,
+  "mekexothermic:previous_material_fields": [
+    {
+      "ticks": 60,
+      "energy_per_tick": 40
+    }
+  ]
+}

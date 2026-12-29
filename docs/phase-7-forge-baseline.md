@@ -85,7 +85,7 @@ Forge 独立服务端安装固定版 Dynamics `11.0.1.23`，使用四组隔离�
 
 `forge-dev.6` 沿用双方的 `forge:` 材料标签，可混用两边的锡、铅、青铜等材料。去重覆盖 30 个 MEK 配方 ID，其中 22 个为熔炉或高炉配方，8 个为拆分配方。覆盖范围包括锡和铅的矿石、粗矿和粉末，青铜及铁、铜、金、下界合金的对应矿粉，以及锡、铅和青铜的部分储存块和锭拆分。
 
-Thermal 显式指定这些物品的原有配方保留。MEK 通用同类配方使用 `forge:difference` 排除已由 Thermal 显式处理的物品，原 MEK 输入继续得到 MEK 的原产物、经验和时长。排除列表位于 `data/mekenthalpy/tags/items/thermal_recipe_inputs/`，使用可缺失的 Thermal 注册项。整合包能通过数据包调整这些标签或覆盖配方。
+Thermal 显式指定这些物品的原有配方保留。MEK 通用同类配方使用 `forge:difference` 排除已由 Thermal 显式处理的物品，原 MEK 输入继续得到 MEK 的原产物、经验和时长。排除列表位于 `data/mekexothermic/tags/items/thermal_recipe_inputs/`，使用可缺失的 Thermal 注册项。整合包能通过数据包调整这些标签或覆盖配方。
 
 两边原来用中心材料决定产物的九宫格合成继续允许外围混用。实机 GameTest 验证 MEK 电力熔炼炉处理 Thermal 粗铅，产出 Thermal 铅锭。Thermal 工厂处理 MEK 粗锡，产出 MEK 锡锭。十一项 Forge GameTest 全部通过。
 

@@ -1,0 +1,21 @@
+{
+  "type": "mekexothermic:metal_reclaiming",
+  "scrap": {
+    "item": "mekexothermic:ancient_dust",
+    "count": 2
+  },
+  "flux": {
+    "tag": "c:gems/cinnabar",
+    "count": 1
+  },
+  "additive": {
+    "tag": "c:ingots/enderium",
+    "count": 1
+  },
+  "result": {
+    "id": "mekexothermic:dragonsteel_ingot",
+    "count": 2
+  },
+  "ticks": 200,
+  "energy_per_tick": 50
+}

@@ -46,7 +46,7 @@ JEI 的原料标签提示使用相应的中文译名。熔融末影和熔融末�
 
 ## 0.1.1 发布后的标签与肥料提示
 
-用 JEI 19.32.0.359 和[混合重载组](phase-8-pack-authoring.md#机组批量弹出与混合重载)连接独立服。0.1.1 已能同步更新两种熔液的来源、用量与能耗，以及堆肥催化的小麦配方。部分悬停提示仍显示原始标签，例如 `#mekenthalpy:organic_nutrients` 和 `#c:ingots/nickel`。
+用 JEI 19.32.0.359 和[混合重载组](phase-8-pack-authoring.md#机组批量弹出与混合重载)连接独立服。0.1.1 已能同步更新两种熔液的来源、用量与能耗，以及堆肥催化的小麦配方。部分悬停提示仍显示原始标签，例如 `#mekexothermic:organic_nutrients` 和 `#c:ingots/nickel`。
 
 本地开发版补了物品和流体标签名。多个标签恰好包含相同原料时，JEI 可能选中其中任意一个。该组合中，`c:nuggets/copper` 与 `forgebound:archery_medals/copper` 都指向铜粒，两种提示现在都显示“铜粒”。未更改标签成员、配方输入或材料优先级。
 

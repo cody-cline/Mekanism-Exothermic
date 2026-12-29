@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "mekenthalpy:item/high_flux_energy_coil_augment"
-  }
-}

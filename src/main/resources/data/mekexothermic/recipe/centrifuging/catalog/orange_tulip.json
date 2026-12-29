@@ -1,0 +1,13 @@
+{
+  "type": "mekexothermic:centrifuging",
+  "input": {
+    "item": "minecraft:orange_tulip",
+    "count": 1
+  },
+  "primary": {
+    "id": "minecraft:orange_dye",
+    "count": 3
+  },
+  "ticks": 40,
+  "energy_per_tick": 40
+}

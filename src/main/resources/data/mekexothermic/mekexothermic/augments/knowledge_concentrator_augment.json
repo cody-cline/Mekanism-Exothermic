@@ -1,0 +1,8 @@
+{
+  "machine_types": [
+    "mekexothermic:vacuumulator"
+  ],
+  "required_component": "mekexothermic:hardened_integral_component",
+  "max_per_machine": 1,
+  "specialization": "knowledge_concentrator"
+}

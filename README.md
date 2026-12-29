@@ -1,6 +1,6 @@
-# Mekanism: Enthalpy (Thermal upgrades edition)
+# Mekanism: Exothermic
 
-A modified version of [Mekanism: Enthalpy](https://github.com/3QQQ/Mekanism-Enthalpy) by 3QQQ, made for a personal modpack. It swaps Mekanism's Speed Upgrade for a Thermal-style upgrade ladder that is hard to climb and very fast at the top, and trims the mod down to its machines, upgrades and most useful blocks.
+A heavily changed version of [Mekanism: Enthalpy](https://github.com/3QQQ/Mekanism-Enthalpy) by 3QQQ, made for a personal modpack. It swaps Mekanism's Speed Upgrade for a Thermal-style upgrade ladder that is hard to climb and very fast at the top, and trims the mod down to its machines, upgrades and most useful blocks.
 
 This is an unofficial fork. It is not endorsed by the original author, Team CoFH or the Mekanism team. Like the original, it is primarily written by AI.
 
@@ -14,7 +14,7 @@ This is an unofficial fork. It is not endorsed by the original author, Team CoFH
 
 Mekanism Generators, Tools and Additions are optional, and so are EMI, JEI and Jade. EMI and JEI each show every machine recipe on their own.
 
-This version keeps the original's mod ID and version number, so it replaces the original. Don't install both. On a server, use the same jar on the server and on every player's PC.
+Don't install this together with the original Mekanism: Enthalpy, because both change the same Mekanism machines and the game won't start. Its mod ID is `mekexothermic`, so worlds made with the original, or with this version before it was renamed, lose the old mod's blocks and items. On a server, use the same jar on the server and on every player's PC.
 
 ## Upgrades
 
@@ -48,7 +48,7 @@ Speed comes from two kinds of parts: **one integral component** and **up to thre
 
 Compared with the original, this version has 388 blocks and items instead of 827. Ducts, dynamos, oil, rubber, crops and food, extra mobs, explosives, rails and suits are gone.
 
-[Ores to look for and an in-game checklist](docs/in-game-checklist.md) · [Design documents](docs/roadmap.md) (mostly in Chinese)
+[Ores to look for and an in-game checklist](docs/in-game-checklist.md) · [Design documents](docs/roadmap.md) (mostly in Chinese, and written under the original name)
 
 ## Getting the jar
 

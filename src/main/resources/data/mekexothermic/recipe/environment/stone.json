@@ -1,0 +1,9 @@
+{
+  "type": "mekexothermic:rock_generating",
+  "adjacent": "minecraft:water",
+  "below": "minecraft:magma_block",
+  "result": {
+    "id": "minecraft:stone"
+  },
+  "ticks": 20
+}

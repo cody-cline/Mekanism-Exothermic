@@ -9,7 +9,7 @@
 
 安装硬化整体组件后可装一份余热回收增幅。完成一批后，同一线在默认 100 tick 内开始相同配方，可按 0.75 倍计费。每批首次扣电时锁定速率与时长，断电、区块读回、等级升级或卸下增幅后都可按原值继续。后续新批次按当时的增幅和原生升级计算。输出放不下时暂停，等待开工的余热仍按世界时间冷却。
 
-数据包在 `data/mekenthalpy/recipe/rock_melting/` 定义原料、岩浆产量、时长、能耗、`minimum_batch_energy` 和 `heat_retention_ticks`。后者设为 0 可停用该配方的余热。默认 `warm_energy_multiplier` 位于 `data/mekenthalpy/mekenthalpy/augments/heat_recovery_augment.json`，允许 0.5–1.0。最终每 tick 能耗向上取整，确保总额达到配方下限。
+数据包在 `data/mekexothermic/recipe/rock_melting/` 定义原料、岩浆产量、时长、能耗、`minimum_batch_energy` 和 `heat_retention_ticks`。后者设为 0 可停用该配方的余热。默认 `warm_energy_multiplier` 位于 `data/mekexothermic/mekexothermic/augments/heat_recovery_augment.json`，允许 0.5–1.0。最终每 tick 能耗向上取整，确保总额达到配方下限。
 
 ## 默认材料与平衡
 

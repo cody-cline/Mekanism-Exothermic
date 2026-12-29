@@ -1,0 +1,13 @@
+{
+  "type": "mekexothermic:centrifuging",
+  "input": {
+    "item": "minecraft:honeycomb",
+    "count": 1
+  },
+  "liquid": {
+    "id": "mekexothermic:honey",
+    "amount": 100
+  },
+  "ticks": 40,
+  "energy_per_tick": 100
+}

@@ -14,7 +14,7 @@
       "tag": "c:plates/lead"
     },
     "C": {
-      "item": "mekenthalpy:redstone_servo"
+      "item": "mekexothermic:redstone_servo"
     }
   },
   "result": {

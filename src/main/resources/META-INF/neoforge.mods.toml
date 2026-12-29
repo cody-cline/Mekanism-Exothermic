@@ -3,50 +3,58 @@ loaderVersion = "[4,)"
 license = "MIT"
 
 [[mods]]
-modId = "mekenthalpy"
+modId = "mekexothermic"
 version = "${mod_version}"
-displayName = "Mekanism: Enthalpy"
+displayName = "Mekanism: Exothermic"
 description = '''
-通用机械：焓能学
+通用机械：放热学
 An independent, unofficial Mekanism expansion inspired by the Thermal Series.
 '''
 
 [[mixins]]
-config = "mekenthalpy.mixins.json"
+config = "mekexothermic.mixins.json"
 
 [[mixins]]
-config = "mekenthalpy.eco_omni.mixins.json"
+config = "mekexothermic.eco_omni.mixins.json"
 requiredMods = ["neoecoae", "ae2omnicells"]
 
-[[dependencies.mekenthalpy]]
+[[dependencies.mekexothermic]]
 modId = "minecraft"
 type = "required"
 versionRange = "[${minecraft_version}]"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies.mekenthalpy]]
+[[dependencies.mekexothermic]]
 modId = "neoforge"
 type = "required"
 versionRange = "${neo_version_range}"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies.mekenthalpy]]
+[[dependencies.mekexothermic]]
 modId = "mekanism"
 type = "required"
 versionRange = "${mekanism_version_range}"
 ordering = "AFTER"
 side = "BOTH"
 
-[[dependencies.mekenthalpy]]
+# The mod this one is based on. Both change the same Mekanism machines and crash when loaded together.
+[[dependencies.mekexothermic]]
+modId = "mekenthalpy"
+type = "incompatible"
+reason = "Remove Mekanism: Enthalpy. Mekanism: Exothermic is a changed version of it, and the two cannot run together."
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.mekexothermic]]
 modId = "almostunified"
 type = "optional"
 versionRange = "[1.21.1-1.0.0,)"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies.mekenthalpy]]
+[[dependencies.mekexothermic]]
 modId = "jei"
 type = "optional"
 ordering = "AFTER"

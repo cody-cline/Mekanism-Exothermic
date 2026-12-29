@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "mekexothermic:electrum_ingot"
+    }
+  ],
+  "result": {
+    "id": "mekexothermic:electrum_nugget",
+    "count": 9
+  }
+}

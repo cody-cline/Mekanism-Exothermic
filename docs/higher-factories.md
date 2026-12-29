@@ -29,9 +29,9 @@
 
 ## 整合包调整
 
-升级配方位于 `data/mekenthalpy/recipe/factory/<等级>/<工艺>.json`。例如绝对感应工厂使用 `factory/absolute/metal_reclaiming.json`。每条配方均检查对应附属是否加载。修改材料时保留中央的前一级工厂以及 `mekanism:mek_data`，以便在合成时迁移库存和部件。
+升级配方位于 `data/mekexothermic/recipe/factory/<等级>/<工艺>.json`。例如绝对感应工厂使用 `factory/absolute/metal_reclaiming.json`。每条配方均检查对应附属是否加载。修改材料时保留中央的前一级工厂以及 `mekanism:mek_data`，以便在合成时迁移库存和部件。
 
-扩展方块使用 `mekenthalpy:<等级>_<工艺>_factory`。Extras 等级依次是 `absolute`、`supreme`、`cosmic`、`infinite`。Evolved 等级依次是 `overclocked`、`quantum`、`dense`、`multiversal`、`creative`。点名同类终极工厂的组件规则同时适用于高阶工厂。可以使用 `#mekenthalpy:higher_factories` 选中全部已加载的高阶工厂。
+扩展方块使用 `mekexothermic:<等级>_<工艺>_factory`。Extras 等级依次是 `absolute`、`supreme`、`cosmic`、`infinite`。Evolved 等级依次是 `overclocked`、`quantum`、`dense`、`multiversal`、`creative`。点名同类终极工厂的组件规则同时适用于高阶工厂。可以使用 `#mekexothermic:higher_factories` 选中全部已加载的高阶工厂。
 
 ## 0.1.3 验证结果
 

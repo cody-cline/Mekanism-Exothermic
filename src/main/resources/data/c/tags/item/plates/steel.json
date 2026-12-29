@@ -1,6 +1,6 @@
 {
   "replace": false,
   "values": [
-    "mekenthalpy:steel_plate"
+    "mekexothermic:steel_plate"
   ]
 }

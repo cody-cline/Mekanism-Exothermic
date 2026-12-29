@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "mekexothermic:signalum_ingot"
+    }
+  ],
+  "result": {
+    "id": "mekexothermic:signalum_nugget",
+    "count": 9
+  }
+}

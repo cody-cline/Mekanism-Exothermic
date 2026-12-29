@@ -1,0 +1,20 @@
+{
+  "type": "mekexothermic:pressing",
+  "input": {
+    "tag": "c:gems/lapis",
+    "count": 4
+  },
+  "mold": {
+    "item": "mekexothermic:gear_die"
+  },
+  "primary": {
+    "id": "mekexothermic:lapis_gear"
+  },
+  "ticks": 120,
+  "energy_per_tick": 50,
+  "mekexothermic:previous_material_fields": [
+    {
+      "ticks": 40
+    }
+  ]
+}

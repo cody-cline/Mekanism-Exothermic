@@ -1,0 +1,6 @@
+{
+  "parent": "mekexothermic:block/induction_reclaimer",
+  "textures": {
+    "front": "mekexothermic:block/machine/induction_reclaimer_active"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "mekexothermic:block/vacuumulator",
+  "textures": {
+    "front": "mekexothermic:block/machine/vacuumulator_active"
+  }
+}

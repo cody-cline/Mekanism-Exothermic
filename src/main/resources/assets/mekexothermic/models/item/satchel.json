@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mekexothermic:item/satchel_frame",
+    "layer1": "mekexothermic:item/satchel_canvas",
+    "layer2": "mekexothermic:item/satchel_clasp"
+  }
+}

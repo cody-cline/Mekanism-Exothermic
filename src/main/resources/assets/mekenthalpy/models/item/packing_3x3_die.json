@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "mekenthalpy:item/packing_3x3_die"
-  }
-}

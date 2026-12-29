@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "PCP",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "tag": "c:gears/lead"
+    },
+    "P": {
+      "tag": "c:plates/electrum"
+    },
+    "C": {
+      "item": "mekexothermic:redstone_flux_coil"
+    }
+  },
+  "result": {
+    "id": "mekexothermic:machine_speed_augment"
+  }
+}

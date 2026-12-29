@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "mekenthalpy:cinnabar_ore",
-    "mekenthalpy:deepslate_cinnabar_ore"
+    "mekexothermic:cinnabar_ore",
+    "mekexothermic:deepslate_cinnabar_ore"
   ]
 }

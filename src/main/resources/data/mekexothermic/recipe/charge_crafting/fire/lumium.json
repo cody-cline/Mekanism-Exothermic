@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "mekexothermic:alloy_inputs/tin"
+    },
+    {
+      "tag": "mekexothermic:alloy_inputs/tin"
+    },
+    {
+      "tag": "mekexothermic:alloy_inputs/tin"
+    },
+    {
+      "tag": "mekexothermic:alloy_inputs/silver"
+    },
+    {
+      "tag": "c:dusts/glowstone"
+    },
+    {
+      "tag": "c:dusts/glowstone"
+    },
+    {
+      "item": "minecraft:fire_charge"
+    }
+  ],
+  "result": {
+    "id": "mekexothermic:lumium_ingot",
+    "count": 4
+  }
+}

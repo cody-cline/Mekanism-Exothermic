@@ -1,0 +1,55 @@
+package dev.mekexothermic.recipe;
+
+import com.google.common.collect.MapMaker;
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.DynamicOps;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.MapLike;
+import com.mojang.serialization.RecordBuilder;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Stream;
+import net.minecraft.world.item.crafting.Recipe;
+
+/** Retain previous definitions, including the old stone melting fee, for exact paid recipe signatures. */
+public final class MaterialRecipeHistory {
+    public static final String FIELD = "mekexothermic:previous_material_fields";
+    private static final Map<Recipe<?>, List<? extends Recipe<?>>> PREVIOUS = new MapMaker().weakKeys().makeMap();
+
+    private MaterialRecipeHistory() {
+    }
+
+    @SuppressWarnings("unchecked")
+    static <R extends Recipe<?>> List<R> previous(R current) {
+        // A serializer records only recipes decoded by the same codec as the key.
+        return (List<R>) PREVIOUS.getOrDefault(current, List.of());
+    }
+
+    static <R extends Recipe<?>> void keepDefinition(R before, R after) {
+        PREVIOUS.put(after, Stream.concat(Stream.of(before), previous(before).stream()).toList());
+    }
+
+    static <R extends Recipe<?>> MapCodec<R> readWith(MapCodec<R> codec) {
+        return codec.mapResult(new MapCodec.ResultFunction<>() {
+            @Override
+            public <T> DataResult<R> apply(DynamicOps<T> ops, MapLike<T> input, DataResult<R> result) {
+                T patches = input.get(FIELD);
+                if (patches == null) return result;
+                return result.map(current -> {
+                    var variants = ops.getStream(patches).result().stream().flatMap(stream -> stream.limit(2))
+                            .flatMap(patch -> ops.getMap(patch).result().filter(map -> map.entries().findAny().isPresent()).stream())
+                            .map(prior -> ops.createMap(Stream.concat(
+                                    input.entries().filter(entry -> prior.get(entry.getFirst()) == null), prior.entries())))
+                            .distinct().flatMap(data -> codec.codec().parse(ops, data).result().stream()).filter(prior -> !prior.equals(current)).toList();
+                    if (!variants.isEmpty()) PREVIOUS.put(current, variants);
+                    return current;
+                });
+            }
+
+            @Override
+            public <T> RecordBuilder<T> coApply(DynamicOps<T> ops, R input, RecordBuilder<T> output) {
+                return output;
+            }
+        });
+    }
+}

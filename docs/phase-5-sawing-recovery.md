@@ -6,9 +6,9 @@
 
 ## 整合包配置
 
-- 新增回切配方使用 `mekenthalpy:reclaiming_sawing` 序列化类型，由 MEK 原生锯切系统处理。默认实例在 `data/mekenthalpy/recipe/reclaiming_sawing/bamboo_mosaic.json`。
+- 新增回切配方使用 `mekexothermic:reclaiming_sawing` 序列化类型，由 MEK 原生锯切系统处理。默认实例在 `data/mekexothermic/recipe/reclaiming_sawing/bamboo_mosaic.json`。
 - `input` 使用 MEK 物品原料格式。`main_output` 和 `secondary_output` 分别定义主产物与副产物。`secondary_chance` 为未装增幅时的概率。
-- 增幅的适用机器、前置组件以及安装上限在 `data/mekenthalpy/mekenthalpy/augments/sawdust_recovery_augment.json` 中定义。服务端的专精开关可停用回收效果。
+- 增幅的适用机器、前置组件以及安装上限在 `data/mekexothermic/mekexothermic/augments/sawdust_recovery_augment.json` 中定义。服务端的专精开关可停用回收效果。
 
 ## 验收
 

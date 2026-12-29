@@ -1,6 +1,0 @@
-{
-  "parent": "mekenthalpy:block/organic_infuser",
-  "textures": {
-    "front": "mekenthalpy:block/machine/organic_infuser_active"
-  }
-}

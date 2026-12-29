@@ -16,9 +16,9 @@
 
 ## 数据包
 
-- 配方存放在 `data/mekenthalpy/recipe/metal_reclaiming/`。类型为 `mekenthalpy:metal_reclaiming`，`scrap`、`flux` 定义材料与数量，`result` 定义主产物，`ticks`、`energy_per_tick` 定义基础时长和每 tick 能耗。
+- 配方存放在 `data/mekexothermic/recipe/metal_reclaiming/`。类型为 `mekexothermic:metal_reclaiming`，`scrap`、`flux` 定义材料与数量，`result` 定义主产物，`ticks`、`energy_per_tick` 定义基础时长和每 tick 能耗。
 - `byproduct` 可省略。存在时用 `stack` 定义副产物，`chance_per_10000` 按万分比填写，`allow_slag_sorting` 控制该配方是否接受炉渣分选。
-- 增幅规则存放在 `data/mekenthalpy/mekenthalpy/augments/slag_sorting_augment.json`。`byproduct_chance_bonus` 按万分比填写。默认加 2,500，即 25 个百分点。多个有效同类效果取最大值，最终概率上限为 10,000。
+- 增幅规则存放在 `data/mekexothermic/mekexothermic/augments/slag_sorting_augment.json`。`byproduct_chance_bonus` 按万分比填写。默认加 2,500，即 25 个百分点。多个有效同类效果取最大值，最终概率上限为 10,000。
 
 副产物抽样与该批付费进度一起保存。断电、堵塞和区块读回后沿用原抽样。应用增幅变更后，完成时按当前概率结算。只要副产物概率大于零，其预留槽就必须放得下副产物。两个输出槽均通过检查且本 tick 扣电成功后，机器才推进进度。原料在完成时扣除，主产物和可能的副产物一并提交。
 

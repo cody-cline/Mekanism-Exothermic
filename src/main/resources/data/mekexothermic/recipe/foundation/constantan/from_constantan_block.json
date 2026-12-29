@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "mekexothermic:constantan_block"
+    }
+  ],
+  "result": {
+    "id": "mekexothermic:constantan_ingot",
+    "count": 9
+  }
+}

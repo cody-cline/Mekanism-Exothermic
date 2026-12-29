@@ -1,0 +1,26 @@
+{
+  "type": "mekexothermic:metal_reclaiming",
+  "scrap": {
+    "tag": "mekexothermic:alloy_inputs/iron",
+    "count": 1
+  },
+  "flux": {
+    "tag": "c:coal_coke",
+    "count": 1
+  },
+  "result": {
+    "id": "mekanism:ingot_steel",
+    "count": 1
+  },
+  "ticks": 80,
+  "energy_per_tick": 60,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:coal_coke"
+      }
+    }
+  ]
+}

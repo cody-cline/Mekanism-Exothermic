@@ -1,6 +1,6 @@
 {
   "replace": false,
   "values": [
-    "mekenthalpy:constantan_ingot"
+    "mekexothermic:constantan_ingot"
   ]
 }

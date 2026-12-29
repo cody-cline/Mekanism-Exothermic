@@ -11,7 +11,7 @@ Minecraft 1.21.1 NeoForge 的可选联动。验收使用沉浸工程 `12.4.2-194
 | 液体发电 | 3 | 每桶消耗 1,000 mB，以 100 J/t 发电。沉浸工程生物柴油为 68,000 J，沉浸石油柴油为 43,500 J，汽油为 13,500 J。 |
 | Create 交叉加工 | 4 | Create 粉碎粗铝和粗铀可各离心成九粒或助熔成一锭，两种产物均采用沉浸工程的 ID。 |
 
-液体能量按项目 Thermal 燃料计量约定换算。沉浸石油燃料需要沉浸工程和沉浸石油；粉碎粗矿需要沉浸工程和 Create。数据包可覆盖 `mekenthalpy:integration/immersiveengineering/` 下的各条目。
+液体能量按项目 Thermal 燃料计量约定换算。沉浸石油燃料需要沉浸工程和沉浸石油；粉碎粗矿需要沉浸工程和 Create。数据包可覆盖 `mekexothermic:integration/immersiveengineering/` 下的各条目。
 
 沉浸工程钢锭压制新批次走原生钢板。其余 `c:ingots/steel` 继续走 MKE 钢板配方。旧通用配方保留原 ID 和编码签名，仅匹配已付批次。沉浸工程矿石使用明确标注的原料组，避免与 Mekanism 的同名工业路线重叠。
 

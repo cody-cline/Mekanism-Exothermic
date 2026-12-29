@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " T ",
+    "CPC",
+    " T "
+  ],
+  "key": {
+    "T": {
+      "tag": "c:ingots/tin"
+    },
+    "C": {
+      "tag": "c:dusts/redstone"
+    },
+    "P": {
+      "item": "minecraft:hopper"
+    }
+  },
+  "result": {
+    "id": "mekexothermic:item_filter_augment"
+  }
+}

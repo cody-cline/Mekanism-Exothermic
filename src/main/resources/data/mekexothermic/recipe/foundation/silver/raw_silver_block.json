@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XXX",
+    "XIX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "tag": "c:raw_materials/silver"
+    },
+    "I": {
+      "item": "mekexothermic:raw_silver"
+    }
+  },
+  "result": {
+    "id": "mekexothermic:raw_silver_block"
+  }
+}

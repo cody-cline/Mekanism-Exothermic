@@ -8,7 +8,7 @@
 | 产物 | 通过 | 检查 JAR 的模组元数据、入口、许可和 Java 21 字节码。元数据声明 Minecraft 1.21.1、NeoForge 和双端必需的 Mekanism 10.7.19；JAR 内的文件只有 MKE 入口、元数据、许可和 manifest。产物哈希与独立服务端加载的副本相同。 |
 | 客户端 | 通过开发启动 | `gradlew.bat runClient` 识别 MKE 和 Mekanism，完成 OpenGL、声音和材质图集初始化。窗口标题为 `Minecraft NeoForge* 1.21.1`，常规关闭后进程返回 0。 |
 | 独立服务端 | 通过发行 JAR 启动 | 官方 NeoForge 安装器建立服务端，`mods/` 中放入 MKE 发行 JAR 和 Mekanism 主 JAR。日志出现 `Done`，TCP 回环连接成功，执行 `stop` 后维度保存且进程返回 0。开发侧的 `prepareServerRun` 也通过。 |
-| 双端启动接线及缺少 Thermal | 通过 | 两端都列出 `mekenthalpy` 和 `mekanism`，且 MKE 通用初始化记录 `mekanism:chemical`。测试配置中没有 Thermal、CoFH Core 或其他内容附属。 |
+| 双端启动接线及缺少 Thermal | 通过 | 两端都列出 `mekexothermic` 和 `mekanism`，且 MKE 通用初始化记录 `mekanism:chemical`。测试配置中没有 Thermal、CoFH Core 或其他内容附属。 |
 
 构建文件为 `build/libs/mekenthalpy-0.1.0-alpha.1.jar`。本轮构建 SHA-256 为 `8cc306c4657f92adfd951cfc92aef9054ffcf664c0dc902dd8e370dbf3fa685a`。
 

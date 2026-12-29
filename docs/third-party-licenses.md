@@ -2,17 +2,17 @@
 
 ## 1.21.1 设备材质
 
-当前加工机、辅助设备和四档工厂使用本项目绘制的 16 像素工作面、线圈和对应模型。分馏窗、压头、离心转子和熔岩炉窗使用本项目的逐帧动画。贴图在 `assets/mekenthalpy/textures/block/machine/`，模型从原有方块和物品资源 ID 载入。
+当前加工机、辅助设备和四档工厂使用本项目绘制的 16 像素工作面、线圈和对应模型。分馏窗、压头、离心转子和熔岩炉窗使用本项目的逐帧动画。贴图在 `assets/mekexothermic/textures/block/machine/`，模型从原有方块和物品资源 ID 载入。
 
 四档工厂直接引用 Mekanism 的 `block/factory/front_led/` 模型和对应的 `active/` 变体。正面上沿沿用原灯的位置、尺寸和颜色，设备堆叠时仍能从正面辨认等级。运行态沿用原灯的发光设置。
 
 设备工作口和发电线圈的外形参考 Thermal Expansion 1.20.1。模型通过 `mekanism:block/…` 资源 ID 从必需依赖 Mekanism 10.7.19.85 加载机壳、顶板和插口等贴图。下文涉及原版方块贴图的设备记录保留各开发阶段的来源。 [Mekanism 对应版本](https://github.com/mekanism/Mekanism/tree/a00109e) · [Thermal Expansion 参考版本](https://modrinth.com/mod/thermal-expansion/version/Ux2Z0ow1)
 
-四种硬化玻璃的包角、边框和透明玻璃面由本项目绘制，位于 `assets/mekenthalpy/textures/block/glass/`。客户端根据相邻玻璃选取边和角，按同种玻璃的实际外轮廓绘制。
+四种硬化玻璃的包角、边框和透明玻璃面由本项目绘制，位于 `assets/mekexothermic/textures/block/glass/`。客户端根据相邻玻璃选取边和角，按同种玻璃的实际外轮廓绘制。
 
 ## 1.21.1 加工物品材质
 
-七种模具、槽位封片，以及十四种金属的齿轮和板使用本项目绘制的 16×16 物品贴图，位于 `assets/mekenthalpy/textures/item/`。铁、金、铜和下界合金零件参照 Minecraft 对应锭的颜色，钢件参照 Mekanism 钢锭，其余金属参照 Thermal Series 或采用项目自配色。 [Thermal Foundation 参考版本](https://modrinth.com/mod/thermal-foundation/version/44ilyZbi) · [Mekanism 对应版本](https://github.com/mekanism/Mekanism/tree/a00109e)
+七种模具、槽位封片，以及十四种金属的齿轮和板使用本项目绘制的 16×16 物品贴图，位于 `assets/mekexothermic/textures/item/`。铁、金、铜和下界合金零件参照 Minecraft 对应锭的颜色，钢件参照 Mekanism 钢锭，其余金属参照 Thermal Series 或采用项目自配色。 [Thermal Foundation 参考版本](https://modrinth.com/mod/thermal-foundation/version/44ilyZbi) · [Mekanism 对应版本](https://github.com/mekanism/Mekanism/tree/a00109e)
 
 九种自有金属锭和五档整体组件也使用本项目绘制的 16×16 贴图。金属锭的斜面与厚侧壁参考热力合金锭的外形。整体组件参考热力组件的夹壳和绕组，高阶核心按配方中的原子合金、钋与反物质设计。
 
@@ -24,19 +24,19 @@
 
 23 种增幅使用本项目绘制的 16×16 插卡图标。深灰外壳与铜触点共用同一像素布局，中央的元件图案按增幅功能分别绘制。
 
-燃气增压增幅沿用本项目的插卡外壳和铜触点，中央绘制紫色涡轮。独立贴图为 `assets/mekenthalpy/textures/item/gas_burn_rate_augment.png`。隔离客户端从本地验证包加载对应物品模型并绘制该贴图。
+燃气增压增幅沿用本项目的插卡外壳和铜触点，中央绘制紫色涡轮。独立贴图为 `assets/mekexothermic/textures/item/gas_burn_rate_augment.png`。隔离客户端从本地验证包加载对应物品模型并绘制该贴图。
 
-风光发电增幅和月光发电增幅使用同一组项目自绘的 16×16 插卡外壳与铜触点，分别绘制日光与风线、浅紫月牙与亮点。两张独立 PNG 位于 `assets/mekenthalpy/textures/item/`。生物能发电机沿用多环泵注器的物品与图标。
+风光发电增幅和月光发电增幅使用同一组项目自绘的 16×16 插卡外壳与铜触点，分别绘制日光与风线、浅紫月牙与亮点。两张独立 PNG 位于 `assets/mekexothermic/textures/item/`。生物能发电机沿用多环泵注器的物品与图标。
 
-发电效率增幅复用项目插卡的深灰外壳和铜触点，中央绘制橙色热纹与浅金闪电，材质位于 `assets/mekenthalpy/textures/item/generator_efficiency_augment.png`。热力与乙烯两种用途共用这一物品和图标。
+发电效率增幅复用项目插卡的深灰外壳和铜触点，中央绘制橙色热纹与浅金闪电，材质位于 `assets/mekexothermic/textures/item/generator_efficiency_augment.png`。热力与乙烯两种用途共用这一物品和图标。
 
-便携经验水晶使用本项目绘制的斜切单晶柱图标。三个储量状态的贴图均位于 `assets/mekenthalpy/textures/item/experience_crystal*.png`。
+便携经验水晶使用本项目绘制的斜切单晶柱图标。三个储量状态的贴图均位于 `assets/mekexothermic/textures/item/experience_crystal*.png`。
 
-流体桶的物品模型引用 `minecraft:item/bucket`，在桶身上叠加本项目绘制的液面。液面图存放在 `assets/mekenthalpy/textures/item/bucket_fill/`，按各流体的注册色绘制。充能荧石、不稳定红石和谐振末影保留发光液面的显示效果。
+流体桶的物品模型引用 `minecraft:item/bucket`，在桶身上叠加本项目绘制的液面。液面图存放在 `assets/mekexothermic/textures/item/bucket_fill/`，按各流体的注册色绘制。充能荧石、不稳定红石和谐振末影保留发光液面的显示效果。
 
-本轮九组 276 件物品的确认稿包含 331 张贴图及 58 份模型，均位于 `assets/mekenthalpy/`。原版及其他模组的物品通过所属注册 ID 加载各自的模型、贴图和资源包覆盖。联动铜、银和镍的产物归属见 [Create 工业联动](create-integration.md)。
+本轮九组 276 件物品的确认稿包含 331 张贴图及 58 份模型，均位于 `assets/mekexothermic/`。原版及其他模组的物品通过所属注册 ID 加载各自的模型、贴图和资源包覆盖。联动铜、银和镍的产物归属见 [Create 工业联动](create-integration.md)。
 
-`alpha.133` 补齐了齿轮与板材，以及机械钻头、机械锯片、催化回收增幅和辅助反应室增幅。金属零件按对应锭取色，宝石齿轮按原版材料取色。以上贴图和模型均位于 `assets/mekenthalpy/`。
+`alpha.133` 补齐了齿轮与板材，以及机械钻头、机械锯片、催化回收增幅和辅助反应室增幅。金属零件按对应锭取色，宝石齿轮按原版材料取色。以上贴图和模型均位于 `assets/mekexothermic/`。
 
 ## 历次来源记录
 

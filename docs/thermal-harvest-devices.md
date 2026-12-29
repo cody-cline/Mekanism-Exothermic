@@ -23,7 +23,7 @@
 
 同一次渔获只抽样一次。输出堵塞时保留待入库的物品和扣饵记录。有空间后可分批放入输出槽，鱼饵只在首批入库时结算。方块实体存档和拆下后的设备物品都携带进度、剩余渔获及待扣鱼饵。
 
-蜂巢规则和鱼饵配方位于 `data/mekenthalpy/recipe/harvest/`，深水战利品表位于 `data/mekenthalpy/loot_table/gameplay/fishing/deep.json`。可通过数据包修改蜂巢标签、产物、鱼饵倍率、消耗概率或战利品表。
+蜂巢规则和鱼饵配方位于 `data/mekexothermic/recipe/harvest/`，深水战利品表位于 `data/mekexothermic/loot_table/gameplay/fishing/deep.json`。可通过数据包修改蜂巢标签、产物、鱼饵倍率、消耗概率或战利品表。
 
 ## 验收
 

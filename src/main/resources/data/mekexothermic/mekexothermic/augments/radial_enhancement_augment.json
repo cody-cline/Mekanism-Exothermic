@@ -1,0 +1,12 @@
+{
+  "equipment_types": ["mekexothermic:flux_drill", "mekexothermic:flux_saw", "mekexothermic:flux_magnet"],
+  "machine_types": [
+    "mekexothermic:aquatic_entangler",
+    "mekexothermic:vacuumulator",
+    "mekexothermic:decoctive_diffuser"
+  ],
+  "required_component": "mekexothermic:hardened_integral_component",
+  "max_per_machine": 4,
+  "specialization": "radial_enhancement",
+  "area_radius_bonus": 2
+}

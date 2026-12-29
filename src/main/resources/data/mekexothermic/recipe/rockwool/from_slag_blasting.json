@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "blocks",
+  "ingredient": {
+    "tag": "c:slag"
+  },
+  "result": {
+    "id": "mekexothermic:white_rockwool"
+  },
+  "experience": 0.1,
+  "cookingtime": 100
+}

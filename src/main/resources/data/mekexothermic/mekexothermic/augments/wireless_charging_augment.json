@@ -1,0 +1,12 @@
+{
+  "machine_types": [
+    "mekexothermic:charge_bench"
+  ],
+  "required_component": "mekexothermic:hardened_integral_component",
+  "max_per_machine": 1,
+  "scope": "specialization",
+  "specialization": "wireless_charging",
+  "conflicts_with": [
+    "mekexothermic:reconstruction_augment"
+  ]
+}

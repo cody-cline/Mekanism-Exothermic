@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "mekenthalpy:experience",
-    "mekenthalpy:flowing_experience"
+    "mekexothermic:experience",
+    "mekexothermic:flowing_experience"
   ]
 }

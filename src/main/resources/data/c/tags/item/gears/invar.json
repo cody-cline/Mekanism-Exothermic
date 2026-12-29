@@ -1,6 +1,6 @@
 {
   "replace": false,
   "values": [
-    "mekenthalpy:invar_gear"
+    "mekexothermic:invar_gear"
   ]
 }
