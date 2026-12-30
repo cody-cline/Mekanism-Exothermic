@@ -46,8 +46,8 @@ import net.neoforged.neoforge.network.registration.NetworkRegistry;
 @PrefixGameTestTemplate(false)
 public final class NativeMachineSpeedTest {
     private static final double SPEED = 4;
-    // One basic amplifier adds 10% to the price of an item.
-    private static final double PRICE = SPEED * 1.1;
+    // One stellar amplifier adds 20% to the price of an item.
+    private static final double PRICE = SPEED * 1.2;
     // Mekanism's 256 operations at ten times the speed, on the same curve: 4^log10(256).
     private static final double OPERATIONS = 28;
 
@@ -244,8 +244,8 @@ public final class NativeMachineSpeedTest {
         test.setBlock(pos, block);
         TileEntityMekanism tile = test.getBlockEntity(pos);
         if (boosted) {
-            fit(test, tile, ExothermicItems.HARDENED_INTEGRAL_COMPONENT.toStack(),
-                    ExothermicItems.MACHINE_SPEED_AUGMENT.toStack(), SPEED);
+            fit(test, tile, ExothermicItems.RESONANT_INTEGRAL_COMPONENT.toStack(),
+                    ExothermicItems.STELLAR_FLUX_LINKAGE_AMPLIFIER.toStack(), SPEED);
         }
         return tile;
     }
@@ -257,11 +257,11 @@ public final class NativeMachineSpeedTest {
                 tile.getBlockState().getBlock().getDescriptionId() + " must take the parts, runs at x" + MachineUpgrades.speed(tile));
     }
 
-    /** 200 ticks at x120 are 1.67 ticks. Always taking two would only be x100. */
+    /** 200 ticks at x16 are 12.5 ticks. Always taking 13 would only be x15.4. */
     @GameTest(template = "phase2", batch = "topSpeed", timeoutTicks = 700)
     public static void theBestSetReachesItsFullSpeedAndPrice(GameTestHelper test) {
-        double speed = 120;
-        double price = speed * 1.5 * 1.5 * 1.5;
+        double speed = 16;
+        double price = speed * 1.2 * 1.2 * 1.2;
         var smelter = new Case(MekanismBlocks.ENERGIZED_SMELTER.get(), speed, price, 0, tile -> item(tile, Items.COBBLESTONE), NativeMachineSpeedTest::takeItem);
         var slow = new Meter(place(test, new BlockPos(0, 1, 0), smelter.block, false), smelter);
         var tile = place(test, new BlockPos(2, 1, 2), smelter.block, false);
@@ -277,7 +277,7 @@ public final class NativeMachineSpeedTest {
             double energy = quick.energyPer / slow.energyPer;
             var line = "Smelter made %d and %d: speed x%.2f, energy x%.2f".formatted(slow.made, quick.made, rate, energy);
             LogUtils.getLogger().info("MKE_NATIVE_SPEED {}", line);
-            test.assertTrue(!off(rate, speed, 0.06) && !off(energy, price, 0.001), line);
+            test.assertTrue(!off(rate, speed, 0.025) && !off(energy, price, 0.001), line);
             test.succeed();
         });
     }
@@ -298,7 +298,7 @@ public final class NativeMachineSpeedTest {
                 test.setBlock(at, Blocks.AIR);
                 var tile = place(test, at, block.get(), false);
                 fit(test, tile, ExothermicItems.STELLAR_INTEGRAL_COMPONENT.toStack(),
-                        ExothermicItems.STELLAR_FLUX_LINKAGE_AMPLIFIER.toStack(MachineUpgrades.SPEED_SOCKETS), 120);
+                        ExothermicItems.STELLAR_FLUX_LINKAGE_AMPLIFIER.toStack(MachineUpgrades.SPEED_SOCKETS), 16);
                 var energy = tile.getEnergyContainers(null).getFirst();
                 energy.setEnergy(energy.getMaxEnergy());
                 long stored = energy.getEnergy();
@@ -310,7 +310,7 @@ public final class NativeMachineSpeedTest {
                             new BlockHitResult(Vec3.atCenterOf(pos), Direction.NORTH, pos, false)));
                     var next = (TileEntityMekanism) level.getBlockEntity(pos);
                     test.assertTrue(used.consumesAction() && next.getEnergyContainers(null).getFirst().getEnergy() == stored
-                                    && Math.abs(MachineUpgrades.speed(next) - (120.0 + MachineUpgrades.lanes(next) - 1) / MachineUpgrades.lanes(next)) < 1e-6,
+                                    && Math.abs(MachineUpgrades.speed(next) - (16.0 + MachineUpgrades.lanes(next) - 1) / MachineUpgrades.lanes(next)) < 1e-6,
                             "%s with %d J refuses or loses something with %s: now %s with %d J".formatted(block.getName(), stored, installer.getName(),
                                     next.getBlockState().getBlock(), next.getEnergyContainers(null).getFirst().getEnergy()));
                 }

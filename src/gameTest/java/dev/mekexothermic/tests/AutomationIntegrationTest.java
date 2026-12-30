@@ -181,7 +181,7 @@ public final class AutomationIntegrationTest {
             t.runAfterDelay(145, () -> {
                 t.assertTrue(slots.getFirst().isEmpty() && slots.get(1).getStack().is(Items.PORKCHOP)
                       && slots.get(1).getCount() == 2 && slots.get(2).getStack().is(CreatureCapsules.EMPTY.get())
-                      && machine.liquid().getFluidAmount() == 40 && machine.energy().getEnergy() == 1200,
+                      && machine.liquid().getFluidAmount() == 40 && machine.energy().getEnergy() == 8400,
                       "Wrong creature yield or power " + machine.energy().getEnergy() + " " + machine.liquid().getFluidAmount());
                 t.succeed();
             });
@@ -309,7 +309,7 @@ public final class AutomationIntegrationTest {
             machines.add(tile);
             MachineUpgrades.installComponent(tile, ExothermicItems.HARDENED_INTEGRAL_COMPONENT.toStack());
             MachineUpgrades.installAugment(tile, 0, ExothermicItems.CREATURE_PROCESSING_AUGMENT.toStack());
-            tile.energy().setEnergy(28800);
+            tile.energy().setEnergy(21600);
             tile.getInventorySlots(null).getFirst().setStack(ball);
         }
         t.runAfterDelay(135, () -> {

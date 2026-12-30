@@ -336,12 +336,12 @@ public final class VirtualMinerTest {
         tile.start();
         test.runAtTickTime(7, () -> {
             test.assertTrue(state.paid() == 6_000 && state.snapshot().energy() == 16_000, "Three eighths of the job are paid");
-            AddonPowerTest.amplify(test, tile, 0, ExothermicItems.MACHINE_SPEED_AUGMENT.toStack());
+            AddonPowerTest.amplify(test, tile, 0, ExothermicItems.STELLAR_FLUX_LINKAGE_AMPLIFIER.toStack());
         });
         test.runAtTickTime(9, () -> {
-            test.assertTrue(state.snapshot().energy() == 35_200 && state.paid() == 13_200 && state.status().equals("power"),
-                    "Twice the speed costs 2.2 times the power, with the same share paid: " + state.paid() + " " + state.snapshot());
-            energy.setEnergy(22_000);
+            test.assertTrue(state.snapshot().energy() == 38_400 && state.paid() == 14_400 && state.status().equals("power"),
+                    "Twice the speed costs 2.4 times the power, with the same share paid: " + state.paid() + " " + state.snapshot());
+            energy.setEnergy(24_000);
         });
         test.runAtTickTime(16, () -> {
             test.assertTrue(count(tile, Items.RAW_IRON) == 2 && energy.isEmpty() && state.paid() == 0, "The rest of the price must finish the job");
@@ -400,27 +400,27 @@ public final class VirtualMinerTest {
         var reserve = VeinLedger.get(end).region(end, new BlockPos(65, 64, -1), rules, zone, false);
         test.assertTrue(reserve != null && reserve.balance(now, zone) == 4096 && zone.rechargeTicks() == 1200,
                 "Use the actual built-in reserve and recovery interval");
-        // Dragonsteel x5 and three stellar amplifiers give x50 speed and x50 times 1.5 cubed energy, a tenth of it with eight energy upgrades.
+        // Dragonsteel x2.5 and three stellar amplifiers give x10 speed and x10 times 1.2 cubed energy, a tenth of it with eight energy upgrades.
         var tile = miner(test, MinerOwner.create(test), true);
         for (int slot = 0; slot < 3; slot++) {
             AddonPowerTest.amplify(test, tile, slot, ExothermicItems.STELLAR_FLUX_LINKAGE_AMPLIFIER.toStack());
         }
         tile.getComponent().addUpgrades(mekanism.api.Upgrade.ENERGY, 8);
-        int duration = 16;
+        int duration = 80;
         var price = VirtualMiner.Quote.of(tile, rules.cost(ResourceLocation.parse("mekexothermic:a")), false, false);
-        test.assertTrue(price.ticks() == duration && price.joules() == 54_000_000 && price.perTick() == 3_375_000,
+        test.assertTrue(price.ticks() == duration && Math.abs(price.joules() - 5_529_600) <= 1 && price.perTick() == Math.ceilDiv(price.joules(), duration),
                 "An amplified A-tier job should run eight times faster without raising its price again " + price);
-        for (var entry : java.util.Map.of("a", 16, "b", 24, "c", 32, "d", 48, "ie", 2).entrySet()) {
+        for (var entry : java.util.Map.of("a", 80, "b", 120, "c", 160, "d", 240, "ie", 8).entrySet()) {
             var cost = rules.cost(ResourceLocation.parse("mekexothermic:" + entry.getKey()));
             var quote = VirtualMiner.Quote.of(tile, cost, false, false);
-            test.assertTrue(cost.speedMultiplier() == 8 && quote.ticks() == entry.getValue() && 1_000 * quote.joules() == 16_875 * cost.joules(),
-                    "Expected 16.875 times the joules and faster first delivery for " + entry.getKey() + ": " + quote);
+            test.assertTrue(cost.speedMultiplier() == 8 && quote.ticks() == entry.getValue() && Math.abs(quote.joules() - 1.728 * cost.joules()) <= 1,
+                    "Expected 1.728 times the joules, rounded up, and faster first delivery for " + entry.getKey() + ": " + quote);
         }
         test.assertTrue(rules.cost(ResourceLocation.parse("packprobe:cheap")).speedMultiplier() == 1,
                 "An existing pack's own price file keeps its original speed");
         int batches = 0;
         while (batches < 5000 && reserve.spend(now + (long) duration * (batches + 1), zone)) batches++;
-        test.assertTrue(batches == 4151, "A 16-tick job should run rich for 4151 cycles including recovery: " + batches);
+        test.assertTrue(batches == 4388, "An 80-tick job should run rich for 4388 cycles including recovery: " + batches);
         long endTime = now + (long) batches * duration;
         test.assertTrue(reserve.balance(endTime, zone) == 0 && reserve.balance(endTime + 1200, zone) == 1,
                 "One credit after another 1200 game ticks");

@@ -88,11 +88,11 @@ public final class NativeItemProcessorTest {
                 fitThroughMenu(test, player, menu, 0, ExothermicItems.REINFORCED_INTEGRAL_COMPONENT.toStack());
                 fitThroughMenu(test, player, menu, 1, ExothermicItems.ENERGY_COIL_AUGMENT.toStack());
                 fitThroughMenu(test, player, menu, MachineAugmentControl.SPEED_PART, ExothermicItems.MACHINE_SPEED_AUGMENT.toStack());
-                // Reinforced x3 and one basic amplifier give x6 speed and x6.6 energy per item. The coil multiplies the x3 buffer by 4.
+                // Reinforced x1.75 and one basic amplifier give x2.1 speed and x2.31 energy per item. The coil multiplies the x3 buffer by 4.
                 // A fraction of a tick can round either way.
                 int ticks = machine.getTicksRequired();
-                long fee = Math.ceilDiv(rawFee * rawTicks * 66, 10L * ticks);
-                test.assertTrue(Math.abs(ticks - rawTicks / 6.0) < 1 && energy.getEnergyPerTick() == fee && energy.getMaxEnergy() == rawCap * 12,
+                long fee = Math.ceilDiv(rawFee * rawTicks * 231, 100L * ticks);
+                test.assertTrue(Math.abs(ticks - rawTicks / 2.1) < 1 && energy.getEnergyPerTick() == fee && energy.getMaxEnergy() == rawCap * 12,
                         "Production data-pack multipliers must change the original timing, capacity and fee: " + job.family);
                 for (int s : List.of(MachineAugmentControl.SPEED_PART, 1, 0)) {
                     var expected = s == 0 ? ExothermicItems.REINFORCED_INTEGRAL_COMPONENT : s == 1 ? ExothermicItems.ENERGY_COIL_AUGMENT : ExothermicItems.MACHINE_SPEED_AUGMENT;
@@ -296,7 +296,8 @@ public final class NativeItemProcessorTest {
         test.setBlock(SOURCE, MekanismBlocks.getFactory(FactoryTier.BASIC, job.family).get());
         TileEntityFactory<?> base = test.getBlockEntity(SOURCE);
         if (base.isSorting()) base.toggleSorting();
-        equip(test, base);
+        AddonPowerTest.component(test, base, ExothermicItems.ABYSSAL_INTEGRAL_COMPONENT.toStack());
+        AddonPowerTest.amplify(test, base, 0, ExothermicItems.STELLAR_FLUX_LINKAGE_AMPLIFIER.toStack());
         var flint = new ItemStack(Items.FLINT, 2);
         flint.set(DataComponents.CUSTOM_NAME, Component.literal("third line"));
         slot(base, DataType.INPUT, 2).setStack(flint);

@@ -1,7 +1,7 @@
 {
   "type": "mekexothermic:dry_milling",
   "scrap": {
-    "item": "create:raw_zinc",
+    "tag": "c:raw_materials/zinc",
     "count": 1
   },
   "result": {

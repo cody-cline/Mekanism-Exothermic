@@ -35,6 +35,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -711,10 +712,17 @@ public final class AddonPowerTest {
                 "Amplifier must install on " + host.getBlockState());
     }
 
-    /** Four stellar amplifiers per lane: 1 + 4 x 3 = 13 times the speed. */
+    /** Three stellar amplifiers per lane: 1 + 3 x 1 = 4 times the speed. */
     static void fillSpeedSlots(GameTestHelper test, TileEntityMekanism host) {
         for (int slot = 0; slot < MachineUpgrades.SPEED_SOCKETS; slot++) {
             amplify(test, host, slot, ExothermicItems.STELLAR_FLUX_LINKAGE_AMPLIFIER.toStack(MachineUpgrades.lanes(host)));
+        }
+    }
+
+    /** No real set finishes several short recipes per tick. Three of these test-only amplifiers do, with 1 + 3 x 13 = 40 times the speed. */
+    static void overclock(GameTestHelper test, TileEntityMekanism host) {
+        for (int slot = 0; slot < MachineUpgrades.SPEED_SOCKETS; slot++) {
+            amplify(test, host, slot, new ItemStack(Items.ORANGE_DYE, MachineUpgrades.lanes(host)));
         }
     }
 

@@ -75,8 +75,7 @@ public final class ProcessingThroughputTest {
             test.setBlock(pos, machine.block());
             SolidProcessorTile tile = test.getBlockEntity(pos);
             upgrade(test, tile, 8);
-            installComponent(test, tile);
-            for (int i = 0; i < MachineUpgrades.SPEED_SOCKETS; i++) installAmplifier(test, tile, i);
+            overclock(test, tile);
             var slots = tile.getInventorySlots(null);
             long start = tile.energy().getMaxEnergy();
             tile.energy().setEnergy(start);
@@ -118,31 +117,31 @@ public final class ProcessingThroughputTest {
         TileEntityEnergizedSmelter single = test.getBlockEntity(pos);
         TileEntityFactory<?> factory = test.getBlockEntity(factoryPos);
 
-        // The dragonsteel component gives x5 and each amplifier adds that again: x10, x15 and x20. Fractions of a tick can round either way.
-        double[] ticks = {20, 200 / 15.0, 10};
+        // The dragonsteel component gives x2.5 and each amplifier adds that again: x5, x7.5 and x10. Fractions of a tick can round either way.
+        double[] ticks = {40, 200 / 7.5, 20};
         for (var tile : List.of(single, factory)) {
             upgrade(test, tile, 8);
             test.assertTrue(MachineUpgrades.installComponent(tile, ExothermicItems.DRAGONSTEEL_INTEGRAL_COMPONENT.toStack(MachineUpgrades.lanes(tile)))
                     == MachineUpgrades.InstallResult.INSTALLED, "Expected a working dragonsteel integral");
             for (int i = 0; i < ticks.length; i++) {
-                AddonPowerTest.amplify(test, tile, i, ExothermicItems.MACHINE_SPEED_AUGMENT.toStack(MachineUpgrades.lanes(tile)));
+                AddonPowerTest.amplify(test, tile, i, ExothermicItems.STELLAR_FLUX_LINKAGE_AMPLIFIER.toStack(MachineUpgrades.lanes(tile)));
                 int duration = tile == single ? single.getTicksRequired() : LaneStats.of(tile).ticks(0);
                 test.assertTrue(Math.abs(duration - ticks[i]) < 1, "Expected " + ticks[i] + " ticks for " + (i + 1) + " amplifier(s), got " + duration);
             }
         }
 
         long fee = single.getEnergyContainer().getEnergyPerTick();
-        test.assertTrue(fee == 2_662, "One smelt at x20 must cost 26.62 times its 1,000 J, got " + fee + " J per tick");
+        test.assertTrue(fee == 864, "One smelt at x10 must cost 17.28 times its 1,000 J, got " + fee + " J per tick");
         boolean stackProcessor = ModList.get().isLoaded("mekanismstackprocessor");
         int singleBatches = stackProcessor ? 4 : 1;
         var singleInput = slots(single, InputInventorySlot.class).getFirst();
         var singleOutput = slots(single, OutputInventorySlot.class).getFirst();
         singleInput.setStack(new ItemStack(Items.RAW_IRON, 20));
-        single.getEnergyContainer().setEnergy(20 * 10 * fee);
-        for (int i = 0; i < 10; i++) tick(test, single);
+        single.getEnergyContainer().setEnergy(20 * 20 * fee);
+        for (int i = 0; i < 20; i++) tick(test, single);
         test.assertTrue(singleInput.getCount() == 20 - singleBatches && singleOutput.getCount() == singleBatches
-                        && single.getEnergyContainer().getEnergy() == (20 - singleBatches) * 10 * fee,
-                "Ten ticks must consume and produce each paid batch. Output=" + singleOutput.getCount()
+                        && single.getEnergyContainer().getEnergy() == (20 - singleBatches) * 20 * fee,
+                "Twenty ticks must consume and produce each paid batch. Output=" + singleOutput.getCount()
                         + ", input=" + singleInput.getCount() + ", remaining energy=" + single.getEnergyContainer().getEnergy());
 
         var inputs = slots(factory, InputInventorySlot.class);
@@ -153,12 +152,12 @@ public final class ProcessingThroughputTest {
         outputs.get(1).setStack(new ItemStack(Items.IRON_INGOT, outputLimit));
         int openLaneBatches = stackProcessor ? 16 : 2;
         long factoryFee = LaneStats.recipeEnergy(factory, 0);
-        factory.getEnergyContainer().setEnergy(40 * 10 * factoryFee);
-        for (int i = 0; i < 20; i++) tick(test, factory);
+        factory.getEnergyContainer().setEnergy(40 * 20 * factoryFee);
+        for (int i = 0; i < 40; i++) tick(test, factory);
         test.assertTrue(outputs.get(0).getCount() == outputLimit && inputs.get(0).getCount() == 39
                         && outputs.get(1).getCount() == outputLimit && inputs.get(1).getCount() == 40
                         && outputs.get(2).getCount() == openLaneBatches && inputs.get(2).getCount() == 40 - openLaneBatches
-                        && factory.getEnergyContainer().getEnergy() == (40 - 1 - openLaneBatches) * 10 * factoryFee,
+                        && factory.getEnergyContainer().getEnergy() == (40 - 1 - openLaneBatches) * 20 * factoryFee,
                 "Partial and full lanes must conserve their inputs and fees while another lane continues");
         LogUtils.getLogger().info("MKE_BATCH_NATIVE_OK single {} batches at {} J/t; factory 1+0+{}", singleBatches, fee, openLaneBatches);
         test.succeed();
@@ -186,10 +185,7 @@ public final class ProcessingThroughputTest {
         var type = ((IUpgradeItem) stack.getItem()).getUpgradeType(stack);
         test.assertTrue(tile.getComponent().addUpgrades(type, 3) == 3 && MekanismUtils.getTicksD(tile, 200) < nativeTiming,
                 "The addon must install its own upgrade and shorten the actual theoretical processing time");
-        installComponent(test, tile);
-        for (int i = 0; i < MachineUpgrades.SPEED_SOCKETS; i++) {
-            installAmplifier(test, tile, i);
-        }
+        overclock(test, tile);
         int operations = tile.getOperationsPerTick();
         var input = slots(tile, InputInventorySlot.class).getFirst();
         var output = slots(tile, OutputInventorySlot.class).getFirst();
@@ -212,10 +208,7 @@ public final class ProcessingThroughputTest {
         FluidTransposerTile tile = test.getBlockEntity(pos);
         tile.setSorting(false);
         upgrade(test, tile, 8);
-        installComponent(test, tile);
-        for (int slot = 0; slot < MachineUpgrades.SPEED_SOCKETS; slot++) {
-            installAmplifier(test, tile, slot);
-        }
+        overclock(test, tile);
         var stats = MachineUpgrades.stats(tile);
         int rounds = stats.processingOperations(tile, 80);
         long fee = stats.processingEnergyPerTick(tile, 80, MekanismUtils.getEnergyPerTick(tile, 30));
@@ -521,6 +514,12 @@ public final class ProcessingThroughputTest {
     private static void installComponent(GameTestHelper test, TileEntityMekanism tile) {
         test.assertTrue(MachineUpgrades.installComponent(tile, ExothermicItems.STELLAR_INTEGRAL_COMPONENT.toStack(MachineUpgrades.lanes(tile)))
                 == MachineUpgrades.InstallResult.INSTALLED, "Expected a working stellar integral");
+    }
+
+    /** The abyssal component and three test-only amplifiers give x120 at 405 times the energy. */
+    private static void overclock(GameTestHelper test, TileEntityMekanism tile) {
+        AddonPowerTest.component(test, tile, ExothermicItems.ABYSSAL_INTEGRAL_COMPONENT.toStack(MachineUpgrades.lanes(tile)));
+        AddonPowerTest.overclock(test, tile);
     }
 
     private static void installAmplifier(GameTestHelper test, TileEntityMekanism tile, int slot) {

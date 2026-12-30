@@ -110,7 +110,7 @@ public final class UpgradeEffectTest {
         test.succeed();
     }
 
-    @GameTest(template = "phase2", batch = "upgradeStoneGeneratorVirtual", timeoutTicks = 100)
+    @GameTest(template = "phase2", batch = "upgradeStoneGeneratorVirtual", timeoutTicks = 240)
     public static void stoneGeneratorHasNothingToDoInVirtualMining(GameTestHelper test) {
         var player = InnovationEquipmentTest.player(test);
         // Inverse mode without a filter takes whatever vein is below this spot.
@@ -122,9 +122,9 @@ public final class UpgradeEffectTest {
         var state = MinerBridge.of(miner);
         test.assertTrue(state.control(player, VirtualMining.Action.MODE) && state.virtual(), "Virtual mining must start with the upgrade in");
         miner.start();
-        // It delivers at most once per game tick, so this cannot be sped up.
+        // It delivers at most once per game tick, so this cannot be sped up. The slowest vein takes 150 ticks per round.
         test.onEachTick(() -> miner.getEnergyContainer().setEnergy(miner.getEnergyContainer().getMaxEnergy()));
-        test.runAfterDelay(40, () -> {
+        test.runAfterDelay(160, () -> {
             LogUtils.getLogger().info("MKE_EFFECT virtual mining with a stone generator: {}", contents(miner));
             test.assertTrue(!contents(miner).isEmpty() && count(miner, Items.STONE) + count(miner, Items.COBBLESTONE) == 0,
                     "Mined " + contents(miner) + " in " + state.snapshot());

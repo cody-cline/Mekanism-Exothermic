@@ -84,7 +84,7 @@ public final class AnchorUpgradeTest {
             for (var site : sites) level.setChunkForced(site.chunk.x, site.chunk.z, false);
         }).thenWaitUntil(() -> {
             for (var site : sites) test.assertTrue(site.end != End.NEVER_HELD || !loaded(level, site), site.name + " stays loaded without an anchor");
-        }).thenExecuteAfter(90, () -> {
+        }).thenExecuteAfter(160, () -> {
             var stored = ForcedChunksSavedData.load(saved(level).save(new CompoundTag(), level.registryAccess()), level.registryAccess());
             // What NeoForge does when it loads the world, including Mekanism's own check of every ticket.
             ForcedChunkManager.reinstatePersistentChunks(level, stored);

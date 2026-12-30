@@ -245,7 +245,7 @@ public final class MinerAugmentsTest {
         tile.toggleSilkTouch();
         var view = state.snapshot();
         test.assertTrue(view.effects().batches() == 2 && view.balance() == 1 && view.effectiveSilk() == 6
-                && view.effects().remoteCost() == 1.25 && view.energy() == 360_000, "The x6 component: 4000 x 6 x 1.25 x 6 x 2: " + view);
+                && view.effects().remoteCost() == 1.25 && view.energy() == 360_000, "The x3 component: 8000 x 3 x 1.25 x 6 x 2: " + view);
         tile.getEnergyContainer().setEnergy(360_000);
         tile.start();
         test.runAtTickTime(12, () -> {
@@ -378,7 +378,7 @@ public final class MinerAugmentsTest {
             var state = MinerBridge.of(tile);
             test.assertTrue(state.virtual(), "The new resonator activated the miner");
             test.assertTrue(state.snapshot().energy() == 60_000 && state.snapshot().effects().remoteCost() == 1.5,
-                    "Cross-dimensional surcharge only: 4000 x 5 x 1.5 x 2");
+                    "Cross-dimensional surcharge only: 8000 x 2.5 x 1.5 x 2");
         }
         a.getEnergyContainer().setEnergy(60_000);
         a.start();
@@ -551,7 +551,7 @@ public final class MinerAugmentsTest {
         var world = test.getLevel();
         var owner = MinerOwner.create(test);
         var tile = place(test, POS, owner, ABYSSAL_INTEGRAL_COMPONENT.toStack());
-        AddonPowerTest.fillSpeedSlots(test, tile);
+        AddonPowerTest.overclock(test, tile);
         tile.getComponent().addUpgrades(Upgrade.ENERGY, 8);
         var pos = tile.getBlockPos().above(4);
         tile.setRadiusFromPacket(1);

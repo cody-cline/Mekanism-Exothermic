@@ -56,7 +56,7 @@ public final class HandInstallTest {
 
             var amplifiers = ExothermicItems.MACHINE_SPEED_AUGMENT.toStack(5);
             for (int i = 0; i < 4; i++) use(test, player, POS, amplifiers, true);
-            test.assertTrue(amplifiers.getCount() == 2 && MachineUpgrades.speed(machine) == 8, "Three amplifiers go in, not " + (5 - amplifiers.getCount()) + ", for x" + MachineUpgrades.speed(machine));
+            test.assertTrue(amplifiers.getCount() == 2 && MachineUpgrades.speed(machine) == 2.4, "Three amplifiers go in, not " + (5 - amplifiers.getCount()) + ", for x" + MachineUpgrades.speed(machine));
 
             var energy = new ItemStack(MekanismItems.ENERGY_UPGRADE.get(), 3);
             use(test, player, POS, energy, true);

@@ -38,7 +38,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class SpeedChangeTest {
     private static final double SPEED = 4;
-    private static final double PRICE = SPEED * 1.1 * 1.1 * 1.1;
+    private static final double PRICE = SPEED * 1.2 * 1.2 * 1.2;
     private static final int FASTER_AT = 20;
     private static final int SLOWER_AT = 6;
 
@@ -162,7 +162,7 @@ public final class SpeedChangeTest {
     private static void amplify(GameTestHelper test, Run run) {
         double before = MachineUpgrades.speed(run.tile);
         for (int slot = 0; slot < MachineUpgrades.SPEED_SOCKETS; slot++) {
-            AddonPowerTest.amplify(test, run.tile, slot, ExothermicItems.MACHINE_SPEED_AUGMENT.toStack(MachineUpgrades.lanes(run.tile)));
+            AddonPowerTest.amplify(test, run.tile, slot, ExothermicItems.STELLAR_FLUX_LINKAGE_AMPLIFIER.toStack(MachineUpgrades.lanes(run.tile)));
         }
         test.assertTrue(Math.abs(MachineUpgrades.speed(run.tile) - before * SPEED) < 1e-6, run.machine.name + " must become four times as fast");
     }

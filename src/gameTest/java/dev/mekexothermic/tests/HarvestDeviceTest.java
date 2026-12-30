@@ -132,7 +132,7 @@ public final class HarvestDeviceTest {
         });
     }
 
-    @GameTest(template = "phase2", batch = "fisherSettlement", timeoutTicks = 720)
+    @GameTest(template = "phase2", batch = "fisherSettlement", timeoutTicks = 1_200)
     public static void aRealCatchWaitsOnBlockedOutputAndOneBaitPaysOnceAcrossReadback(GameTestHelper test) {
         var level = test.getLevel();
         var pos = origin(test, 112);

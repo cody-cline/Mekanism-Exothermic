@@ -1,7 +1,7 @@
 {
   "type": "mekexothermic:metal_reclaiming",
   "scrap": {
-    "item": "create:powdered_obsidian",
+    "tag": "c:dusts/obsidian",
     "count": 3
   },
   "flux": {

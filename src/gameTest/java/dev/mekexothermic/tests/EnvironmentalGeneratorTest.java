@@ -235,8 +235,8 @@ public final class EnvironmentalGeneratorTest {
         test.assertTrue(MachineUpgrades.installAugment(tile, MachineUpgrades.EJECTION_SOCKET, ExothermicItems.BULK_EJECTION_AUGMENT.toStack())
                 == MachineUpgrades.InstallResult.INSTALLED && MachineUpgrades.bulkEjection(tile).isPresent(), "Use the real bulk ejector on the extruder outlet");
         AddonPowerTest.amplify(test, tile, 0, ExothermicItems.MACHINE_SPEED_AUGMENT.toStack());
-        // A 20-tick block needs 20,000 work. The component gives x1.5 and the amplifier x2.
-        int batch = Math.ceilDiv(20_000, 3_000);
+        // A 20-tick block needs 20,000 work. The component gives x1.5 and the amplifier x1.2.
+        int batch = Math.ceilDiv(20_000, 1_800);
         level.setBlockAndUpdate(pos.south(), MekanismBlocks.BASIC_LOGISTICAL_TRANSPORTER.get().defaultBlockState());
         level.setBlockAndUpdate(pos.south(2), Blocks.CHEST.defaultBlockState());
         var chest = (ChestBlockEntity) level.getBlockEntity(pos.south(2));
@@ -347,23 +347,23 @@ public final class EnvironmentalGeneratorTest {
         contain(world, pos.east(), pos, Blocks.WATER.defaultBlockState());
         world.setBlockAndUpdate(pos.below(), Blocks.STONE.defaultBlockState());
         AddonPowerTest.amplify(test, tile, 0, ExothermicItems.SOUL_INFUSED_FLUX_LINKAGE_AMPLIFIER.toStack());
-        // 2,100 of the 20,000 work per tick, so the 10th tick leaves 1,000 over.
-        int ticks = 10;
+        // 1,300 of the 20,000 work per tick, so the 16th tick leaves 800 over.
+        int ticks = 16;
         test.runAfterDelay(ticks - 1, () -> {
             test.assertTrue(slot(tile).isEmpty() && tile.progress() > 0, "No premature block");
             var restored = reload(test, tile);
             world.setBlockEntity(restored);
             test.runAfterDelay(1, () -> {
-                test.assertTrue(slot(restored).getCount() == 1 && restored.progress() == 1_000 / 20_000D,
+                test.assertTrue(slot(restored).getCount() == 1 && restored.progress() == 800 / 20_000D,
                         "Finish on the exact tick and keep the excess even after a save");
                 for (int slot = 1; slot < MachineUpgrades.SPEED_SOCKETS; slot++) {
                     AddonPowerTest.amplify(test, restored, slot, ExothermicItems.STELLAR_FLUX_LINKAGE_AMPLIFIER.toStack());
                 }
                 test.assertTrue(MachineUpgrades.installComponent(restored, ExothermicItems.ABYSSAL_INTEGRAL_COMPONENT.toStack())
                         == MachineUpgrades.InstallResult.INSTALLED, "Maximal integral tier");
-                test.runAfterDelay(2, () -> {
-                    test.assertTrue(slot(restored).getCount() == 3 && restored.progress() == 9_600 / 20_000D,
-                            "Two ticks at 3 x 8.1 produce two blocks without extra lava");
+                test.runAfterDelay(4, () -> {
+                    test.assertTrue(slot(restored).getCount() == 3 && restored.progress() == 400 / 20_000D,
+                            "Four ticks at 3 x 3.3 produce two blocks without extra lava");
                     test.succeed();
                 });
             });
@@ -382,7 +382,7 @@ public final class EnvironmentalGeneratorTest {
         contain(world, pos.north(), pos, Blocks.LAVA.defaultBlockState());
         contain(world, pos.south(), pos, Blocks.LAVA.defaultBlockState());
         world.setBlockAndUpdate(pos.below(), Blocks.STONE.defaultBlockState());
-        AddonPowerTest.fillSpeedSlots(test, tile);
+        AddonPowerTest.overclock(test, tile);
         test.assertTrue(MachineUpgrades.installComponent(tile, ExothermicItems.ABYSSAL_INTEGRAL_COMPONENT.toStack()) == MachineUpgrades.InstallResult.INSTALLED
                 && MachineUpgrades.installAugment(tile, 0, ExothermicItems.MULTI_SOURCE_AUGMENT.toStack()) == MachineUpgrades.InstallResult.INSTALLED
                 && MachineUpgrades.installAugment(tile, 1, ExothermicItems.MULTI_SOURCE_AUGMENT.toStack()) == MachineUpgrades.InstallResult.INSTALL_LIMIT
@@ -399,7 +399,7 @@ public final class EnvironmentalGeneratorTest {
         test.assertTrue(MachineAugmentPreview.capture(tile).activeMask() == (1 | ejectBit)
                 && MachineAugmentPreview.capture(tile).capacity() == 6_000
                 && MachineUpgrades.bulkEjection(tile).isPresent(), "Two extra sources double the 3x environmental device rate");
-        int expected = 6 * 13 / 20;
+        int expected = 6 * 40 / 20;
         test.runAfterDelay(1, () -> {
             test.assertTrue(slot(tile).getStack().is(Items.COBBLED_DEEPSLATE) && slot(tile).getCount() == expected,
                     "Charge speed, integral and source bonuses at their actual tick rate");

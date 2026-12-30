@@ -20,15 +20,15 @@ Don't install this together with the original Mekanism: Enthalpy, because both c
 
 Speed comes from two kinds of parts: **one integral component** and **up to three flux linkage amplifiers** per machine. They work on Mekanism's own machines and factories as well as this mod's.
 
-| Integral component | Speed alone | Speed with the best three amplifiers it accepts |
+| Integral component | Speed alone | Speed with three amplifiers of its own tier |
 | --- | --- | --- |
-| Hardened | ×2 | ×8 |
-| Reinforced | ×3 | ×12.9 |
-| Resonant | ×4 | ×17.2 |
-| Dragonsteel | ×5 | ×21.5 |
-| Abyssal | ×6 | ×25.8 |
-| Melodic | ×8.5 | ×36.55 |
-| Stellar | ×12 | ×120 |
+| Hardened | ×1.5 | ×2.4 |
+| Reinforced | ×1.75 | ×3.33 |
+| Resonant | ×2 | ×4.4 |
+| Dragonsteel | ×2.5 | ×6.25 |
+| Abyssal | ×3 | ×8.4 |
+| Melodic | ×3.5 | ×11.9 |
+| Stellar | ×4 | ×16 |
 
 - Put parts in through the machine's Upgrades tab, or shift right-click the machine with the part in hand.
 - A new part changes the speed at once, even halfway through an item.
@@ -45,6 +45,7 @@ Speed comes from two kinds of parts: **one integral component** and **up to thre
 - **Handy blocks:** a block breaker, item vacuum, cobblestone and water makers, a fishing trap, mob capture, charging and enchanting blocks, and more.
 - **Tools:** a flux drill, chainsaw and magnet, and a satchel.
 - **Vein mining:** the Vein Prospector and resonators for the Digital Miner, as in the original.
+- **Other mods:** materials use the shared `c:` tags. With Create, its press makes this mod's plates, its mixer makes the alloys, and crushed nickel and silver can be washed or smelted. The Create: Diesel Generators hammer makes plates too.
 
 Compared with the original, this version has 388 blocks and items instead of 827. Ducts, dynamos, oil, rubber, crops and food, extra mobs, explosives, rails and suits are gone.
 

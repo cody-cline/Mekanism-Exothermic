@@ -74,7 +74,7 @@ public final class SmelterIntegrationTest {
         }
         test.assertTrue(MachineUpgrades.installComponent(equipped, new ItemStack(ExothermicItems.HARDENED_INTEGRAL_COMPONENT.get()))
                 == MachineUpgrades.InstallResult.INSTALLED, "Component installation failed");
-        AddonPowerTest.amplify(test, equipped, 0, ExothermicItems.MACHINE_SPEED_AUGMENT.toStack());
+        AddonPowerTest.amplify(test, equipped, 0, ExothermicItems.STELLAR_FLUX_LINKAGE_AMPLIFIER.toStack());
 
         var normal = control.getEnergyContainer();
         var augmented = equipped.getEnergyContainer();
@@ -83,8 +83,8 @@ public final class SmelterIntegrationTest {
         long normalStart = normal.getMaxEnergy();
         long boostedStart = augmented.getMaxEnergy();
         int ticks = equipped.getTicksRequired();
-        test.assertTrue(control.getTicksRequired() == 200 && ticks == 100, "A basic amplifier must double the native speed");
-        test.assertTrue(boostedCost == Math.ceilDiv(normalCost * 44, 10L), "Twice the speed must cost 2.2 times the energy per item on top of native energy upgrades");
+        test.assertTrue(control.getTicksRequired() == 200 && ticks == 100, "A stellar amplifier must double the native speed");
+        test.assertTrue(boostedCost == Math.ceilDiv(normalCost * 48, 10L), "Twice the speed must cost 2.4 times the energy per item on top of native energy upgrades");
         test.assertTrue(boostedStart == normalStart + normalStart / 2, "Expected 1.5x the native-upgraded capacity");
         normal.setEnergy(normalStart);
         augmented.setEnergy(boostedStart);

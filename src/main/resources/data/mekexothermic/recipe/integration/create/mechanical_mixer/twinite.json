@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "tag": "c:ingots/tin"
+    },
+    {
+      "tag": "c:ingots/tin"
+    },
+    {
+      "tag": "c:rods/blaze"
+    },
+    {
+      "tag": "c:obsidians/normal"
+    }
+  ],
+  "results": [
+    {
+      "count": 2,
+      "id": "mekexothermic:twinite_ingot"
+    }
+  ]
+}
