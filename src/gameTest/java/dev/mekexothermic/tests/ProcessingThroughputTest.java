@@ -87,8 +87,8 @@ public final class ProcessingThroughputTest {
                 separate += start - tile.energy().getEnergy();
                 continue;
             }
-            test.assertTrue(MachineUpgrades.installAugment(tile, 4, ExothermicItems.CYCLICAL_PROCESSING_AUGMENT.toStack())
-                    == MachineUpgrades.InstallResult.INSTALLED, "Install the cycle in the fifth socket");
+            test.assertTrue(MachineUpgrades.installAugment(tile, 2, ExothermicItems.CYCLICAL_PROCESSING_AUGMENT.toStack())
+                    == MachineUpgrades.InstallResult.INSTALLED, "Install the cycle in the last socket");
             slots.getFirst().setStack(raw.copyWithCount(64));
             tick(test, tile);
             test.assertTrue(slots.getFirst().getCount() == 64 - pairsPerTick && slots.get(1).getCount() == pairsPerTick,
@@ -117,12 +117,12 @@ public final class ProcessingThroughputTest {
         TileEntityEnergizedSmelter single = test.getBlockEntity(pos);
         TileEntityFactory<?> factory = test.getBlockEntity(factoryPos);
 
-        // The dragonsteel component gives x2.5 and each amplifier adds that again: x5, x7.5 and x10. Fractions of a tick can round either way.
+        // The reinforced component gives x2.5 and each amplifier adds that again: x5, x7.5 and x10. Fractions of a tick can round either way.
         double[] ticks = {40, 200 / 7.5, 20};
         for (var tile : List.of(single, factory)) {
             upgrade(test, tile, 8);
-            test.assertTrue(MachineUpgrades.installComponent(tile, ExothermicItems.DRAGONSTEEL_INTEGRAL_COMPONENT.toStack(MachineUpgrades.lanes(tile)))
-                    == MachineUpgrades.InstallResult.INSTALLED, "Expected a working dragonsteel integral");
+            test.assertTrue(MachineUpgrades.installComponent(tile, ExothermicItems.REINFORCED_INTEGRAL_COMPONENT.toStack(MachineUpgrades.lanes(tile)))
+                    == MachineUpgrades.InstallResult.INSTALLED, "Expected a working reinforced integral");
             for (int i = 0; i < ticks.length; i++) {
                 AddonPowerTest.amplify(test, tile, i, ExothermicItems.STELLAR_FLUX_LINKAGE_AMPLIFIER.toStack(MachineUpgrades.lanes(tile)));
                 int duration = tile == single ? single.getTicksRequired() : LaneStats.of(tile).ticks(0);
@@ -516,9 +516,9 @@ public final class ProcessingThroughputTest {
                 == MachineUpgrades.InstallResult.INSTALLED, "Expected a working stellar integral");
     }
 
-    /** The abyssal component and three test-only amplifiers give x120 at 405 times the energy. */
+    /** The resonant component and three test-only amplifiers give x120 at 405 times the energy. */
     private static void overclock(GameTestHelper test, TileEntityMekanism tile) {
-        AddonPowerTest.component(test, tile, ExothermicItems.ABYSSAL_INTEGRAL_COMPONENT.toStack(MachineUpgrades.lanes(tile)));
+        AddonPowerTest.component(test, tile, ExothermicItems.RESONANT_INTEGRAL_COMPONENT.toStack(MachineUpgrades.lanes(tile)));
         AddonPowerTest.overclock(test, tile);
     }
 

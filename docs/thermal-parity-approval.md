@@ -16,17 +16,19 @@ Mekanism's own speed upgrade is removed.
 
 | Tier | Integral component | Flux Linkage Amplifier, each | Its power | Full set | Power per item, full set | Ticks for a 200-tick recipe |
 |---|---|---|---:|---:|---:|---:|
-| 1 | Hardened ×1.5 | Basic +20% | ×1.1 | ×2.4 | ×3.2 | 83.3 |
-| 2 | Reinforced ×1.75 | Soul Infused +30% | ×1.05 | ×3.33 | ×3.8 | 60.2 |
-| 3 | Resonant ×2 | Twinite +40% | ×1.0 | ×4.4 | ×4.4 | 45.5 |
-| 4 | Dragonsteel ×2.5 | Shellite +50% | ×0.95 | ×6.25 | ×5.4 | 32 |
-| 5 | Abyssal ×3 | Dragonsteel +60% | ×0.95 | ×8.4 | ×7.2 | 23.8 |
-| 6 | Melodic ×3.5 | Abyssal +80% | ×0.9 | ×11.9 | ×8.7 | 16.8 |
-| 7 | Stellar ×4 | Stellar +100% | ×1.2 | ×16 | ×27.6 | 12.5 |
+| 1 | Hardened ×2 | Basic +40% | ×1.1 | ×4.4 | ×5.9 | 45.5 |
+| 2 | Reinforced ×2.5 | Soul Infused +50% | ×1.05 | ×6.25 | ×7.2 | 32 |
+| 3 | Resonant ×3 | Twinite +60% | ×1.0 | ×8.4 | ×8.4 | 23.8 |
+| 4 | Dragonsteel ×3.5 | Shellite +70% | ×0.95 | ×10.85 | ×9.3 | 18.4 |
+| 5 | Abyssal ×4 | Dragonsteel +80% | ×0.95 | ×13.6 | ×11.7 | 14.7 |
+| 6 | Melodic ×4.5 | Abyssal +90% | ×0.9 | ×16.65 | ×12.1 | 12 |
+| 7 | Stellar ×5 | Stellar +100% | ×1.2 | ×20 | ×34.6 | 10 |
 
 These are this mod's own numbers, not Thermal's. Mekanism's max today is ×10, or 20 ticks.
 
 Flattened on 2026-12-30: with Thermal's numbers a full first tier ran at ×8, already close to Mekanism's max, and the last one at ×120.
+
+Evened out on 2027-01-01: the first flat version only reached ×4.4 with a full third tier and passed Mekanism's max at tier 6. Now every tier adds ×0.5 to the component and 10% to each amplifier, so tier 3 comes close to Mekanism's max and tier 4 passes it.
 
 **Rules**
 
@@ -77,7 +79,7 @@ Flattened on 2026-12-30: with Thermal's numbers a full first tier ran at ×8, al
 
 | Mekanism's max today | Tier 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 256 | 8 | 18 | 35 | 83 | 168 | 305 | 410 |
+| 256 | 35 | 83 | 168 | 278 | 348 | 426 | 512 |
 
 **The Electrolytic Separator always costs the normal power per operation**, as in Mekanism. Otherwise burning the hydrogen could make free power.
 
@@ -98,7 +100,7 @@ Flattened on 2026-12-30: with Thermal's numbers a full first tier ran at ×8, al
 | Four general augment slots, so four amplifiers fit | Three amplifier slots |
 | Endergy's Melodic component skips the hard tiers | Built on the Abyssal component |
 | Endergy's Efficiency Nullifier uses melodium plates | The last amplifier uses stellarium ingots and is built on the Abyssal one |
-| Amplifiers add +100% to +300% | They add +20% to +100% |
+| Amplifiers add +100% to +300% | They add +40% to +100% |
 | Pristine component ×6 | Left out. It's as strong as Abyssal |
 | Energy and catalyst augments | Mekanism's energy and gas upgrades, made with the Flux Efficiency and Catalytic Reclamation Chamber recipes |
 

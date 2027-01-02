@@ -22,13 +22,13 @@ Speed comes from two kinds of parts: **one integral component** and **up to thre
 
 | Integral component | Speed alone | Speed with three amplifiers of its own tier |
 | --- | --- | --- |
-| Hardened | ×1.5 | ×2.4 |
-| Reinforced | ×1.75 | ×3.33 |
-| Resonant | ×2 | ×4.4 |
-| Dragonsteel | ×2.5 | ×6.25 |
-| Abyssal | ×3 | ×8.4 |
-| Melodic | ×3.5 | ×11.9 |
-| Stellar | ×4 | ×16 |
+| Hardened | ×2 | ×4.4 |
+| Reinforced | ×2.5 | ×6.25 |
+| Resonant | ×3 | ×8.4 |
+| Dragonsteel | ×3.5 | ×10.85 |
+| Abyssal | ×4 | ×13.6 |
+| Melodic | ×4.5 | ×16.65 |
+| Stellar | ×5 | ×20 |
 
 - Put parts in through the machine's Upgrades tab, or shift right-click the machine with the part in hand.
 - A new part changes the speed at once, even halfway through an item.

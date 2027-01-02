@@ -3,7 +3,7 @@
   "augment_slots": 5,
   "energy_capacity_multiplier": 12,
   "device_rate_multiplier": 5,
-  "processing_rate_multiplier": 4,
+  "processing_rate_multiplier": 5,
   "device_tank_multiplier": 12,
   "item_storage_multiplier": 12,
   "processing_fluid_capacity_multiplier": 12,

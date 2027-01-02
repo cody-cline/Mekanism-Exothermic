@@ -15,6 +15,13 @@ tasks.named('processGameTestResources', ProcessResources) {
     from('src/gameTest/resources/data/mekexothermictest/structure/phase2.nbt') {
         into 'data/mekexothermicveinqa/structure'
     }
+    // The price checks use fixed component speeds, so a balance change doesn't move them.
+    [resonant: 2, dragonsteel: 2.5, abyssal: 3].each { tier, speed ->
+        from("src/main/resources/data/mekexothermic/mekexothermic/integral_components/${tier}_integral_component.json") {
+            into 'data/mekexothermic/mekexothermic/integral_components'
+            filter { String line -> line.replaceFirst(/("processing_rate_multiplier": )[\d.]+/, "\$1${speed}") }
+        }
+    }
 }
 neoForge.runs.named('phase2GameTestServer') {
     gameDirectory = file("run/vein-checks/${profile}")

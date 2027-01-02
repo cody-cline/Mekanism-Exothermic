@@ -244,7 +244,7 @@ public final class NativeMachineSpeedTest {
         test.setBlock(pos, block);
         TileEntityMekanism tile = test.getBlockEntity(pos);
         if (boosted) {
-            fit(test, tile, ExothermicItems.RESONANT_INTEGRAL_COMPONENT.toStack(),
+            fit(test, tile, ExothermicItems.HARDENED_INTEGRAL_COMPONENT.toStack(),
                     ExothermicItems.STELLAR_FLUX_LINKAGE_AMPLIFIER.toStack(), SPEED);
         }
         return tile;
@@ -257,10 +257,10 @@ public final class NativeMachineSpeedTest {
                 tile.getBlockState().getBlock().getDescriptionId() + " must take the parts, runs at x" + MachineUpgrades.speed(tile));
     }
 
-    /** 200 ticks at x16 are 12.5 ticks. Always taking 13 would only be x15.4. */
+    /** 200 ticks at x20 are 10 ticks. */
     @GameTest(template = "phase2", batch = "topSpeed", timeoutTicks = 700)
     public static void theBestSetReachesItsFullSpeedAndPrice(GameTestHelper test) {
-        double speed = 16;
+        double speed = 20;
         double price = speed * 1.2 * 1.2 * 1.2;
         var smelter = new Case(MekanismBlocks.ENERGIZED_SMELTER.get(), speed, price, 0, tile -> item(tile, Items.COBBLESTONE), NativeMachineSpeedTest::takeItem);
         var slow = new Meter(place(test, new BlockPos(0, 1, 0), smelter.block, false), smelter);
@@ -298,7 +298,7 @@ public final class NativeMachineSpeedTest {
                 test.setBlock(at, Blocks.AIR);
                 var tile = place(test, at, block.get(), false);
                 fit(test, tile, ExothermicItems.STELLAR_INTEGRAL_COMPONENT.toStack(),
-                        ExothermicItems.STELLAR_FLUX_LINKAGE_AMPLIFIER.toStack(MachineUpgrades.SPEED_SOCKETS), 16);
+                        ExothermicItems.STELLAR_FLUX_LINKAGE_AMPLIFIER.toStack(MachineUpgrades.SPEED_SOCKETS), 20);
                 var energy = tile.getEnergyContainers(null).getFirst();
                 energy.setEnergy(energy.getMaxEnergy());
                 long stored = energy.getEnergy();
@@ -310,7 +310,7 @@ public final class NativeMachineSpeedTest {
                             new BlockHitResult(Vec3.atCenterOf(pos), Direction.NORTH, pos, false)));
                     var next = (TileEntityMekanism) level.getBlockEntity(pos);
                     test.assertTrue(used.consumesAction() && next.getEnergyContainers(null).getFirst().getEnergy() == stored
-                                    && Math.abs(MachineUpgrades.speed(next) - (16.0 + MachineUpgrades.lanes(next) - 1) / MachineUpgrades.lanes(next)) < 1e-6,
+                                    && Math.abs(MachineUpgrades.speed(next) - (20.0 + MachineUpgrades.lanes(next) - 1) / MachineUpgrades.lanes(next)) < 1e-6,
                             "%s with %d J refuses or loses something with %s: now %s with %d J".formatted(block.getName(), stored, installer.getName(),
                                     next.getBlockState().getBlock(), next.getEnergyContainers(null).getFirst().getEnergy()));
                 }

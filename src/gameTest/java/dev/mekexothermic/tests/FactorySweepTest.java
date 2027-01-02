@@ -160,26 +160,26 @@ public final class FactorySweepTest {
     }
 
     private static final Setup PLAIN = new Setup("no parts", Items.AIR, 1, Items.AIR, 0, 1);
-    private static final Setup HALF = new Setup("half the lanes", ExothermicItems.RESONANT_INTEGRAL_COMPONENT, 2,
-            ExothermicItems.TWINITE_FLUX_LINKAGE_AMPLIFIER, 0.4, 1, lanes -> lanes / 2, lanes -> lanes / 2, lanes -> lanes, lanes -> 1);
+    private static final Setup HALF = new Setup("half the lanes", ExothermicItems.RESONANT_INTEGRAL_COMPONENT, 3,
+            ExothermicItems.TWINITE_FLUX_LINKAGE_AMPLIFIER, 0.6, 1, lanes -> lanes / 2, lanes -> lanes / 2, lanes -> lanes, lanes -> 1);
     /** Slow, so that every job lasts long enough to be interrupted. */
-    private static final Setup SLOW = new Setup("slow parts", ExothermicItems.RESONANT_INTEGRAL_COMPONENT, 2,
+    private static final Setup SLOW = new Setup("slow parts", ExothermicItems.HARDENED_INTEGRAL_COMPONENT, 2,
             ExothermicItems.STELLAR_FLUX_LINKAGE_AMPLIFIER, 1, 1.2, lanes -> 2, lanes -> 1, lanes -> 2, lanes -> 0);
     /** The same speed formula for a single machine and for a factory whose new lanes have no parts yet. */
-    private static final Setup SINGLE = new Setup("parts for one lane", ExothermicItems.RESONANT_INTEGRAL_COMPONENT, 2,
+    private static final Setup SINGLE = new Setup("parts for one lane", ExothermicItems.HARDENED_INTEGRAL_COMPONENT, 2,
             ExothermicItems.STELLAR_FLUX_LINKAGE_AMPLIFIER, 1, 1.2, lanes -> 1, lanes -> 1);
     /** Plain Mekanism starts the current item again after breaking a machine, and so do all other families. */
     private static final Set<String> KEEP_PROGRESS_WHEN_BROKEN = Set.of("crushing", "enriching", "combining");
-    static final Setup FULL = new Setup("all lanes", ExothermicItems.DRAGONSTEEL_INTEGRAL_COMPONENT, 2.5,
-            ExothermicItems.SHELLITE_FLUX_LINKAGE_AMPLIFIER, 0.5, 0.95, lanes -> lanes, lanes -> lanes, lanes -> lanes, lanes -> lanes);
+    static final Setup FULL = new Setup("all lanes", ExothermicItems.DRAGONSTEEL_INTEGRAL_COMPONENT, 3.5,
+            ExothermicItems.SHELLITE_FLUX_LINKAGE_AMPLIFIER, 0.7, 0.95, lanes -> lanes, lanes -> lanes, lanes -> lanes, lanes -> lanes);
     private static final List<Setup> SETUPS = List.of(PLAIN,
-            new Setup("one lane", ExothermicItems.STELLAR_INTEGRAL_COMPONENT, 4,
+            new Setup("one lane", ExothermicItems.STELLAR_INTEGRAL_COMPONENT, 5,
                     ExothermicItems.STELLAR_FLUX_LINKAGE_AMPLIFIER, 1, 1.2, lanes -> 1, lanes -> 1, lanes -> 1, lanes -> 1),
             HALF, FULL,
-            new Setup("all lanes, best parts", ExothermicItems.STELLAR_INTEGRAL_COMPONENT, 4,
+            new Setup("all lanes, best parts", ExothermicItems.STELLAR_INTEGRAL_COMPONENT, 5,
                     ExothermicItems.STELLAR_FLUX_LINKAGE_AMPLIFIER, 1, 1.2, lanes -> lanes, lanes -> lanes, lanes -> lanes, lanes -> lanes),
             // Test-only amplifiers for x120. No real set finishes several of these recipes per tick.
-            new Setup("all lanes, several items per tick", ExothermicItems.ABYSSAL_INTEGRAL_COMPONENT, 3,
+            new Setup("all lanes, several items per tick", ExothermicItems.RESONANT_INTEGRAL_COMPONENT, 3,
                     Items.ORANGE_DYE, 13, 1.5, lanes -> lanes, lanes -> lanes, lanes -> lanes, lanes -> lanes));
 
     /** Gives a machine a fixed amount of work and counts everything that goes in and comes out. */

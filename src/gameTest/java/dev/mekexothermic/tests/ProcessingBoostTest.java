@@ -42,13 +42,13 @@ public final class ProcessingBoostTest {
     }
 
     private static final List<Tier> TIERS = List.of(
-            new Tier("hardened", BASIC_AMPLIFIER, 2.4, 1.1),
-            new Tier("reinforced", "soul_infused_flux_linkage_amplifier", 3.325, 1.05),
-            new Tier("resonant", "twinite_flux_linkage_amplifier", 4.4, 1),
-            new Tier("dragonsteel", "shellite_flux_linkage_amplifier", 6.25, 0.95),
-            new Tier("abyssal", "dragonsteel_flux_linkage_amplifier", 8.4, 0.95),
-            new Tier("melodic", "abyssal_flux_linkage_amplifier", 11.9, 0.9),
-            new Tier("stellar", "stellar_flux_linkage_amplifier", 16, 1.2));
+            new Tier("hardened", BASIC_AMPLIFIER, 4.4, 1.1),
+            new Tier("reinforced", "soul_infused_flux_linkage_amplifier", 6.25, 1.05),
+            new Tier("resonant", "twinite_flux_linkage_amplifier", 8.4, 1),
+            new Tier("dragonsteel", "shellite_flux_linkage_amplifier", 10.85, 0.95),
+            new Tier("abyssal", "dragonsteel_flux_linkage_amplifier", 13.6, 0.95),
+            new Tier("melodic", "abyssal_flux_linkage_amplifier", 16.65, 0.9),
+            new Tier("stellar", "stellar_flux_linkage_amplifier", 20, 1.2));
 
     @GameTest(template = "phase2", batch = "speedLadder")
     public static void everyTierReachesItsSpeedAndPrice(GameTestHelper test) {
@@ -76,7 +76,7 @@ public final class ProcessingBoostTest {
         TileEntityEnergizedSmelter tile = test.getBlockEntity(MACHINE);
         fit(test, tile, stack("abyssal_integral_component", 1));
         int ticks = dev.mekexothermic.integration.mekanism.LaneStats.of(tile).stats(0).processingTicks(60);
-        test.assertTrue(ticks == 20, "x3 must turn 60 ticks into 20, got " + ticks);
+        test.assertTrue(ticks == 15, "x4 must turn 60 ticks into 15, got " + ticks);
         test.succeed();
     }
 
@@ -87,17 +87,17 @@ public final class ProcessingBoostTest {
         long perItem = placed.getTicksRequired() * placed.getEnergyContainer().getEnergyPerTick();
         fit(test, placed, stack("reinforced_integral_component", 2));
         fit(test, placed, stack(BASIC_AMPLIFIER, 1));
-        // The stacks are enough for x2.1, x1.75 and x1.
-        assertSpeed(test, placed, 4.85 / 3);
+        // The stacks are enough for x3.5, x2.5 and x1.
+        assertSpeed(test, placed, 7 / 3.0);
 
         var tooMany = stack("reinforced_integral_component", 5);
         test.assertTrue(MachineUpgrades.installComponent(placed, tooMany) == InstallResult.INSTALLED && tooMany.getCount() == 4
                 && MachineUpgrades.installComponent(placed, tooMany) == InstallResult.OCCUPIED_SLOT && tooMany.getCount() == 4,
                 "A three-lane factory takes three components in total");
-        assertSpeed(test, placed, 5.6 / 3);
+        assertSpeed(test, placed, 8.5 / 3);
         var returned = MachineUpgrades.removeComponent(placed);
         test.assertTrue(returned.getCount() == 3, "Removing the component must return the whole stack");
-        assertSpeed(test, placed, 3.2 / 3);
+        assertSpeed(test, placed, 3.4 / 3);
         returned.setCount(2);
         fit(test, placed, returned);
 
@@ -116,18 +116,18 @@ public final class ProcessingBoostTest {
             var restored = (TileEntityFactory<?>) BlockEntity.loadStatic(before.getBlockPos(), before.getBlockState(),
                     before.saveWithFullMetadata(level.registryAccess()), level.registryAccess());
             level.setBlockEntity(restored);
-            assertSpeed(test, restored, 4.85 / 3);
+            assertSpeed(test, restored, 7 / 3.0);
             test.assertTrue(paid > 0 && restored.getProgress(0) == paid
                             && MachineUpgrades.component(restored).getCount() == 2 && MachineUpgrades.speedAmplifier(restored, 0).getCount() == 1,
                     "Counts, speeds and work in progress must survive a reload");
         });
-        // 200 ticks at x1.617 are 123.7.
-        test.runAfterDelay(120, () -> test.assertTrue(finished(test) == 0, "No lane may be faster than the others, finished " + finished(test)));
-        test.runAfterDelay(128, () -> {
+        // 200 ticks at x2.333 are 85.7.
+        test.runAfterDelay(82, () -> test.assertTrue(finished(test) == 0, "No lane may be faster than the others, finished " + finished(test)));
+        test.runAfterDelay(90, () -> {
             test.assertTrue(finished(test) == 3, "All three lanes must finish together, got " + finished(test));
-            // x2.1 at 1.1 times the power, x1.75 and x1.
+            // x3.5 at 1.1 times the power, x2.5 and x1.
             double used = meter[0] / (double) perItem;
-            test.assertTrue(Math.abs(used - 5.06) < 0.14, "The three lanes must pay for 5.06 normal items in total, paid x" + used);
+            test.assertTrue(Math.abs(used - 7.35) < 0.2, "The three lanes must pay for 7.35 normal items in total, paid x" + used);
             test.succeed();
         });
     }
@@ -149,7 +149,7 @@ public final class ProcessingBoostTest {
         level.setBlockEntity(restored);
         test.assertTrue(MachineUpgrades.speedAmplifier(restored, 0).is(item(BASIC_AMPLIFIER))
                         && MachineUpgrades.speedAmplifier(restored, 1).is(item(BASIC_AMPLIFIER))
-                        && MachineUpgrades.augment(restored, 0).isEmpty() && Math.abs(MachineUpgrades.speed(restored) - 2.8) < 1e-6,
+                        && MachineUpgrades.augment(restored, 0).isEmpty() && Math.abs(MachineUpgrades.speed(restored) - 5.4) < 1e-6,
                 "Both old speed augments must work from the speed slots");
         test.succeed();
     }
@@ -168,7 +168,7 @@ public final class ProcessingBoostTest {
         sockets.add(fourth);
         var restored = (TileEntityMekanism) BlockEntity.loadStatic(tile.getBlockPos(), tile.getBlockState(), saved, level.registryAccess());
         level.setBlockEntity(restored);
-        assertSpeed(test, restored, 1.6);
+        assertSpeed(test, restored, 2.2);
         var player = test.makeMockServerPlayerInLevel();
         NetworkRegistry.configureMockConnection(player.connection.getConnection());
         try {
@@ -177,7 +177,7 @@ public final class ProcessingBoostTest {
                 test.assertTrue(player.getInventory().countItem(item(BASIC_AMPLIFIER)) == 1, "Opening the machine must hand back the fourth amplifier once");
                 player.closeContainer();
             }
-            assertSpeed(test, restored, 1.6);
+            assertSpeed(test, restored, 2.2);
         } finally {
             level.getServer().getPlayerList().remove(player);
         }
@@ -192,8 +192,8 @@ public final class ProcessingBoostTest {
         test.onEachTick(() -> tile.energy().setEnergy(tile.energy().getMaxEnergy()));
         tile.liquid().setStack(new FluidStack(Fluids.WATER, 250));
         tile.getInventorySlots(null).getFirst().setStack(new ItemStack(Items.WHEAT_SEEDS));
-        // 500 ticks at x4 speed.
-        test.runAfterDelay(135, () -> {
+        // 500 ticks at x5 speed.
+        test.runAfterDelay(110, () -> {
             test.assertTrue(tile.getInventorySlots(null).stream().anyMatch(slot -> slot.getStack().is(Items.WHEAT)) && tile.liquid().isEmpty(),
                     "The grower must harvest wheat without any fertilizer");
             test.succeed();
