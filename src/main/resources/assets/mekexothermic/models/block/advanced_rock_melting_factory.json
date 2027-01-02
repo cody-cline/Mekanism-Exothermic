@@ -5,7 +5,7 @@
     "machine": {
       "parent": "mekexothermic:block/machine/factory",
       "textures": {
-        "front": "mekexothermic:block/machine/rock_melter"
+        "front": "mekexothermic:block/machine/factory/rock_melting"
       }
     },
     "front_led": {

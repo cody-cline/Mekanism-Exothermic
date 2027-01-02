@@ -63,4 +63,4 @@ The built jar appears in `build/libs/`.
 
 ## Credit and license
 
-Based on [Mekanism: Enthalpy](https://github.com/3QQQ/Mekanism-Enthalpy) by 3QQQ and its contributors, under the [MIT License](LICENSE). The progression is inspired by the Thermal Series by Team CoFH. It contains no CoFH code or textures. The upgrade cards, flux modules and ores are based on [Mekanism's](https://github.com/mekanism/Mekanism) own sprites, also under the [MIT License](LICENSE-MEKANISM.txt). See [third-party licenses](docs/third-party-licenses.md).
+Based on [Mekanism: Enthalpy](https://github.com/3QQQ/Mekanism-Enthalpy) by 3QQQ and its contributors, under the [MIT License](LICENSE). The progression is inspired by the Thermal Series by Team CoFH. It contains no CoFH code or textures. The machine fronts, upgrade cards, flux modules and ores are based on [Mekanism's](https://github.com/mekanism/Mekanism) own sprites, also under the [MIT License](LICENSE-MEKANISM.txt). See [third-party licenses](docs/third-party-licenses.md).

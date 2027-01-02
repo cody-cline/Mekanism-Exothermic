@@ -5,7 +5,7 @@
     "machine": {
       "parent": "mekexothermic:block/machine/factory",
       "textures": {
-        "front": "mekexothermic:block/machine/mechanical_press"
+        "front": "mekexothermic:block/machine/factory/pressing"
       }
     },
     "front_led": {

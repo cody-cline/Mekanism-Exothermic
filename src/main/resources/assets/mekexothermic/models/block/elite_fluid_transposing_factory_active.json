@@ -5,7 +5,7 @@
     "machine": {
       "parent": "mekexothermic:block/machine/factory",
       "textures": {
-        "front": "mekexothermic:block/machine/fluid_transposer_active"
+        "front": "mekexothermic:block/machine/factory/fluid_transposing_active"
       }
     },
     "front_led": {

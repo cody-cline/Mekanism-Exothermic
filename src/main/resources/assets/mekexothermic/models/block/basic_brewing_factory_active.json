@@ -5,7 +5,7 @@
     "machine": {
       "parent": "mekexothermic:block/machine/factory",
       "textures": {
-        "front": "mekexothermic:block/machine/potion_brewer_active"
+        "front": "mekexothermic:block/machine/factory/brewing_active"
       }
     },
     "front_led": {

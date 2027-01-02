@@ -1,6 +1,7 @@
 {
   "parent": "mekexothermic:block/charge_bench",
   "textures": {
-    "front": "mekexothermic:block/machine/charge_bench_active"
+    "front": "mekexothermic:block/machine/charge_bench_active",
+    "up": "mekexothermic:block/machine/charge_surface_active"
   }
 }

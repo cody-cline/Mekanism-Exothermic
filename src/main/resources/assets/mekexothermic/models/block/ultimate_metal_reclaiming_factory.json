@@ -5,7 +5,7 @@
     "machine": {
       "parent": "mekexothermic:block/machine/factory",
       "textures": {
-        "front": "mekexothermic:block/machine/induction_reclaimer"
+        "front": "mekexothermic:block/machine/factory/metal_reclaiming"
       }
     },
     "front_led": {
